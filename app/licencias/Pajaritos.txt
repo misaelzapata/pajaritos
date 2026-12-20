@@ -1,0 +1,4 @@
+© 2026 Misael Zapata.
+The app's code is licensed under AGPL-3.0 (AGPL-3.0.txt).
+Pajaritos' own models are licensed under CC BY-NC 4.0 (CC-BY-NC-4.0.txt).
+The name, logo and drawings belong to Misael Zapata.

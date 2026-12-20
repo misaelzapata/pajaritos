@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Flecha hacia una bandeja para guardar">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 28H12L16 35H32L36 28H43V38Q43 42 39 42H9Q5 42 5 38Z" fill="#bde3f2"/>
+    <path d="M20 6H28V19H35L24 30L13 19H20Z" fill="#6bbf59"/>
+  </g>
+</svg>

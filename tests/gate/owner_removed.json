@@ -1,0 +1,53 @@
+{
+  "about": "What Multivista's screens and, for the items marked 'phoneApp', the phone web app must not show. The web walk (tests/e2e/owner_removed_check.py) and the phone app's walk (tests/e2e/no_scores_on_screen_check.py --url) read this list and fail when any item shows. An item is a text (a case-insensitive regular expression over every shown line; a line that matches its 'except' is allowed) or, for the web, a selector that must match nothing shown. 'allowedIn' names the places where a text may stay: a web selector and the Mac screen.",
+  "items": [
+    {
+      "id": "alternatives",
+      "what": "a visit's other likely species: «También puede ser», «It could also be»",
+      "since": "v130",
+      "text": "también puede ser|it could also be|it may also be",
+      "phoneApp": true
+    },
+    {
+      "id": "perhaps",
+      "what": "the alternatives' title on an unnamed visit: «¿Quizás…?», «Maybe…?»",
+      "since": "v130",
+      "text": "¿quizás|maybe…\\?",
+      "phoneApp": true
+    },
+    {
+      "id": "score",
+      "what": "a model's probability («62 %») beside a species, a bird or a detection",
+      "since": "v129",
+      "text": "\\d\\s?%",
+      "except": "bater|battery|usado|used|bajando|downloading|descargando"
+    },
+    {
+      "id": "day-chips",
+      "what": "a chip for each day with visits in the date row (only the periods, the day picker and the unconfirmed visits stay)",
+      "since": "v130",
+      "webSelector": "#visitDayFilter .date-chips > .chip:nth-child(n+5), #statsDayFilter .date-chips > .chip:nth-child(n+4)"
+    },
+    {
+      "id": "filter-chip-rows",
+      "what": "rows of species and camera chips over the visits (they are two menus now)",
+      "since": "v130",
+      "webSelector": ".visit-filters [data-focus^='species|'], .visit-filters [data-focus^='camera|'], .stats-head [data-focus^='species|'], .stats-head [data-focus^='camera|']"
+    },
+    {
+      "id": "bird-word",
+      "what": "the word «pájaro» (the app says «pajarito»): a visit stored as «Pájaro» shows as «Sin identificar»",
+      "since": "v130",
+      "text": "\\bp[aá]jaros?\\b",
+      "except": "p[aá]jaro campana",
+      "allowedIn": { "web": "#debug", "mac": "debug" }
+    },
+    {
+      "id": "made-in-cordoba",
+      "what": "«Hecho en Córdoba» anywhere but «Acerca de»",
+      "since": "v130",
+      "text": "hecho en córdoba|made in córdoba",
+      "allowedIn": { "web": "#aboutDialog", "mac": "about" }
+    }
+  ]
+}

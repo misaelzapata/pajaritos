@@ -1,0 +1,5 @@
+Retrained COCO-SSD bird finder weights.
+Copyright 2026 Misael Zapata.
+Licensed under CC BY-NC 4.0. https://creativecommons.org/licenses/by-nc/4.0/
+
+COCO-SSD lite_mobilenet_v2 and the unchanged model.json graph are by Google LLC, Apache-2.0.

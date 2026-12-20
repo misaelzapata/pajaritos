@@ -1,0 +1,108 @@
+/* Shared palette and page width. */
+:root {
+  --bg: #fff8ec;
+  --panel: #fffdf8;
+  --panel-alt: #f6eedc;
+  --section: #f8f2e6;
+  --ink: #23402f;
+  --muted: #556358;
+  --line: #e3d9c7;
+  --control-line: #8b9585;
+  --action: #237a46;
+  --action-ink: #fff;
+  --positive: #237247;
+  --done-bg: #dcf2e3;
+  --done-ink: #17683b;
+  --error-bg: #fff6f5;
+  --error-line: #f0b3ae;
+  --error-ink: #8c1d18;
+  --shadow: 0 2px 12px rgba(90, 70, 20, 0.09);
+  --gutter: clamp(16px, 4vw, 48px);
+  --page-width: 1040px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d;
+    --panel: #1b1b1b;
+    --panel-alt: #262626;
+    --section: #151615;
+    --ink: #f3f2ee;
+    --muted: #b9bdb8;
+    --line: #333733;
+    --control-line: #777f75;
+    --action: #ffbe2e;
+    --action-ink: #0d0d0d;
+    --positive: #8fd19e;
+    --done-bg: #202b23;
+    --done-ink: #8fd19e;
+    --error-bg: #1a0f0e;
+    --error-line: #5a2320;
+    --error-ink: #ff8a80;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid var(--positive);
+  outline-offset: 3px;
+}
+.page-width {
+  width: min(calc(100% - 2 * var(--gutter)), var(--page-width));
+  margin-inline: auto;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0 clamp(10px, 3vw, 20px);
+  padding-block: 10px;
+}
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.site-header a:hover {
+  text-decoration: underline;
+}
+.site-header .fork-link {
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 22px 6px 22px 22px;
+  color: var(--positive);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 650;
+}
+@media (max-width: 380px) {
+  .site-header:has(.fork-link) {
+    gap: 0 8px;
+    justify-content: space-between;
+  }
+  .site-header:has(.fork-link) a {
+    font-size: 13px;
+  }
+  .site-header .fork-link {
+    padding-inline: 7px;
+  }
+}

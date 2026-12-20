@@ -1,0 +1,91 @@
+// The example photos the welcome shows, in their order, with the credit each one needs.
+// They are iNaturalist photos under CC BY 4.0, cropped to 4:3 and resized: the credit names the bird, the creator,
+// the licence and the source. The first one is the one shown when motion is reduced.
+// creditCorner moves the credit off a mark the photographer put on the picture. The card shows them at 3:2, cutting a
+// little from their top and bottom; keep names an edge that is never cut, for a head or a mark close to it.
+export const EXAMPLE_PHOTO_LICENSE = { name: "CC BY 4.0", file: "licencias/CC-BY-4.0.txt" };
+export const EXAMPLE_PHOTOS = [
+  {
+    file: "img/examples/rufous-hornero-573966082.webp",
+    bird: "welcome.rufousHornero",
+    scientific: "Furnarius rufus",
+    drawing: 19,
+    creator: "Donald Davesne",
+    source: "https://www.inaturalist.org/photos/573966082",
+  },
+  {
+    file: "img/examples/red-crested-cardinal-445222630.webp",
+    bird: "welcome.redCrestedCardinal",
+    scientific: "Paroaria coronata",
+    drawing: 34,
+    creator: "David F. Belmonte",
+    source: "https://www.inaturalist.org/photos/445222630",
+  },
+  {
+    file: "img/examples/great-kiskadee-225023154.webp",
+    bird: "welcome.greatKiskadee",
+    scientific: "Pitangus sulphuratus",
+    drawing: 40,
+    creator: "Sol Quipildor",
+    source: "https://www.inaturalist.org/photos/225023154",
+  },
+  {
+    file: "img/examples/rufous-hornero-703057388.webp",
+    bird: "welcome.rufousHornero",
+    scientific: "Furnarius rufus",
+    drawing: 19,
+    creator: "Gabriel Reinoso Franchino",
+    source: "https://www.inaturalist.org/photos/703057388",
+    keep: "bottom",
+  },
+  {
+    file: "img/examples/blue-and-yellow-tanager-98228359.webp",
+    bird: "welcome.blueAndYellowTanager",
+    scientific: "Rauenia bonariensis",
+    drawing: 69,
+    creator: "Nina P. C.",
+    source: "https://www.inaturalist.org/photos/98228359",
+  },
+  {
+    file: "img/examples/rufous-bellied-thrush-12698109.webp",
+    bird: "welcome.rufousBelliedThrush",
+    scientific: "Turdus rufiventris",
+    drawing: 58,
+    creator: "Nicolas Olejnik",
+    source: "https://www.inaturalist.org/photos/12698109",
+  },
+  {
+    file: "img/examples/rufous-hornero-172570900.webp",
+    bird: "welcome.rufousHornero",
+    scientific: "Furnarius rufus",
+    drawing: 19,
+    creator: "Ezequiel Racker",
+    source: "https://www.inaturalist.org/photos/172570900",
+  },
+  {
+    file: "img/examples/glittering-bellied-emerald-606161831.webp",
+    bird: "welcome.glitteringBelliedEmerald",
+    scientific: "Chlorostilbon lucidus",
+    drawing: 8,
+    creator: "Valentín Alfano",
+    source: "https://www.inaturalist.org/photos/606161831",
+  },
+  {
+    file: "img/examples/great-kiskadee-188781851.webp",
+    bird: "welcome.greatKiskadee",
+    scientific: "Pitangus sulphuratus",
+    drawing: 40,
+    creator: "Eduardo Luis Beltrocco",
+    source: "https://www.inaturalist.org/photos/188781851",
+  },
+  {
+    file: "img/examples/chalk-browed-mockingbird-50458740.webp",
+    bird: "welcome.chalkBrowedMockingbird",
+    scientific: "Mimus saturninus",
+    drawing: 28,
+    creator: "Luciano Massa",
+    source: "https://www.inaturalist.org/photos/50458740",
+    creditCorner: "top-left",
+    keep: "top",
+  },
+];

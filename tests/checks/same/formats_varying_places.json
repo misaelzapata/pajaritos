@@ -1,0 +1,80 @@
+{
+ "about": "The places where two stays of the base differ from each other, each with the way it varies (absent: one stay lacks the name; empty: one stay held only nothing there; sometimes: one stay wrote the name in every value of its parent, the other in some; words: other words, each known to both sources). formats_check.py reports a doubt at a place listed here for that way as not compared; any other doubt is a difference. Measured with formats_varying_measure.py on stays of the base run against itself, formats_check.py --save. A place stays listed only with a measurement.",
+ "measured": [
+  "v104, step 0.4a: 6 stays, 30 ordered pairs",
+  "v106, step R1: 6 stays, 30 ordered pairs",
+  "v106, step R1: POST _cuadro ?late from D3's planted run, beside ?caja and ?score (see its entry)"
+ ],
+ "places": [
+  {
+   "place": "POST _frame ?caja",
+   "how": "absent",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "POST _frame ?late",
+   "how": "absent",
+   "seen": "v106, step R1: in D3's planted run of 15:24, which saves no stay, the base's stay sent it in 1 of its 3 POST _cuadro and the two copies that drop giro and _shot (plants that do not touch _cuadro) in none. v106 sends it whenever it sends ?caja and ?score (diagCuadro), whose absence step 0.4a measured"
+  },
+  {
+   "place": "POST _frame ?score",
+   "how": "absent",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "POST _frame ?t",
+   "how": "words",
+   "seen": "v104, step 0.4a: in 18 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "POST _details",
+   "how": "absent",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "POST _video ?cong (JSON).huecos",
+   "how": "empty",
+   "seen": "v106, step R1: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store clips, record <number>.congelado.huecos",
+   "how": "empty",
+   "seen": "v106, step R1: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store clips, record <number>.especie",
+   "how": "empty",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store clips, record <number>.fotos",
+   "how": "empty",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store kv, record cambio:<number>.congelado.huecos",
+   "how": "empty",
+   "seen": "v106, step R1: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store kv, record cambio:<number>.datosPendientes",
+   "how": "absent",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store kv, record cambio:<number>.especie",
+   "how": "empty",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store kv, record cambio:<number>.fotos",
+   "how": "empty",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  },
+  {
+   "place": "database pajaritos, store kv, record cambio:<number>.otras",
+   "how": "empty",
+   "seen": "v104, step 0.4a: in 10 of 30 ordered pairs of 6 stays"
+  }
+ ]
+}

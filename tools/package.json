@@ -1,0 +1,19 @@
+{
+  "name": "pajaritos-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parsers and the formatter for the repository checks (check_spanish, check_texts, format_app). The app itself has no build step and no package manager.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "parse5": "^8.0.1",
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.1.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,47 @@
+/* Keep the pole artwork on the device pixel grid at high screen densities. */
+.brand-logo {
+  display: grid;
+  place-items: center;
+  height: 86px;
+  margin: 0;
+  font-size: inherit;
+}
+.full-logo-frame {
+  display: none;
+  position: relative;
+  margin-right: var(--logo-clear-space);
+}
+.full-logo {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+}
+.brand-logo.is-full .full-logo-frame {
+  display: block;
+}
+.brand-logo.is-full .brand-fallback {
+  display: none;
+}
+.brand-fallback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand-fallback img {
+  display: block;
+}
+.brand-pole {
+  image-rendering: pixelated;
+}
+@media (prefers-color-scheme: dark) {
+  .brand-logo.is-full .full-logo-frame {
+    border-radius: 10px;
+    background: #fff8ec;
+    box-shadow: 0 0 0 var(--logo-clear-space) #fff8ec;
+  }
+  .brand-pole {
+    border-radius: 10px;
+    background: #fff8ec;
+  }
+}

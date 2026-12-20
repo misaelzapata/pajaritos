@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Pajaritos",
+  "short_name": "Pajaritos",
+  "description": "スマホを餌台に向けておくと、やってきた鳥の写真と動画を撮って、名前も教えてくれます。無料で使えて、記録はすべておうちに残ります。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#fff8ec",
+  "lang": "ja-JP",
+  "categories": [
+    "photo",
+    "education",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

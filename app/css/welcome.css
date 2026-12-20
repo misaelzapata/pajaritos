@@ -1,0 +1,366 @@
+/* The welcome: one full page for a new person, with the logo A, the example photos, the promise and one action. */
+/* An opaque page over the header and the tabs, not a card over a dimmed screen. */
+#welcome-dialog {
+  justify-content: flex-start;
+  padding: max(16px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+}
+/* The page takes focus when it opens (welcome.js); it is not a control, so it draws no focus ring. */
+#welcome-dialog:focus {
+  outline: none;
+}
+.welcome-layout {
+  display: grid;
+  grid-template-areas: "top" "photo" "text";
+  gap: 20px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+/* «¿Cómo se usa?» stays on one line: where the logo A leaves it too little room beside it (narrow phones), it moves
+   under the logo, still on the right. */
+.welcome-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 48px;
+}
+.welcome-help {
+  min-width: 48px;
+  min-height: 48px;
+  margin-left: auto;
+  padding: 0 4px;
+  white-space: nowrap;
+  background: none;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 22px;
+}
+/* The logo: brand-logo.js sizes the full A by the pixel rule and sets --logo-clear-space; below a ratio of 2 the
+   word alone shows instead. The artwork holds its clear space on the top, left and bottom; the margin adds the right. */
+.brand-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.full-logo-frame {
+  display: none;
+  position: relative;
+}
+.full-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  image-rendering: pixelated;
+}
+.brand-logo.is-full .full-logo-frame {
+  display: block;
+  margin-right: var(--logo-clear-space);
+}
+.brand-logo.is-full .brand-word {
+  display: none;
+}
+.brand-word {
+  display: block;
+}
+.brand-word img {
+  width: 132px;
+  height: auto;
+}
+/* At night the full logo sits on a small cream card: its brown pole is lost on near-black. */
+:root[data-theme="dark"] .brand-logo.is-full {
+  padding: var(--logo-clear-space);
+  border-radius: 14px;
+  background: #fff8ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-logo.is-full {
+    padding: var(--logo-clear-space);
+    border-radius: 14px;
+    background: #fff8ec;
+  }
+}
+/* The example card: one photo at a time with its credit on the picture (example-rotation.js). The photo supports the
+   words and is not the hero: on a phone it is 3:2 and at most 30% of the screen's height tall, so at most 45% of that
+   height wide (svh, the height with the browser's bars shown; vh where svh is unknown). The photos are 4:3; a photo
+   whose bird or mark sits near one edge is cut only from the other (.keeps-top, .keeps-bottom). */
+.example-card {
+  grid-area: photo;
+  justify-self: center;
+  width: min(100%, 45vh);
+  width: min(100%, 45svh);
+  margin: 0;
+}
+.example-card figcaption {
+  display: none;
+}
+.example-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+  background: var(--panel-alt);
+}
+.example-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+.example-slide.is-shown {
+  opacity: 1;
+}
+.example-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.example-slide.keeps-top img {
+  object-position: 50% 0;
+}
+.example-slide.keeps-bottom img {
+  object-position: 50% 100%;
+}
+.example-chip {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff8ec;
+  color: #23402f;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+/* The credit reads at a glance on any photo: cream on a dark, see-through pill. A long name wraps; «CC BY» keeps a
+   no-break space in the message, so the licence never splits. */
+.example-credit {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: rgba(13, 13, 13, 0.74);
+  color: #fff8ec;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+/* Under the «Ejemplo» chip, narrow enough to stay clear of a bird standing in the middle of the picture. */
+.example-credit.is-top-left {
+  top: 42px;
+  bottom: auto;
+  max-width: 45%;
+}
+.welcome-text {
+  grid-area: text;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+#welcome-title {
+  margin: 0;
+  font-size: 31px;
+  line-height: 40px;
+  font-weight: 800;
+}
+.welcome-body {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 25px;
+}
+.promise-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.promise-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.promise-list svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.welcome-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+#welcome-start {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  border-radius: 14px;
+  font-size: 18px;
+}
+.welcome-skip {
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+/* Wide screens: the logo row on top, the words on the left and the example card, at most 420 px wide, on the right,
+   centred on the words and shorter than them. */
+@media (min-width: 900px) {
+  #welcome-dialog {
+    padding: max(48px, env(safe-area-inset-top)) clamp(32px, 6.7vw, 96px) 48px;
+  }
+  .welcome-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-areas: "top top" "text photo";
+    align-items: center;
+    column-gap: clamp(32px, 4.5vw, 64px);
+    row-gap: 72px;
+    max-width: 1248px;
+  }
+  .welcome-top {
+    align-self: start;
+  }
+  .example-card {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+  }
+  .example-photo {
+    border-radius: 17px;
+  }
+  .example-card figcaption {
+    display: grid;
+    gap: 2px;
+    padding: 16px 10px 6px;
+  }
+  .example-card figcaption b {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 800;
+  }
+  .example-card figcaption span {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .example-chip {
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .example-credit {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .example-credit.is-top-left {
+    top: 48px;
+  }
+  .welcome-text {
+    gap: 16px;
+  }
+  #welcome-title {
+    font-size: 48px;
+    line-height: 64px;
+  }
+  .welcome-body {
+    font-size: 20px;
+    line-height: 32px;
+  }
+  .promise-list li {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .promise-list svg {
+    width: 22px;
+    height: 22px;
+  }
+  #welcome-start {
+    width: 320px;
+  }
+  .welcome-skip {
+    font-size: 17px;
+  }
+}
+/* Short landscape screens: the words beside a smaller photo, so the action stays near the first view. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 600px) {
+  #welcome-dialog {
+    padding: max(12px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 16px
+      max(24px, env(safe-area-inset-left));
+  }
+  .welcome-layout {
+    /* the example photo gives the words room on a small phone turned sideways (568 px: «Set up the camera» fits) */
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(320px, 42vw));
+    grid-template-areas: "top top" "text photo";
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 12px;
+    max-width: 960px;
+  }
+  .example-card {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .example-card figcaption {
+    display: none;
+  }
+  .example-photo {
+    border-radius: 16px;
+  }
+  .welcome-text {
+    gap: 8px;
+  }
+  #welcome-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .welcome-body {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .promise-list li {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .promise-list svg {
+    width: 18px;
+    height: 18px;
+  }
+  #welcome-start {
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    margin-top: 4px;
+  }
+}

@@ -1,0 +1,457 @@
+/* Visit selection, saved states, visit and photo cards, actions and confirmation controls. */
+/* Visit list and cards. */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0;
+}
+.section-header h2 {
+  margin: 0;
+}
+#save-pending {
+  width: 100%;
+  margin: 0 0 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+  font-size: clamp(14px, 4vw - 0.5px, 17px);
+}
+@media (max-width: 359px) {
+  #save-pending img.icon {
+    display: none;
+  }
+}
+#save-pending-notice,
+#save-status {
+  margin: -4px 2px 12px;
+  text-align: center;
+}
+#save-pending-notice:empty,
+#save-status:empty {
+  display: none;
+}
+.segmented {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--panel-alt);
+  border-radius: 999px;
+  padding: 4px;
+  margin: 0 0 10px;
+}
+.segmented button {
+  min-height: 44px;
+  border-radius: 999px;
+  background: none;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.segmented button.is-on {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 6px 8px;
+  scrollbar-width: none;
+}
+@media (min-width: 600px) {
+  #panel-visits .chips {
+    flex-wrap: wrap;
+    max-height: 162px;
+    scrollbar-width: thin;
+  }
+}
+.chips button {
+  flex: none;
+  max-width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 0 16px;
+  background: var(--panel);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chips button.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+/* During visit selection, the save button and selection count stay visible above the scrolling list. */
+.visit-view-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+#choose-visits {
+  flex: none;
+  min-height: 44px;
+  margin: 4px 0 10px;
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 0 18px;
+  background: var(--panel);
+}
+#choose-visits[hidden] {
+  display: none;
+}
+#choose-visits[aria-pressed="true"],
+.choose-day[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#panel-visits.is-selecting #save-panel {
+  position: sticky;
+  top: calc(max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) + var(--sticky-tabs-height, 0px));
+  z-index: 6;
+  margin: 0 -12px 10px;
+  padding: 10px 12px 2px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--line);
+}
+#selection-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+#selection-row[hidden],
+#saved-state-chips[hidden] {
+  display: none;
+}
+#selection-text {
+  flex: 1;
+  font-weight: 700;
+  font-size: 15px;
+}
+#finish-selection {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.choose-day {
+  min-height: 44px;
+  margin: 0 0 10px;
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 0 16px;
+  background: var(--panel);
+}
+.visit-card {
+  position: relative;
+}
+.visit-card .saved-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+/* Saved badges use fixed greens because the dark theme uses lime for selected cards. */
+.visit-card .saved-badge.is-saved {
+  background: #d8f3e0;
+  color: #145c32;
+}
+.visit-card .saved-badge.is-downloaded {
+  background: var(--panel);
+  color: var(--ink);
+}
+.visit-card .source-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--panel);
+  color: var(--ink);
+}
+.visit-card .source-tag[hidden] {
+  display: none;
+}
+#panel-visits .selection-check {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 3px solid #fff;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--accent-ink);
+}
+#panel-visits.is-selecting .visit-card {
+  cursor: pointer;
+}
+#panel-visits.is-selecting .selection-check {
+  display: grid;
+}
+#panel-visits.is-selecting .visit-card.is-chosen {
+  box-shadow: 0 0 0 4px var(--accent);
+}
+#panel-visits.is-selecting .is-chosen > .selection-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#panel-visits.is-selecting .is-chosen > .selection-check::after {
+  content: "✓";
+}
+#panel-visits.is-selecting .visit-card.is-ineligible {
+  opacity: 0.55;
+  cursor: default;
+}
+#panel-visits.is-selecting .visit-card.is-ineligible .selection-check,
+#panel-visits.is-selecting .visit-card .actions,
+#panel-visits.is-selecting .visit-card .doubt-bar,
+#panel-visits.is-selecting .visit-card .species-choice {
+  display: none;
+}
+#visits-empty,
+.visits-note {
+  color: var(--muted);
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+.visits-note p {
+  margin: 0 0 12px;
+}
+#visits-empty img {
+  display: block;
+  width: min(60%, 220px);
+  aspect-ratio: 520 / 512;
+  margin: 0 auto 8px;
+}
+.visit-day {
+  margin: 16px 0 8px;
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 16px;
+}
+.is-unconfirmed {
+  margin: 20px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.is-unconfirmed summary {
+  min-height: 44px;
+  padding: 12px 4px;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(154px, 100%), 1fr));
+  gap: 10px;
+}
+@media (min-width: 900px) {
+  #visit-list .visit-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    gap: 16px;
+  }
+  #visit-list .visit-grid.is-large {
+    grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
+  }
+}
+@media (max-width: 349px) {
+  .visit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.visit-card,
+.photo-card {
+  background: var(--glass-plane, var(--panel));
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--glass-edge, var(--shadow));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.visit-card {
+  container: visit-card/inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.visit-card[hidden] {
+  display: none;
+}
+.thumbnail-button img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  cursor: zoom-in;
+}
+.thumbnail-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: #000;
+  border-radius: 0;
+  overflow: hidden;
+}
+.thumbnail-button:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--accent);
+}
+.visit-card .visit-info,
+.photo-card figcaption {
+  padding: 9px 13px 12px;
+  font-size: 13px;
+}
+.visit-card .visit-info small,
+.photo-card small {
+  color: var(--muted);
+  display: block;
+  font-size: inherit;
+  margin-top: 2px;
+}
+.visit-card .species-name,
+.photo-card .species-name {
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.25;
+}
+@media (max-width: 899px) {
+  .visit-card .species-name,
+  .photo-card .species-name {
+    font-size: 15px;
+  }
+}
+@media (max-width: 349px) {
+  .visit-card .species-name,
+  .photo-card .species-name {
+    font-size: 14px;
+  }
+  .visit-card .visit-info,
+  .photo-card figcaption {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+.visit-card .species-name i {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+.visit-card .actions {
+  display: flex;
+  margin-top: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 8px 10px;
+}
+@container visit-card (max-width: 161px) {
+  .visit-card .actions {
+    padding-inline: 0;
+    gap: 2px;
+  }
+}
+.visit-card .actions button {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.visit-card .actions button:last-child {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+.visit-card .actions button:last-child img.icon {
+  margin: 0;
+}
+.visit-card .actions button.button-danger {
+  background: var(--rec);
+  color: var(--rec-ink);
+  width: auto;
+  min-width: 76px;
+  flex: 1.6;
+  font-size: 13px;
+}
+@container visit-card (max-width: 300px) {
+  .visit-card .actions .button-label {
+    display: none;
+  }
+  .visit-card .actions .save-button {
+    flex: none;
+    width: 44px;
+    padding: 0;
+  }
+  .visit-card .actions .save-button img.icon {
+    margin: 0;
+  }
+}
+.visit-card .doubt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 10px;
+  border-top: 1px dashed var(--line);
+  font-weight: 800;
+  font-size: 14px;
+}
+.visit-card .doubt-bar span {
+  flex: 1 0 100%;
+  padding: 0 4px;
+}
+.visit-card .doubt-bar button {
+  flex: 1 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.visit-card .species-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 8px 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+}
+.visit-card .species-choice span {
+  flex: 1 0 100%;
+  padding: 0 4px;
+  font-weight: 800;
+}
+/* a long species name wraps inside its button rather than widening the card on a 320-px screen */
+.visit-card .species-choice button {
+  flex: 1 1 auto;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

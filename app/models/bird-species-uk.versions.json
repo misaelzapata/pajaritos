@@ -1,0 +1,14 @@
+{
+  "current": 5,
+  "versions": [
+    {
+      "version": 5,
+      "name": "birds_uk_v5",
+      "file": "bird-species-uk-v5.onnx",
+      "bytes": 19229408,
+      "sha256": "60fc5c05854631b74cde576310ab4fbec2f050f88077e4f6c7e151ce2d55bc19",
+      "input_px": 320,
+      "metadata_sha256": "d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974"
+    }
+  ]
+}

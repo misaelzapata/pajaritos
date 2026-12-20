@@ -1,0 +1,622 @@
+/* Date shortcuts and filter controls follow the same order as Multivista. */
+.date-row,
+.date-shortcuts,
+.visit-quick,
+.filter-choice,
+.picker-title-row,
+.picker-months,
+.filter-actions,
+#picker-recent-dates,
+#saved-state-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.date-shortcuts {
+  flex: 1;
+}
+.date-row svg {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.date-shortcuts button,
+.round-filter,
+.visit-quick button,
+.picker-sheet button,
+.period-controls :is(#visit-day-label, #stats-day-label) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 24px;
+  padding: 7px 12px;
+  font-size: 14px;
+  line-height: 1.22;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--glass-soft, var(--panel-alt));
+}
+.date-shortcuts :is(small, span) {
+  white-space: nowrap;
+}
+.date-shortcuts :is(button span:nth-child(2)) {
+  display: none;
+}
+.date-shortcuts small {
+  font-size: inherit;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.date-shortcuts.large-counts small {
+  display: none;
+}
+.date-pick,
+.round-filter {
+  flex: none;
+}
+.date-row button[aria-pressed="true"],
+.visit-quick button[aria-pressed="true"],
+.filter-choice.is-filtered button,
+.picker-sheet button[aria-pressed="true"],
+.picker-sheet .button-primary {
+  background: var(--action);
+  color: var(--action-ink);
+}
+#visit-filter-number {
+  border-radius: 999px;
+  padding: 2px 5px;
+  background: var(--panel);
+  color: var(--action);
+  font-size: 12px;
+}
+#visit-dates {
+  grid-template-columns: minmax(0, 1fr);
+  container: visitdates / inline-size;
+  padding-block: 4px;
+}
+#visit-date-summary {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  padding-inline: 3px;
+  overflow-wrap: anywhere;
+}
+.visit-filter-names {
+  color: var(--action);
+}
+.period-controls :is(#visit-day-label, #stats-day-label) {
+  border-radius: 16px;
+}
+#stats-day-controls {
+  flex: 1 1 290px;
+  max-width: 370px;
+}
+.period-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.period-controls button {
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+  overflow-wrap: normal;
+}
+.period-controls :is(#visit-day-label, #stats-day-label, #visit-month) {
+  min-width: 0;
+  width: 100%;
+  padding: 6px;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 650;
+}
+#visit-month {
+  padding-inline: 6px 24px;
+  background-position: right 6px center;
+}
+.period-controls[hidden],
+#picker-weeks[hidden],
+#picker-days[hidden] {
+  display: none;
+}
+#visit-range {
+  padding-top: 5px;
+}
+.visit-quick {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.filter-choice {
+  max-width: 100%;
+  flex: 1;
+  gap: 3px;
+}
+.filter-choice button:first-child {
+  min-width: 0;
+  flex: 1;
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.filter-choice.is-filtered #visit-open-species {
+  font-size: 13px;
+  gap: 5px;
+  padding-inline: 9px;
+}
+.filter-choice button:first-child::after {
+  content: "";
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 3px 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+.filter-choice button + button {
+  padding: 0;
+}
+.visit-quick #visit-only-unconfirmed {
+  width: 100%;
+}
+.picker-sheet {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 12px 19px 17px;
+  width: min(428px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(850px, calc(100dvh - 30px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 18px 90px -12px #0d211e4d;
+}
+.picker-sheet::backdrop {
+  background: rgb(8 20 13 / 0.58);
+}
+html:has(.picker-sheet[open]) {
+  overflow: hidden;
+}
+.picker-title-row {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.picker-title-row h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.picker-title-row button,
+.picker-months button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+}
+#picker-mode {
+  flex: 1;
+  margin: 0 8px 0 0;
+}
+#picker-mode button {
+  flex: 1;
+  width: auto;
+  padding-inline: 9px;
+  background: transparent;
+  color: var(--ink);
+}
+#picker-mode button.is-on {
+  background: var(--action);
+  color: var(--action-ink);
+  box-shadow: none;
+}
+#picker-weeks {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 10px;
+}
+#picker-weeks button {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+#picker-weeks small {
+  font-weight: 550;
+  font-size: inherit;
+}
+@media (max-width: 366px) {
+  #picker-weeks button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+.picker-sheet h3 {
+  font-size: 16px;
+  margin: 12px 0 8px;
+}
+.picker-months {
+  margin-top: 12px;
+  gap: 10px;
+}
+.picker-months button {
+  font-size: 24px;
+}
+.picker-months select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding-block: 8px;
+  font-size: 16px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 22px;
+  background-color: var(--bg);
+}
+.picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  align-items: center;
+  margin: 14px 0 10px;
+}
+.picker-days span {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.picker-days button {
+  min-width: 0;
+  padding: 0;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--action) var(--heat, 0%), var(--panel));
+}
+.picker-days [data-level="1"] {
+  --heat: 12%;
+}
+.picker-days [data-level="2"] {
+  --heat: 24%;
+}
+.picker-days [data-level="3"] {
+  --heat: 36%;
+}
+.picker-days [data-level="4"] {
+  --heat: 49%;
+}
+.picker-days button:disabled {
+  color: var(--muted);
+  background: transparent;
+  opacity: 0.62;
+}
+.picker-days button[aria-current="date"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.picker-days button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+.picker-sheet .notice {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.picker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+#picker-recent-dates,
+#saved-state-chips {
+  flex-wrap: wrap;
+}
+#species-filter-search {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--panel-alt);
+  padding: 9px 15px;
+  margin-bottom: 8px;
+}
+#species-chips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: min(379px, 50dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  gap: 3px;
+  padding: 3px;
+}
+#species-chips button {
+  white-space: normal;
+  min-width: 0;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 14px;
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}
+#species-chips button:not(.is-on) {
+  background: transparent;
+}
+#species-chips button.is-on::after {
+  content: "✓";
+  flex: none;
+}
+#filter-unconfirmed {
+  margin-bottom: 8px;
+}
+.filter-actions {
+  padding: 12px 0 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.filter-actions button {
+  flex: 1 0 max-content;
+  max-width: 100%;
+}
+#visit-filter-sheet[data-primary="saved"] :is(#species-options, #filter-unconfirmed),
+#visit-filter-sheet[data-primary="species"] :is(#saved-options, #filter-unconfirmed) {
+  display: none;
+}
+@container visitdates (max-width:620px) {
+  .date-shortcuts button {
+    flex: 1;
+  }
+  .date-shortcuts button small,
+  .round-filter span,
+  .date-pick span {
+    display: none;
+  }
+  .round-filter,
+  .date-shortcuts button.date-pick {
+    width: 44px;
+    flex: 0 0 44px;
+    padding: 0;
+  }
+  .round-filter {
+    position: relative;
+  }
+  #visit-filter-number {
+    position: absolute;
+    right: 0;
+    top: -2px;
+    box-shadow: 0 0 0 1px var(--action);
+    font-size: 12px;
+  }
+}
+@container visitdates (max-width:465px) {
+  .date-shortcuts [data-period] span:first-child {
+    display: none;
+  }
+  .date-shortcuts [data-period] span:nth-child(2) {
+    display: inline;
+  }
+  .date-shortcuts button {
+    padding-inline: 6px;
+  }
+}
+@container visitdates (max-width:305px) {
+  .date-row,
+  .date-shortcuts {
+    gap: 3px;
+  }
+  .date-shortcuts button {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  .date-shortcuts [data-period="week"] {
+    flex: 1.34;
+  }
+}
+@media (max-width: 759px), (max-height: 500px) {
+  .visit-quick {
+    display: none;
+  }
+  .picker-sheet {
+    top: auto;
+    margin-bottom: 0;
+    width: min(100%, 475px);
+    max-height: calc(100dvh - 14px);
+    border-radius: 24px 24px 0 0;
+    padding: 12px 14px max(16px, env(safe-area-inset-bottom));
+  }
+  .picker-actions button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 366px) {
+  .picker-days {
+    gap: 2px;
+  }
+  .picker-sheet {
+    padding-inline: 9px;
+  }
+  .picker-months {
+    gap: 5px;
+  }
+}
+/* Seven 44px touch targets fit at 320px when the calendar borrows four pixels from each panel inset. */
+@media (max-width: 339px) {
+  .picker-days {
+    margin-inline: -4px;
+    column-gap: 0;
+  }
+  .picker-days button {
+    border: 1px solid var(--panel);
+  }
+}
+/* Keep the month and interval actions in reach on short phones, even with six rows of days. */
+@media (max-height: 620px) {
+  #date-picker {
+    max-height: calc(100dvh - 8px);
+    padding-block: 8px max(10px, env(safe-area-inset-bottom));
+  }
+  #date-picker .picker-title-row {
+    margin-bottom: 0;
+  }
+  .picker-months {
+    margin-top: 6px;
+  }
+  .picker-days {
+    margin-block: 6px 0;
+    row-gap: 2px;
+  }
+  .picker-days span {
+    line-height: 18px;
+  }
+  #picker-guide {
+    margin: 6px 0 0;
+    line-height: 1.25;
+  }
+  .picker-actions {
+    row-gap: 5px;
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+}
+@media (min-width: 1100px) and (min-height: 501px) {
+  #date-picker[open] {
+    inset: var(--picker-top) auto auto var(--picker-left);
+    margin: 0;
+  }
+}
+@media (min-width: 760px) and (min-height: 501px) {
+  #visit-filter-sheet[open] {
+    inset: var(--picker-top) auto auto var(--picker-left);
+    margin: 0;
+  }
+  [data-appearance] .visit-tools:not(:has(.has-long-name)) .visit-filter-names {
+    display: none;
+  }
+  [data-appearance] #panel-visits.is-active {
+    display: grid;
+    grid-template-columns: clamp(276px, 26vw, 318px) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  [data-appearance] #panel-visits .visit-tools {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: calc(78px + var(--multivista-banner-height, 0px));
+    max-height: calc(100dvh - 98px - var(--multivista-banner-height, 0px));
+    overflow-y: auto;
+    border-radius: 22px;
+    background: var(--glass-plane, var(--panel));
+    box-shadow: var(--glass-edge, var(--shadow));
+  }
+  [data-appearance] #panel-visits .visit-stage {
+    --visit-cell: clamp(196px, 22vw, 225px);
+    display: block;
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  [data-appearance] .visit-quick {
+    display: grid;
+    margin: 0;
+    gap: 7px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-appearance] .visit-tools .visit-view-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 8px;
+  }
+  [data-appearance] .visit-tools #choose-visits:not([aria-pressed="true"]) {
+    color: var(--action);
+    border: 1px solid currentColor;
+    background: transparent;
+  }
+  [data-appearance] .visit-tools .section-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 10px;
+  }
+  [data-appearance] .visit-tools :is(#choose-visits, #reel-open, #list-mode) {
+    width: 100%;
+    margin-inline: 0;
+  }
+  [data-appearance] .visit-tools :is(.segmented, .section-header, h2) {
+    margin: 0;
+  }
+  [data-appearance] #visit-row {
+    display: grid;
+    gap: 0;
+  }
+  [data-appearance] #visit-row .round-filter {
+    display: none;
+  }
+  [data-appearance] #visit-shortcuts {
+    display: grid;
+    /* The longest label with its count depends on the language and the selected dates. */
+    grid-template-columns: repeat(3, minmax(max-content, 1fr)) 44px;
+    gap: 4px;
+  }
+  [data-appearance] #visit-shortcuts button {
+    font-size: 13px;
+    padding: 6px 2px;
+    gap: 4px;
+    width: 100%;
+    border-radius: 18px;
+  }
+  @container visitdates (min-width: 272px) {
+    [data-appearance] #visit-shortcuts:not(.large-counts) small {
+      display: inline;
+      font-size: inherit;
+    }
+  }
+  [data-appearance] #visit-shortcuts .date-pick span {
+    display: none;
+  }
+  [data-appearance] #panel-visits .visit-stage .visit-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--visit-cell)), 1fr));
+  }
+  [data-appearance] #panel-visits .visit-stage .visit-grid.is-large {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  }
+}
+@media (hover: hover) {
+  .picker-sheet button:enabled:hover,
+  .date-row button:hover,
+  .filter-choice button:hover {
+    box-shadow: inset 0 0 0 2px var(--action);
+  }
+}

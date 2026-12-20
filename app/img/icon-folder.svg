@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Carpeta amarilla">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 17V11Q5 7 9 7H19L24 13H39Q43 13 43 17V36Q43 41 38 41H10Q5 41 5 36Z" fill="#f5a800"/>
+    <path d="M5 21Q5 17 9 17H39Q43 17 43 21V36Q43 41 38 41H10Q5 41 5 36Z" fill="#ffc93c"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Familia">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 42V38C5 31 9 28 15.5 28S26 32 26 39V42Z" fill="#3b8fd9"/>
+    <circle cx="15.5" cy="17" r="7.5" fill="#bf805b"/>
+    <path d="M23 42C23 36 26 33 32 33S41 36 41 42Z" fill="#6bbf59"/>
+    <circle cx="32" cy="25" r="5.5" fill="#f5c6a1"/>
+    <path d="M35 17C21 10 30 2 35 8C40 2 49 10 35 17Z" fill="#ff9f8a"/>
+  </g>
+</svg>

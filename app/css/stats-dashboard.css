@@ -1,0 +1,427 @@
+/* Local activity and the archive share colors and spacing with the visit filters. */
+#stats-summary {
+  container: visitdates / inline-size;
+  margin: 12px 0 4px;
+}
+#stats-summary .date-row {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+#stats-shortcuts {
+  flex: 1 0 min(100%, 460px);
+}
+#stats-period {
+  font-size: 14px;
+  color: var(--muted);
+}
+#stats-highlights,
+#stats-charts,
+#stats-columns,
+.stats-bird {
+  display: grid;
+  min-width: 0;
+}
+#stats-highlights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#stats-highlights > div,
+#stats-charts .card,
+#stats-quiet {
+  margin: 0;
+  background: var(--glass-plane, var(--panel));
+  box-shadow: var(--glass-edge, var(--shadow));
+  border-radius: 24px;
+}
+#stats-highlights > div {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 4px;
+  padding: 14px 20px;
+}
+#stats-highlights .stats-icon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  width: 46px;
+  height: 46px;
+}
+#stats-highlights b {
+  font-size: clamp(24px, 7cqi, 34px);
+  font-weight: 750;
+  line-height: 1.12;
+  color: var(--ok);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+#stats-highlights span,
+#stats-note,
+.stats-bird small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+#stats-note {
+  margin: 10px 2px 18px;
+}
+#stats-quiet {
+  text-align: center;
+  padding: 126px 18px 24px;
+  background-image: url("../img/empty-visits.webp");
+  background-repeat: no-repeat;
+  background-size: auto 94px;
+  background-position: center 18px;
+  text-wrap: balance;
+}
+#stats-charts {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+#stats-charts .card {
+  min-width: 0;
+  padding: 18px;
+}
+#stats-charts h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.stats-tools,
+.stats-tools [role="group"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stats-tools {
+  justify-content: space-between;
+}
+.stats-tools [role="group"] {
+  background: var(--glass-soft, var(--panel-alt));
+  border-radius: 24px;
+  padding: 3px;
+  gap: 0;
+}
+.stats-tools button,
+#stats-more {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 24px;
+  background: transparent;
+  padding: 5px 13px;
+}
+.stats-tools button[aria-pressed="true"] {
+  color: var(--action-ink);
+  background: var(--action);
+}
+#stats-insight {
+  display: grid;
+  gap: 2px;
+  margin: 16px 0 12px;
+  line-height: 1.4;
+}
+#stats-insight span {
+  font-size: 14px;
+  color: var(--muted);
+}
+#stats-insight strong {
+  font-size: 17px;
+}
+#stats-columns {
+  position: relative;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: clamp(112px, 28cqi, 174px);
+  margin: 12px 0 28px;
+  gap: clamp(2px, 0.5cqi, 6px);
+  background: linear-gradient(
+    transparent calc(50% - 1px),
+    var(--line) calc(50% - 1px),
+    var(--line) 50%,
+    transparent 50%
+  );
+}
+#stats-columns > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+#stats-columns i {
+  display: block;
+  position: relative;
+  width: min(100%, 36px);
+  min-height: 5px;
+  background: var(--ok);
+  border-radius: 12px;
+}
+#stats-columns b {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 650;
+  font-style: normal;
+  color: var(--ink);
+}
+#stats-columns .empty i {
+  min-height: 3px;
+  background: var(--line);
+}
+#stats-columns .peak i {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px #70470025;
+}
+#stats-columns small {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#stats-columns:not(.week) small {
+  left: 0;
+}
+#stats-view summary,
+#stats-more {
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--action);
+  padding-block: 12px;
+  cursor: pointer;
+}
+#stats-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 3px 18px;
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#stats-data > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+}
+#stats-data .peak {
+  color: var(--ok);
+  font-weight: 700;
+}
+#stats-data dd {
+  margin: 0;
+}
+#stats-ranking {
+  margin-top: 12px;
+  display: grid;
+  gap: 4px;
+}
+/* The ranking can be narrower than the viewport when it shares a row with the chart. */
+#stats-ranking:lang(ja) {
+  container: ranking / inline-size;
+}
+#stats-ranking .stats-bird {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  padding: 5px 8px 5px 5px;
+  border-radius: 18px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+/* Birds can share a common name. Keep the scientific name visible on narrow screens. */
+#stats-ranking .stats-bird > span:nth-child(2) {
+  min-width: 0;
+  white-space: normal;
+  text-wrap: balance;
+}
+#stats-ranking .stats-bird img,
+.stats-silhouette {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.stats-silhouette {
+  background: var(--panel-alt) url("../img/empty-visits.webp") center/contain no-repeat;
+}
+.stats-bird small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.stats-bird b {
+  color: var(--ok);
+  font-variant-numeric: tabular-nums;
+}
+#stats-ranking button.stats-bird {
+  grid-template-columns: 48px minmax(0, 1fr) auto 8px;
+}
+/* Keep the whole row tappable even when the count is the button. */
+#stats-ranking .stats-bird:has(.stats-open-count) {
+  position: relative;
+}
+#stats-ranking .stats-open-count {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  min-height: 44px;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+}
+#stats-ranking .stats-open-count::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#stats-ranking button::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--action);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+#stats-ranking button:is(:hover, :focus-visible),
+#stats-ranking .stats-bird:has(.stats-open-count:is(:hover, :focus-visible)),
+#stats-more:is(:hover, :focus-visible) {
+  background: var(--glass-soft, var(--panel-alt));
+}
+#stats-more {
+  width: 100%;
+  margin-top: 6px;
+}
+#stats-archive {
+  margin: 18px 0;
+}
+#stats-archive > summary {
+  margin-bottom: 10px;
+}
+@container visitdates (max-width:680px) {
+  #stats-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container visitdates (max-width:760px) {
+  #stats-period {
+    width: 100%;
+  }
+  #stats-shortcuts {
+    flex-basis: 100%;
+  }
+  #stats-shortcuts [data-period] {
+    flex: 1;
+  }
+  #stats-highlights {
+    gap: 7px;
+  }
+  #stats-highlights > div {
+    padding: 13px 8px;
+    border-radius: 18px;
+    justify-items: center;
+  }
+  #stats-charts .card {
+    padding: 15px;
+  }
+  #stats-note {
+    margin: 10px 4px 14px;
+  }
+}
+@container visitdates (max-width:560px) {
+  #stats-highlights .stats-icon {
+    display: none;
+  }
+}
+@container visitdates (max-width:355px) {
+  #stats-columns.week b {
+    font-size: 10px;
+  }
+}
+@container visitdates (max-width:375px) {
+  #stats-charts h3 {
+    font-size: 17px;
+  }
+  .stats-tools button {
+    padding-inline: 10px;
+  }
+  #stats-highlights span {
+    font-size: 13px;
+  }
+  #stats-columns.week small {
+    font-size: 11px;
+  }
+  #stats-ranking .stats-bird {
+    font-size: 15px;
+    gap: 6px;
+  }
+  #stats-charts .card {
+    padding: 12px;
+  }
+}
+@container visitdates (max-width:310px) {
+  .stats-tools [role="group"] {
+    width: 100%;
+  }
+  .stats-tools button {
+    flex: 1;
+  }
+  #stats-highlights > div {
+    padding-inline: 3px;
+  }
+  #stats-highlights b {
+    font-size: 21px;
+  }
+  #stats-highlights span {
+    font-size: 12px;
+  }
+  #stats-insight strong {
+    font-size: 15px;
+  }
+}
+@container ranking (max-width: 340px) {
+  #stats-ranking .stats-bird {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    min-height: 50px;
+    padding-inline: 0 4px;
+    gap: 4px;
+    font-size: clamp(14px, 5cqi, 16px);
+    font-variant-east-asian: proportional-width;
+  }
+  #stats-ranking button.stats-bird {
+    grid-template-columns: 40px minmax(0, 1fr) auto 8px;
+  }
+  #stats-ranking .stats-bird img,
+  #stats-ranking .stats-silhouette {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (forced-colors: active) {
+  #stats-columns i {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  #stats-columns .peak i {
+    background: Highlight;
+  }
+  #stats-columns .empty i {
+    background: GrayText;
+  }
+}

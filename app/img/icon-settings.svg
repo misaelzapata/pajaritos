@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ajustes">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 5H27L28 10Q31 11 33 13L38 11L42 17L38 21Q39 24 38 27L42 31L38 37L33 35Q31 37 28 38L27 43H21L20 38Q17 37 15 35L10 37L6 31L10 27Q9 24 10 21L6 17L10 11L15 13Q17 11 20 10Z" fill="#bde3f2"/>
+    <circle cx="24" cy="24" r="8" fill="#fff1c7"/>
+  </g>
+</svg>

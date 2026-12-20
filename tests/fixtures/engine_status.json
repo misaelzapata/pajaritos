@@ -1,0 +1,19 @@
+{
+  "lines": [], "shots": [], "cuenta": {},
+  "camaras": [
+    {"cam": "Garden", "f": "garden.jpg", "t": "12:00", "hace": 4, "version": "v130", "bateria": "85%", "giro": 0, "serviceWorker": "v130", "speciesModel": "v5", "cameraIssue": "", "reportAge": 2, "noSignal": false},
+    {"cam": "Porch", "f": "", "t": "", "hace": 0, "version": "v130", "bateria": "", "giro": 90, "starting": true, "cameraIssue": "busy", "reportAge": 70, "noSignal": true}
+  ],
+  "cameraNames": ["Garden", "Porch"],
+  "visitas": [
+    {"f": "garden.mp4", "poster": "frame.jpg", "ave": "bird.jpg", "avemini": "bird-small.jpg", "estado": "listo", "nombre": "Chingolo", "dur": "00:03", "d": "", "cam": "Garden", "mb": 1.125, "fps": "24", "cuantos": 1, "fallo": "", "v": "v130", "score": 0.94, "audio": false, "countedSpecies": ["Chingolo"], "aves": ["bird.jpg"], "nueva": true, "fav": false, "fav_bajado": 0, "hora": "12:00:00", "dia": "2026-12-16", "birds": 1, "birdCount": 1}
+  ],
+  "hoy": {"total": 1, "especies": {"Chingolo": 1}, "horas": [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0], "birds": 1, "birdsBySpecies": {"Chingolo": 1}},
+  "fecha": "2026-12-16", "masVisitas": false, "totalVisitas": 1, "totalTodas": 1,
+  "porCamara": {"Garden": 1}, "camerasLastDay": {"Garden": "2026-12-16"},
+  "speciesOptions": {"Chingolo": 1}, "speciesOptionsVisits": 1,
+  "dias": [{"dia": "2026-12-16", "n": 1, "birds": 1, "nuevas": 1}],
+  "nuevas": 1, "nuevasLista": 1, "unconfirmed": 0, "favs": 0,
+  "videos": {"usado": 12345678900, "tope": 25000000000, "recorta": false, "libre": 78000000000, "lleno": false, "calidad": "hd", "lento": false, "visitsShare": 50},
+  "ver": "sample", "equipo": "Test", "actual": "v130"
+}

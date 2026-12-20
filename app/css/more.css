@@ -1,0 +1,139 @@
+/* Public app information and downloads. */
+.more-panel {
+  width: min(100%, 680px);
+  margin: 0 auto;
+}
+.more-panel > h2 {
+  margin-bottom: 12px;
+}
+.more-card {
+  margin: 0;
+  font-size: 15px;
+}
+.more-card h3,
+.more-card p {
+  margin: 0;
+}
+.more-card h3 .about-link {
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+}
+.more-card p,
+.more-models span {
+  color: var(--muted);
+}
+.more-models {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.more-models li + li {
+  margin-top: 6px;
+}
+.more-models strong {
+  display: block;
+}
+.more-models strong[hidden] {
+  display: none;
+}
+
+#more-tabs {
+  display: grid;
+  width: min(100%, 400px);
+  margin-bottom: 16px;
+}
+#more-tabs button {
+  padding-inline: 6px;
+}
+#more-tabs [aria-selected="true"] {
+  color: var(--action);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.more-section {
+  display: grid;
+  gap: 14px;
+}
+.more-section[hidden],
+#more-tabs[hidden] {
+  display: none;
+}
+.download-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.download-links a,
+.more-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: var(--glass-soft, var(--panel-alt));
+  color: var(--ink);
+  text-decoration: none;
+}
+.download-links a[hidden],
+.more-open[hidden],
+.download-links[hidden] {
+  display: none;
+}
+.download-links span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.download-links a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid var(--action);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.download-links a:hover,
+.more-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.more-web img {
+  image-rendering: pixelated;
+}
+.more-open {
+  justify-content: center;
+  color: var(--action-ink);
+  background: var(--action);
+  font-weight: 700;
+  margin-top: 4px;
+}
+.more-links {
+  display: flex;
+  align-items: center;
+  gap: 0 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+.more-links[hidden] {
+  display: none;
+}
+.more-links .about-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+@media (min-width: 680px) and (min-height: 601px) {
+  .more-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: start;
+  }
+  #more-downloads {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}

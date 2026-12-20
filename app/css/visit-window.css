@@ -1,0 +1,160 @@
+/* Date and selection controls share the existing panels in both appearances. */
+#visit-dates {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#visit-dates label,
+#visit-selection-note,
+#visit-range-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+#visit-dates > label {
+  padding-inline-start: 4px;
+}
+#visit-dates :is(select, input) {
+  min-height: 44px;
+}
+#visit-dates select {
+  padding-block: 7px;
+}
+#visit-dates > :is(div, p) {
+  grid-column: 1 / -1;
+}
+#visit-dates input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink);
+  background: var(--panel);
+}
+#visit-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.visit-pages {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+}
+.visit-pages {
+  margin: 6px auto 16px;
+  width: min(100%, 360px);
+  text-align: center;
+}
+#visit-page {
+  min-height: 44px;
+  padding-block: 8px;
+  text-align: center;
+  font-size: 15px;
+  scroll-margin-top: calc(92px + var(--multivista-banner-height, 0px));
+}
+.is-selecting #visit-page {
+  scroll-margin-top: calc(220px + var(--multivista-banner-height, 0px));
+}
+#visit-pages-end {
+  margin-top: 20px;
+}
+.visit-pages button {
+  border-radius: 50%;
+  min-height: 44px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+#visit-clear,
+#visit-selection-tools button {
+  font-size: 15px;
+  padding: 0 13px;
+  min-height: 44px;
+  border-radius: 999px;
+}
+#visit-clear {
+  color: var(--action);
+  background: var(--panel);
+  margin-bottom: 10px;
+}
+#visit-selection-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0 0 12px;
+}
+#visit-selection-tools [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#visit-selection-note {
+  flex-basis: 100%;
+  margin: 0 2px;
+}
+#visit-save-scope {
+  margin: -2px 4px 12px;
+  text-align: center;
+}
+#visit-selection-note:empty,
+#save-pending[hidden] + #visit-save-scope,
+#panel-visits.is-showing-photos #save-panel {
+  display: none;
+}
+@media (min-width: 760px) and (min-height: 501px) {
+  [data-appearance] #visit-dates {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    margin: 0;
+  }
+  [data-appearance] #visit-dates input {
+    padding-inline: 3px;
+    font-size: 15px;
+  }
+  [data-appearance] #panel-visits.is-selecting #save-panel {
+    margin-inline: 0;
+    border-radius: 18px;
+    background: var(--glass-plane, var(--panel));
+    box-shadow: var(--glass-edge, var(--shadow));
+    backdrop-filter: blur(22px);
+  }
+}
+/* The fixed reconnect button occupies the top 48px plus a 12px margin on each side. */
+body:has(> #multivista-reconnect:not([hidden])) #save-panel {
+  --sticky-tabs-height: 72px;
+}
+@media (min-width: 900px) and (min-height: 601px) {
+  [data-appearance] #panel-visits.is-selecting #save-panel {
+    top: calc(76px + var(--multivista-banner-height, 0px));
+  }
+}
+@media (max-width: 375px), (orientation: landscape) and (max-height: 600px) {
+  #panel-visits #list-mode button {
+    padding-inline: 8px;
+  }
+  #panel-visits #choose-visits {
+    padding-inline: 12px;
+  }
+  #visit-selection-tools button,
+  #visit-page {
+    font-size: 14px;
+    padding-inline-start: 8px;
+  }
+  #panel-visits .choose-day {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  #panel-visits.is-selecting #save-panel {
+    position: static;
+  }
+}

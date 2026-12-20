@@ -1,0 +1,196 @@
+/* Photo identification controls, confidence badges and species results. */
+/* Photo identification screen. */
+#identify-camera {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+#identify-preview {
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 20px;
+  object-fit: contain;
+}
+#identify-view {
+  margin: 12px 0;
+}
+#identify-canvas {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 20px;
+  background: #000;
+  display: block;
+}
+#identify-canvas.has-choices {
+  cursor: pointer;
+}
+/* Marking the bird: a drag draws the square, so the page must not scroll under the finger. */
+#identify-canvas.is-marking {
+  cursor: crosshair;
+  touch-action: none;
+  outline: 3px dashed var(--accent);
+  outline-offset: -3px;
+}
+#identify-status {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+/* While it works, a turning ring before the line: it turns on the compositor, so it keeps turning while a big
+   photo is decoded. */
+#identify-status.is-working::before {
+  content: "";
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 10px;
+  vertical-align: -0.15em;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: identify-turn 0.9s linear infinite;
+}
+@keyframes identify-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #identify-status.is-working::before {
+    animation-duration: 3s;
+  }
+}
+.identify-actions {
+  margin: 4px 0 12px;
+}
+.identify-result {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 0 0 12px;
+  box-shadow: var(--shadow);
+}
+.identify-result[hidden] {
+  display: none;
+}
+.identify-result .result-name {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.identify-result .result-scientific {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 14px;
+}
+.identify-result .result-confidence {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.confidence-high {
+  background: #d8f3e0;
+  color: #145c32;
+}
+.confidence-medium {
+  background: #fff1c7;
+  color: #5a4300;
+}
+.confidence-low {
+  background: #ffe2d6;
+  color: #7a2e10;
+}
+.confidence-none {
+  background: var(--panel-alt);
+  color: var(--muted);
+}
+.identify-result .result-others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.identify-result .result-others[hidden] {
+  display: none;
+}
+/* The species' facts: the size on its own line, how common it is as a tag, and the
+   iNaturalist count small, under the links. */
+.identify-result .result-photo {
+  margin: 10px 0 0;
+}
+.identify-result .result-photo img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--panel-alt);
+}
+.identify-result .result-photo figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.identify-result .result-photo a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+}
+.identify-result .result-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.identify-result .result-facts[hidden] {
+  display: none;
+}
+.identify-result .result-size {
+  flex-basis: 100%;
+}
+.identify-result .result-commonness {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.identify-result .result-commonness[hidden] {
+  display: none;
+}
+.identify-result .result-records {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.identify-result .result-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.identify-result .result-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--panel-alt);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}

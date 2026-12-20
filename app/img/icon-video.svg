@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cámara de video">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 20L40 14Q43 12 43 16V35Q43 39 40 37L31 31Z" fill="#ffc93c"/>
+    <rect x="5" y="12" width="28" height="27" rx="6" fill="#3b8fd9"/>
+    <rect x="11" y="19" width="15" height="13" rx="3" fill="#bde3f2"/>
+  </g>
+</svg>

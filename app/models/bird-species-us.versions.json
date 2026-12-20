@@ -1,0 +1,23 @@
+{
+  "current": 6,
+  "versions": [
+    {
+      "version": 4,
+      "name": "birds_us_v4",
+      "file": "bird-species-us-v4.onnx",
+      "bytes": 22155282,
+      "sha256": "6e90fcfab358fe1f8f78cf17e10ca3571854620c3f3aa43ceb9c744e468d3dfe",
+      "input_px": 256,
+      "metadata_sha256": "0da3364d9059e6a5c682d995a1be5cef9df49fc1b6df09a2b3cec0a3e61e747b"
+    },
+    {
+      "version": 6,
+      "name": "birds_us_v6",
+      "file": "bird-species-us-v6.onnx",
+      "bytes": 21678680,
+      "sha256": "380abca73c149e9a39a6c41166e970036b59a3f71918cdd119b95c2ace75d38b",
+      "input_px": 256,
+      "metadata_sha256": "5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+// Localized species names and search text.
+import { japaneseName } from "./japanese-names.js";
+import { language, t } from "./i18n.js";
+import { selectedRegion } from "../species/selected-list.js";
+import { regionalCatalog } from "../species/regional-package.js";
+import { isNamedSpecies, joinDisplayNames } from "./format.js";
+import { refreshStats } from "../screens/stats-panel.js";
+import { renderVisits } from "../screens/visits-list.js";
+export const englishSpeciesNames = new Map();
+const namesByRegion = new Map();
+const japaneseSpeciesNames = new Map();
+// Shares the pending loadSpeciesNames request across callers.
+const speciesNamesLoads = new Map();
+export function loadSpeciesNames() {
+  const region = selectedRegion();
+  if (!region) return Promise.resolve();
+  if (!speciesNamesLoads.has(region)) {
+    const request = Promise.all([
+      regionalCatalog(region).catch(() => null),
+      // Older versions already cached these translations, including names in carried visit history.
+      globalThis.caches
+        ?.match("models/aves.json")
+        .then((response) => response?.json())
+        .catch(() => null),
+    ]).then((modelCatalogs) => {
+      if (!modelCatalogs[0] || region !== selectedRegion()) speciesNamesLoads.delete(region);
+      if (region !== selectedRegion()) return;
+      if (modelCatalogs[0]) {
+        const names = new Map();
+        for (const [scientific, en, es] of modelCatalogs[0].labels) {
+          if (es && en) names.set(es, { en, ja: japaneseName(scientific) });
+        }
+        namesByRegion.set(region, names);
+      }
+      for (const catalog of modelCatalogs)
+        for (const label of (Array.isArray(catalog) ? catalog : catalog && catalog.labels) || [])
+          if (label && label[1]) {
+            const [scientific, en, es] = label;
+            if (es && !englishSpeciesNames.has(es)) englishSpeciesNames.set(es, en);
+            const ja = japaneseName(scientific);
+            if (ja && !japaneseSpeciesNames.has(es || en)) japaneseSpeciesNames.set(es || en, ja);
+          }
+      if (language !== "es") {
+        renderVisits();
+        refreshStats();
+      }
+    });
+    speciesNamesLoads.set(region, request);
+  }
+  return speciesNamesLoads.get(region);
+}
+export { isNamedSpecies };
+export function displayName(speciesNameText, scientific) {
+  if (speciesNameText && !isNamedSpecies(speciesNameText)) return t("visits.unidentified");
+  if (!speciesNameText || language === "es") return speciesNameText;
+  const local = namesByRegion.get(selectedRegion())?.get(speciesNameText);
+  if (language === "ja") {
+    if (scientific) return japaneseName(scientific) || speciesNameText;
+    const ja = local?.ja || japaneseSpeciesNames.get(speciesNameText);
+    if (ja) return ja;
+  }
+  return local?.en || englishSpeciesNames.get(speciesNameText) || speciesNameText;
+}
+
+// Keep the stored Spanish and English labels intact. The scientific name travels with the visit.
+export function speciesName(species) {
+  if (language === "ja") {
+    const scientific = species.sci || species.scientific;
+    if (scientific) return japaneseName(scientific) || species.en || species.es;
+    return displayName(species.es || species.en);
+  }
+  return (language === "en" && species.en) || species.es || species.en;
+}
+export function displayNameList(speciesNames, saved = []) {
+  // A local common name can belong to different species in the current and the recorded country.
+  return joinDisplayNames(
+    speciesNames.map((name) => {
+      const stored = saved.find((entry) => (entry?.es || entry?.en) === name);
+      if (language === "ja" && stored) return speciesName(stored);
+      return language === "en" && stored?.en ? stored.en : displayName(name);
+    }),
+  );
+}
+// Stores an English display name for a known species name.
+export function rememberEnglishSpeciesName(item, item2) {
+  return englishSpeciesNames.set(item, item2);
+}

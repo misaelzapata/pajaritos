@@ -1,0 +1,27 @@
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{canonical}}" />
+{{>alternates}}    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{brand}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:locale" content="{{ogLocale}}" />
+{{>otherLocales}}    <meta property="og:image" content="{{wide}}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{shareAlt}}" />
+    <meta property="og:image" content="{{square}}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="{{shareAlt}}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="{{wide}}" />
+    <meta name="twitter:image:alt" content="{{shareAlt}}" />
+    <script type="application/ld+json">
+{{>structuredData}}
+    </script>

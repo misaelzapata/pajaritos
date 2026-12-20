@@ -1,0 +1,172 @@
+/* The computer choices use the same cream ground, green actions and soft edges as Multivista. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.site-header .back {
+  margin-right: auto;
+}
+.back::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 0 3px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+.download-page {
+  --page-width: 820px;
+  --rim: rgba(255, 255, 255, 0.82);
+  --surface: rgba(255, 253, 247, 0.8);
+  --edge: #d5dfd0;
+  --tint: rgba(96, 163, 105, 0.14);
+  position: relative;
+  margin-block: auto;
+  padding: clamp(8px, 4vw, 38px) 0 clamp(40px, 7vw, 82px);
+  text-align: center;
+  isolation: isolate;
+}
+.download-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10% 0 15%;
+  background: radial-gradient(ellipse closest-side, var(--tint), transparent);
+}
+.download-page .brand-logo {
+  width: fit-content;
+  margin: auto;
+}
+.download-page h1 {
+  margin: 22px auto 0;
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -0.035em;
+  line-height: 1.09;
+  text-wrap: balance;
+}
+.download-page h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+.download-page p {
+  color: var(--muted);
+  margin: 8px 0 0;
+  text-wrap: balance;
+}
+.download-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: clamp(26px, 5vw, 42px) 0 0;
+  list-style: none;
+}
+.download-options li,
+.web-option {
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: inset 0 1px var(--rim), 0 4px 16px rgba(35, 64, 47, 0.045);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.download-options li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 24px 16px 16px;
+}
+.package-link,
+.download-page .coming-soon {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.package-link {
+  color: var(--action-ink);
+  background: var(--action);
+  border-radius: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.package-link:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.web-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  margin-top: 24px;
+  text-align: left;
+}
+.web-option p {
+  font-size: 15px;
+}
+.web-option .watch-action {
+  flex: none;
+  min-height: 52px;
+  width: min(100%, 220px);
+  margin-top: 0;
+  border-radius: 16px;
+  font-size: 17px;
+}
+@media (max-width: 660px) {
+  .download-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .download-options li {
+    grid-template-columns: 1fr minmax(120px, 55%);
+    align-items: center;
+    padding: 12px 12px 12px 16px;
+    text-align: left;
+    gap: 8px;
+  }
+  .download-options h2 {
+    font-size: 18px;
+    grid-row: 1 / span 1;
+  }
+  .package-link,
+  .download-page .coming-soon {
+    grid-column: 2;
+    padding-inline: 6px;
+    text-align: center;
+  }
+  .web-option {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 16px;
+    margin-top: 10px;
+  }
+  .web-option .watch-action {
+    width: 100%;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .download-page {
+    --rim: rgba(255, 255, 255, 0.1);
+    --surface: rgba(30, 32, 31, 0.86);
+    --edge: #41443e;
+    --tint: rgba(255, 190, 46, 0.1);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .download-options li,
+  .web-option {
+    background: var(--panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

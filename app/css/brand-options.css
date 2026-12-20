@@ -1,0 +1,482 @@
+/* Keep the compact header in its normal flow. Hidden marks never compete for space with Help. */
+.logo-classic,
+.logo-pole {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.logo img.logo-pixel,
+.logo .logo-pole,
+[data-logo^="pole-"] .logo-classic,
+[data-logo="pixel"] .logo-classic {
+  display: none;
+}
+[data-logo^="pole-"] .logo-pole {
+  display: inline-flex;
+}
+[data-logo="pixel"] .logo img.logo-pixel,
+.sample-pixel {
+  display: block;
+  background: #fff8ec;
+  border-radius: 13px;
+  object-fit: contain;
+  padding-right: 4px;
+}
+
+.logo-pole img,
+.sample-high,
+.sample-low,
+.ridge-pole,
+.logo-pixel {
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.logo-pole img {
+  height: 44px;
+  width: auto;
+}
+[data-pole-height="short"] .logo-pole img {
+  height: 31px;
+}
+/* Reserve each artwork's width before it arrives, including in the logo chooser. */
+img[src$="/pole-1.webp"] {
+  aspect-ratio: 60 / 52;
+}
+img[src$="/pole-tall-1.webp"] {
+  aspect-ratio: 60 / 100;
+}
+img[src$="/pole-2.webp"] {
+  aspect-ratio: 62 / 53;
+}
+img[src$="/pole-tall-2.webp"] {
+  aspect-ratio: 62 / 101;
+}
+img[src$="/pole-3.webp"] {
+  aspect-ratio: 64 / 55;
+}
+img[src$="/pole-tall-3.webp"] {
+  aspect-ratio: 64 / 103;
+}
+img[src$="/pole-4.webp"] {
+  aspect-ratio: 63 / 68;
+}
+img[src$="/pole-tall-4.webp"] {
+  aspect-ratio: 63 / 116;
+}
+.pole-height {
+  min-height: 44px;
+  margin-top: 8px;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.pole-height input {
+  order: -1;
+  margin: 0;
+  accent-color: var(--action);
+}
+.entry-landscape {
+  position: relative;
+}
+.ridge-pole {
+  height: 96%;
+  max-height: 98px;
+  position: absolute;
+  left: 9%;
+  bottom: 0;
+}
+[data-pole-height="short"] .ridge-pole {
+  height: 74%;
+}
+.sample-high,
+.sample-low {
+  margin-top: 8px;
+  height: 64px;
+  max-width: 80%;
+}
+.sample-low {
+  height: 46px;
+}
+[data-pole-height="short"] .sample-high,
+[data-pole-height="tall"] .sample-low,
+.entry-landscape .ridge-outline,
+[data-ridge="simple"] .entry-landscape > div {
+  display: none;
+}
+[data-ridge="simple"] .entry-landscape .ridge-outline,
+.brand-sample .ridge-outline {
+  display: block;
+  width: 100%;
+  height: 68%;
+  position: absolute;
+  inset: auto 0 0;
+  fill: #6fbd6c;
+}
+.ridge-pole {
+  z-index: 1;
+}
+[data-ridge="plateau"] .entry-landscape .entry-day,
+.plateau .entry-day {
+  background-image:
+    url("../img/welcome/plateau-near.webp"), url("../img/welcome/plateau-middle.webp"),
+    url("../img/welcome/plateau-far.webp"), url("../img/welcome/cloud.webp"),
+    linear-gradient(to bottom, transparent, #ffdf9d);
+}
+[data-ridge="plateau"] .entry-landscape .entry-night,
+.plateau .entry-night {
+  background-image:
+    url("../img/welcome/plateau-near-night.webp"), url("../img/welcome/plateau-middle-night.webp"),
+    url("../img/welcome/plateau-far-night.webp"), url("../img/welcome/moon.webp"),
+    linear-gradient(to bottom, transparent, #253650);
+}
+#footer-setting .brand-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#footer-setting .brand-sample {
+  height: 86px;
+  background: var(--scene-sky, #dcedf8);
+}
+#footer-setting .sample-split {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+}
+#footer-setting .sample-split + .sample-split {
+  inset: 0 0 0 50%;
+  border-left: 2px solid var(--panel);
+}
+#footer-setting .sample-split .sample-landscape {
+  background-position:
+    center bottom -6px,
+    center bottom,
+    center bottom 12px,
+    28% 9px,
+    center;
+}
+#footer-setting .plateau:not(.sample-split) .sample-landscape {
+  background-position:
+    40% bottom -6px,
+    left bottom,
+    left bottom 12px,
+    28% 9px,
+    center;
+}
+[data-ridge="simple"] .entry-landscape {
+  background: var(--scene-sky, #dcedf8);
+}
+:root[data-theme="dark"] {
+  --scene-sky: #161616;
+  --hill-back: #242424;
+  --hill-front: #313131;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --scene-sky: #161616;
+    --hill-back: #242424;
+    --hill-front: #313131;
+  }
+}
+.ridge-outline path:first-child {
+  fill: var(--hill-back, #6fbd6c);
+}
+.ridge-outline path + path {
+  fill: var(--hill-front, #8ccf86);
+}
+#auto-footer-hint {
+  margin: 12px 0 0;
+}
+#appearance-setting,
+.brand-choices {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+#appearance-setting legend,
+.brand-choices legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.appearance-choices,
+.brand-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.brand-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.settings-preferences :is(.appearance-choices, .brand-grid) label {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  padding: 4px;
+  gap: 5px;
+  border-radius: 22px;
+  border: 2px solid transparent;
+  background: var(--glass-soft, var(--panel-alt));
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 130ms;
+}
+.settings-preferences label:has(input[type="radio"]:checked) {
+  border-color: var(--action);
+}
+.settings-preferences label:has(input[type="radio"]:focus-visible) {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+/* The label is the whole card. Keep a native radio for keyboard navigation and forced colours. */
+.settings-preferences input[type="radio"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--action);
+}
+@media (forced-colors: none) {
+  .settings-preferences input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  /* A separate circular ring avoids Chromium drawing a square shadow on the native radio. */
+  .settings-preferences input[type="radio"]::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    background: var(--panel);
+    box-shadow: 0 0 0 2px var(--panel);
+  }
+  .settings-preferences input[type="radio"]:checked::before {
+    border-color: var(--action);
+    background: var(--action);
+    box-shadow:
+      inset 0 0 0 3px var(--panel),
+      0 0 0 2px var(--panel);
+  }
+  .settings-preferences label:has(input[type="radio"]:focus-visible) input[type="radio"] {
+    outline: none;
+  }
+}
+.settings-preferences label b {
+  padding: 2px 0 5px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.look-sample,
+.brand-sample {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: clamp(114px, 20vw, 168px);
+  background: #fff8ec;
+}
+.look-photo {
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.look-title,
+.look-play {
+  position: absolute;
+  left: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff8ec;
+  gap: 3px;
+  padding: 3px 7px;
+  color: #23402f;
+  border-radius: 20px;
+  font-weight: 750;
+  font-size: 11px;
+  z-index: 1;
+}
+.look-title {
+  top: 6px;
+}
+.look-play {
+  bottom: 7px;
+  width: 32px;
+  height: 32px;
+  background: #237a46;
+  color: white;
+  border: 2px solid #fff;
+}
+.look-frost .look-title {
+  color: #fff8ec;
+  background: rgba(12, 28, 18, 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px #ffffffa8;
+}
+.look-frost .look-photo {
+  filter: brightness(0.77);
+}
+.look-frost .look-play {
+  background: #ffbe2e;
+  border-color: #fff8ec;
+  color: #3b2a00;
+}
+.brand-sample {
+  container: mark / inline-size;
+  height: 86px;
+  width: 100%;
+  background: var(--panel);
+}
+.brand-sample .sample-classic {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-size: clamp(11px, 2.7vw, 16px);
+  color: var(--ink);
+  padding-top: 12px;
+}
+.sample-pixel {
+  width: calc(100% - 10px);
+  max-width: 130px;
+  margin-top: 12px;
+}
+.sample-landscape {
+  position: absolute;
+  inset: 0;
+  background-position:
+    left bottom -6px,
+    left bottom,
+    left bottom 12px,
+    28% 9px,
+    center;
+  background-repeat: repeat-x, repeat-x, repeat-x, no-repeat, no-repeat;
+  background-size:
+    288px 48px,
+    288px 48px,
+    288px 48px,
+    29px 10px,
+    cover;
+  image-rendering: pixelated;
+}
+.sample-landscape.entry-night {
+  background-size:
+    288px 48px,
+    288px 48px,
+    288px 48px,
+    13px 18px,
+    cover;
+}
+@container preferences (max-width: 444px) {
+  .settings-preferences label b {
+    font-size: 13px;
+  }
+  .brand-grid {
+    gap: 5px;
+  }
+  .settings-preferences label .look-title {
+    left: 4px;
+    gap: 0;
+    padding-inline: 4px;
+  }
+  .look-title img {
+    width: 15px;
+    height: 15px;
+  }
+}
+@container preferences (max-width: 342px) {
+  .settings-preferences .look-title img {
+    display: none;
+  }
+}
+@container mark (max-width: 118px) {
+  .brand-sample .sample-classic {
+    flex-direction: column;
+    line-height: 1;
+    font-size: clamp(10px, 16cqi, 15px);
+  }
+}
+.settings-preferences {
+  container: style-options / inline-size;
+}
+@container style-options (min-width: 590px) {
+  .brand-choices {
+    grid-column: 1 / -1;
+  }
+  #logo-setting .brand-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #footer-setting .brand-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #footer-setting label b {
+    font-size: clamp(13px, 2cqi, 15px);
+  }
+}
+@media (hover: hover) {
+  .settings-preferences :is(.appearance-choices, .brand-grid) label:hover:not(:has(input:checked)) {
+    border-color: var(--muted);
+  }
+}
+
+#appearance-switch:not([hidden]) {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px;
+  border-radius: 18px;
+  margin-inline-start: auto;
+  background: var(--glass-plane, var(--panel));
+  box-shadow: var(--glass-edge, var(--shadow));
+}
+#appearance-switch button {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: none;
+  color: var(--muted);
+}
+#appearance-switch button[aria-pressed="true"] {
+  background: var(--panel-alt);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (min-width: 630px) and (max-width: 740px) {
+  #appearance-switch button {
+    padding-inline: 9px;
+  }
+  .app-header .logo {
+    font-size: 21px;
+  }
+  .app-header #help,
+  .app-header #install-open {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 629px), (orientation: landscape) and (max-height: 600px) {
+  #appearance-switch:not([hidden]) {
+    display: none;
+  }
+}

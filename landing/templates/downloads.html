@@ -1,0 +1,22 @@
+{{>head}}    <header class="site-header page-width">
+      <a class="back" href="{{home}}">{{back}}</a>
+{{>languages}}{{>fork}}    </header>
+
+    <main class="download-page page-width">
+      <a class="brand-logo" id="brand-logo" href="{{home}}">
+{{>logo}}      </a>
+      <h1>{{downloadHeading}}</h1>
+      <p class="download-intro">{{downloadIntro}}</p>
+      <ul class="download-options">
+{{>packages}}      </ul>
+      <section class="web-option">
+        <div>
+          <h2>{{browserTitle}}</h2>
+          <p>{{browserNote}}</p>
+        </div>
+        <a class="watch-action" href="/">{{open}}</a>
+      </section>
+    </main>
+
+{{>footer}}  </body>
+</html>

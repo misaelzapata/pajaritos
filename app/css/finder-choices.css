@@ -1,0 +1,204 @@
+#options-species #finder-card > h3 {
+  display: none;
+}
+#options-species .finder-list {
+  margin-top: 0;
+}
+#finder-advanced,
+#finder-card {
+  scroll-margin-top: 72px;
+}
+/* Each detector keeps its radio and download action. Expand just the model the person wants to compare. */
+
+.finder-trial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--glass-soft, var(--panel-alt));
+}
+#finder-selected,
+#finder-advice,
+#finder-result {
+  margin: 0;
+  line-height: 1.36;
+  font-size: 14px;
+}
+#finder-selected {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+}
+#finder-advice {
+  margin-top: 4px;
+  color: var(--muted);
+}
+#finder-result {
+  grid-column: 1/-1;
+  color: var(--ink);
+  font-weight: 650;
+}
+#finder-result:empty {
+  display: none;
+}
+#finder-advanced {
+  border-bottom: 1px solid var(--line);
+}
+#finder-advanced > summary {
+  min-height: 48px;
+  padding: 12px 2px;
+  font-weight: 700;
+}
+#finder-advanced[open] > summary {
+  margin: 0;
+}
+#finder-advanced > .notice {
+  margin: 0 0 10px;
+}
+#finder-primary .finder-option {
+  border-radius: 18px;
+}
+#finder-primary .finder-option.is-selected {
+  border-color: var(--action);
+}
+#finder-primary .finder-detail .finder-option-actions {
+  justify-content: start;
+}
+#finder-primary .finder-detail .finder-option-actions button {
+  padding-inline: 0;
+}
+#finder-list .finder-trial #finder-device {
+  background: var(--action);
+  color: var(--action-ink);
+  border-radius: 999px;
+  min-height: 46px;
+  padding-inline: 20px;
+  margin-top: 0;
+}
+#finder-list .finder-trial #finder-device:disabled {
+  opacity: 0.65;
+}
+@container finders (max-width: 335px) {
+  .finder-trial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#finder-list {
+  container: finders / inline-size;
+}
+.finder-option {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 12px 12px 6px;
+}
+.finder-option-title {
+  grid-column: 1 / -1;
+  min-width: 0;
+  gap: 9px;
+}
+.finder-option-title > span {
+  min-width: 0;
+  flex: 1;
+}
+.finder-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  line-height: 1.25;
+  font-size: 17px;
+}
+.finder-pick {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 20px;
+  padding: 4px 8px;
+}
+.finder-option .notice {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 2px 0 0;
+}
+.finder-pace {
+  color: var(--ink);
+  font-weight: 600;
+}
+.finder-option-actions button {
+  margin: 0;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 0 11px;
+}
+.finder-option-actions button[data-action="delete"] {
+  background: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.finder-detail {
+  min-width: 0;
+}
+.finder-detail summary {
+  display: list-item;
+  font-size: 14px;
+  color: var(--ink);
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  padding-block: 12px;
+}
+.finder-detail[open] {
+  grid-column: 1 / -1;
+}
+.finder-detail[open] summary {
+  margin: 0;
+}
+.finder-detail[open] .notice {
+  margin: 0 0 8px;
+}
+.finder-detail[open] + .finder-option-actions {
+  grid-column: 1 / -1;
+  justify-content: end;
+}
+#finder-device {
+  margin-top: 12px;
+  font-size: 15px;
+  padding: 0 12px;
+  min-height: 44px;
+}
+@container finders (max-width: 269px) {
+  .finder-option {
+    padding-inline: 9px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .finder-option-actions button {
+    width: 100%;
+  }
+}
+@container finders (min-width: 460px) {
+  .finder-option {
+    padding: 14px 16px 6px;
+    gap: 0 16px;
+  }
+  .finder-option-title {
+    grid-area: 1 / 1;
+  }
+  .finder-detail,
+  .finder-detail[open] {
+    margin-left: 33px;
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .finder-option-actions,
+  .finder-detail[open] + .finder-option-actions {
+    grid-area: 1 / 2;
+  }
+}

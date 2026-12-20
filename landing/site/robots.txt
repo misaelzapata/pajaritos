@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /_/
+Disallow: /api/
+Disallow: /downloads/files/
+
+Sitemap: https://pajaritos.app/sitemap.xml

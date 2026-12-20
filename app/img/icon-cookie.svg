@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Galletita con un mordisco">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 5A19 19 0 1 0 43 24Q37 24 35 19Q30 18 30 12Q25 11 24 5Z" fill="#e9b468"/>
+  </g>
+  <g fill="#3d2b1f">
+    <circle cx="16" cy="21" r="2.6"/><circle cx="26" cy="31" r="2.6"/><circle cx="15" cy="33" r="2.2"/>
+    <circle cx="34" cy="32" r="2"/><circle cx="21" cy="13" r="1.8"/>
+  </g>
+</svg>

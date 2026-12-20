@@ -1,0 +1,106 @@
+{
+  "current": 5,
+  "versions": [
+    {
+      "version": 1,
+      "name": null,
+      "file": "birds_ar.onnx",
+      "sha256": "d7c3b2d65decba0ac4c9b57d4787d1285f9d2342befe9b25992bed1defb23d04",
+      "bytes": 21243712,
+      "input_px": 256,
+      "date": "2026-11-28",
+      "replaces": null,
+      "test": {
+        "set": "original",
+        "clean_top1": 0.8806,
+        "phone_top1": 0.462,
+        "clear_threshold": 0.75,
+        "clear_share": 0.8563,
+        "clear_precision": 0.9552,
+        "phone_clear_share": 0.4082,
+        "phone_clear_precision": 0.8424
+      }
+    },
+    {
+      "version": 2,
+      "name": "birds_ar_v2",
+      "file": "birds_ar.onnx",
+      "sha256": "babbc6bc8f6773b3a80e05eae887318c70f59a46cc9185cb8b1f76f13db8f1fe",
+      "bytes": 21531603,
+      "input_px": 256,
+      "date": "2026-12-02",
+      "replaces": 1,
+      "test": {
+        "set": "original",
+        "clean_top1": 0.8827,
+        "phone_top1": 0.6215,
+        "clear_threshold": 0.75,
+        "clear_share": 0.8547,
+        "clear_precision": 0.9537,
+        "phone_clear_share": 0.5629,
+        "phone_clear_precision": 0.8825
+      }
+    },
+    {
+      "version": 3,
+      "name": "birds_ar_v3_round9",
+      "file": "birds_ar_v3.onnx",
+      "sha256": "0bc6d3e76bf6ebb0e7b9c506ed20c19a6632006c5c5fa3bf7da92890ad98b8b9",
+      "bytes": 21779988,
+      "input_px": 256,
+      "date": "2026-12-06",
+      "replaces": 2,
+      "test": {
+        "set": "expanded",
+        "clean_top1": 0.8577,
+        "phone_top1": 0.6098,
+        "clear_threshold": 0.9,
+        "clear_share": 0.7248,
+        "clear_precision": 0.9757,
+        "phone_clear_share": 0.4218,
+        "phone_clear_precision": 0.9421
+      }
+    },
+    {
+      "version": 4,
+      "name": "birds_ar_v4_round11",
+      "file": "birds_ar_v4.onnx",
+      "sha256": "3180e0538044e790701b92ffbb86cf5ef6ab4d5a5c1f190fddde2348a6e58f90",
+      "bytes": 21779988,
+      "input_px": 256,
+      "date": "2026-12-13",
+      "replaces": 3,
+      "test": {
+        "set": "matched",
+        "clean_top1": 0.8773,
+        "phone_top1": 0.6204,
+        "clear_threshold": 0.9,
+        "clear_share": 0.762,
+        "clear_precision": 0.9749,
+        "phone_clear_share": 0.4425,
+        "phone_clear_precision": 0.9423
+      }
+    },
+    {
+      "version": 5,
+      "name": "birds_ar_v5_round12",
+      "file": "birds_ar_v5.onnx",
+      "sha256": "7423beff54b9993d7bc7e85fad03272821dde36751ef4c57c0c9fed3b7e4ae12",
+      "bytes": 21273886,
+      "input_px": 256,
+      "date": "2026-12-16",
+      "replaces": 4,
+      "metadata_sha256": "b00abb7d645890e62a570be80c36f69e7005d0c3403d12c193e9ddef81c7138f",
+      "test": {
+        "set": "matched",
+        "clean_top1": 0.8928,
+        "phone_top1": 0.6372,
+        "clear_threshold": 0.9,
+        "clear_share": 0.7582,
+        "clear_precision": 0.9806,
+        "phone_clear_share": 0.4275,
+        "phone_clear_precision": 0.9589
+      }
+    }
+  ]
+}

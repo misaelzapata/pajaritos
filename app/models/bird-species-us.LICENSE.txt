@@ -1,0 +1,3 @@
+Bird species model for the United States.
+Copyright 2026 Misael Zapata.
+Licensed under CC BY-NC 4.0. https://creativecommons.org/licenses/by-nc/4.0/

@@ -1,0 +1,80 @@
+{{>head}}    <header class="site-header page-width">
+{{>downloadsLink}}      <a href="#signup">{{signup}}</a>
+{{>languages}}{{>fork}}    </header>
+
+    <main>
+      <section class="hero page-width">
+        <h1 class="brand-logo" id="brand-logo">
+{{>logo}}        </h1>
+        <a class="watch-action" href="/">{{open}}</a>
+        <p class="start-note">{{intro}}</p>
+      </section>
+
+      <div class="products">
+        <nav class="product-tabs page-width" aria-label="{{navigation}}" data-tabs>
+          <a id="tab-browser" href="#navegador">{{phone}}</a>
+          <a id="tab-desktop" href="#escritorio">{{computer}}</a>
+          <a id="tab-multivista" href="#multivista">{{multivista}}</a>
+          <a id="tab-models" href="#modelos">{{countries}}</a>
+        </nav>
+        <div class="product-background">
+          <section id="navegador" class="product-panel page-width" aria-labelledby="browser-title">
+            <div class="browser-feature">
+              <div class="browser-summary">
+                <h2 id="browser-title">{{visitsTitle}}</h2>
+                <p class="product-intro">{{visitsIntro}}</p>
+              </div>
+              <figure class="device-preview">
+                <div class="phone">
+                  <img class="phone-screen" src="/img/screens/visits.{{screen}}.webp" width="780" height="1688"
+                    alt="{{visitsAlt}}" loading="lazy" decoding="async" />
+                </div>
+                <figcaption>{{visitsCaption}}</figcaption>
+              </figure>
+              <dl class="feature-list">
+                <div><dt>{{album}}</dt><dd>{{albumText}}</dd></div>
+                <div><dt>{{slow}}</dt><dd>{{slowText}}</dd></div>
+                <div><dt>{{privacyTitle}}</dt><dd>{{privacyText}}</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="escritorio" class="product-panel page-width" aria-labelledby="desktop-title">
+            <h2 id="desktop-title">{{desktopTitle}}</h2>
+            <div class="desktop-options">
+              <section>
+                <h3>{{viewer}}</h3>
+                <p>{{viewerText}}</p>
+                <a href="/app/multivista/">{{viewerLink}}</a>
+              </section>
+{{>installer}}            </div>
+          </section>
+
+          <section id="multivista" class="product-panel page-width" aria-labelledby="multivista-title">
+            <h2 id="multivista-title">{{cameras}}</h2>
+            <p class="product-intro">{{camerasIntro}}</p>
+            <h3>{{setup}}</h3>
+            <p>{{setupText}}</p>
+{{>downloadLink}}          </section>
+
+          <section id="modelos" class="product-panel page-width" aria-labelledby="models-title">
+            <h2 id="models-title">{{countriesTitle}}</h2>
+            <p class="product-intro">{{countriesIntro}}</p>
+            <ul class="country-list">
+              <li>{{argentina}}</li>
+              <li>{{us}}</li>
+              <li>{{ireland}}</li>
+              <li>{{japan}}</li>
+              <li>{{uk}}</li>
+            </ul>
+            <p class="product-intro">{{countryChoice}}</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="landing-extras page-width">
+{{>signup}}      </div>
+    </main>
+
+{{>footer}}  </body>
+</html>

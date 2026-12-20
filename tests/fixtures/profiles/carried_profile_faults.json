@@ -1,0 +1,103 @@
+{
+  "field-lost-on-read": {
+    "what": "the visit's box is dropped from every record that is read",
+    "changes": [
+      [
+        "      enDisco.add(String(c.id)); if (c.blob instanceof Blob)",
+        "      delete c.caja; enDisco.add(String(c.id)); if (c.blob instanceof Blob)"
+      ]
+    ],
+    "found_at": [
+      "^/opened/sent/uploads\\[\\d+\\]/query/caja$",
+      "^/opened/sent_when_all_are_wanted/uploads\\[\\d+\\]/query/caja$"
+    ]
+  },
+  "field-lost-on-write": {
+    "what": "the save state is left out of a change that is written",
+    "changes": [
+      [
+        "  const {blob, ...resto} = c;",
+        "  const {blob, guardado, ...resto} = c;"
+      ]
+    ],
+    "found_at": [
+      "^/reopened_by_base/stored/database/stores/kv/cambio:\\d+/guardado$",
+      "^/reopened_by_base/screens/visits\\[",
+      "^/reopened_by_base/delete_saved/deleted"
+    ],
+    "deleted_visits_differ_by_one_in": "reopened_by_base/delete_saved"
+  },
+  "change-written-into-the-record": {
+    "what": "a change to a stored visit is written into the visit's own record, video and all",
+    "changes": [
+      [
+        "  if (!enDisco.has(id)) { // the first write: the whole visit, with its video",
+        "  if (id) { // every write: the whole visit, with its video"
+      ]
+    ],
+    "found_at": [
+      "^/opened/visit_records_written",
+      "^/opened/stores_written"
+    ]
+  },
+  "command-translated": {
+    "what": "the commands already done are looked up under English words, while the server's are Spanish",
+    "changes": [
+      [
+        "  const nueva = q => +o[q] > (+hechas[q] || 0);",
+        "  const ingles = q => ({olvidar: 'forget', actualizar: 'update'})[q] || q.replace('buscador', 'finder');\n  const nueva = q => +o[q] > (+hechas[ingles(q)] || 0);"
+      ],
+      [
+        "  const anotar = q => { hechas[q] = +o[q];",
+        "  const anotar = q => { hechas[ingles(q)] = +o[q];"
+      ]
+    ],
+    "found_at": [
+      "^/opened/page_loads$",
+      "^/opened/stored/local_storage/pajaritos-ordenes$",
+      "^/opened/stored/local_storage/pajaritos$"
+    ]
+  },
+  "one-more-visit-kept": {
+    "what": "a download is not recognised, so one visit less is deleted",
+    "changes": [
+      [
+        "const descargado = c => c.guardado === 'descarga';",
+        "const descargado = c => c.guardado === 'download';"
+      ]
+    ],
+    "found_at": [
+      "^/delete_saved/deleted"
+    ],
+    "deleted_visits_differ_by_one_in": "delete_saved"
+  },
+  "download-taken-for-a-folder-copy": {
+    "what": "with little room, a download is deleted like a visit kept in the folder, so one visit more goes",
+    "changes": [
+      [
+        "for (const c of clips.filter(c => c.guardado === 'carpeta').sort((a, b) => a.fecha - b.fecha)) {",
+        "for (const c of clips.filter(c => c.guardado === 'carpeta' || c.guardado === 'descarga').sort((a, b) => a.fecha - b.fecha)) {"
+      ]
+    ],
+    "found_at": [
+      "^/little_space/deleted"
+    ],
+    "deleted_visits_differ_by_one_in": "little_space"
+  },
+  "settings-not-restored": {
+    "what": "the stored settings are not restored: every control keeps its default",
+    "changes": [
+      [
+        "ids.forEach(k => { if (g[k] != null) $(k).value = g[k]; });",
+        "ids.forEach(k => { if (false && g[k] != null) $(k).value = g[k]; });"
+      ],
+      [
+        "checks.forEach(k => { if (g[k] != null) $(k).checked = g[k]; });",
+        "checks.forEach(k => { if (false && g[k] != null) $(k).checked = g[k]; });"
+      ]
+    ],
+    "found_at": [
+      "^/opened/screens/settings\\["
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../site/css/landing.css" />
+    <link rel="stylesheet" href="../site/css/device.css" />
+    <style>
+      body {
+        overflow: hidden;
+        background: #fff8ec;
+        color: #23402f;
+      }
+      .hills,
+      .pole {
+        position: absolute;
+        image-rendering: pixelated;
+      }
+      .hills {
+        inset: auto 0 0;
+        height: 216px;
+        background:
+          url("../../app/img/welcome/near.webp") left bottom -16px / 864px 144px repeat-x,
+          url("../../app/img/welcome/middle.webp") left bottom 4px / 864px 144px repeat-x,
+          url("../../app/img/welcome/far.webp") left bottom 40px / 864px 144px repeat-x,
+          linear-gradient(transparent, #ffdf9d);
+      }
+      .pole {
+        left: 24px;
+        bottom: 0;
+        width: 252px;
+      }
+      .flag {
+        position: absolute;
+        top: 76px;
+        left: 516px;
+        height: 64px;
+        aspect-ratio: 3 / 2;
+        transform: translateX(-50%);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px #23402f15,
+          0 3px 6px #23402f10;
+      }
+      .flag:is([data-country="GB"], [data-country="IE"], [data-country="AU"]) {
+        aspect-ratio: 2;
+      }
+      .flag[data-country="US"] {
+        aspect-ratio: 1.9;
+      }
+      .flag > svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .word {
+        position: absolute;
+        left: 252px;
+        top: 184px;
+        width: 528px;
+      }
+      p {
+        position: absolute;
+        left: 238px;
+        top: 333px;
+        width: 556px;
+        margin: 0;
+        font-size: 37px;
+        font-weight: 650;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .line {
+        top: 392px;
+        left: 252px;
+        width: 528px;
+        font-size: 26px;
+        font-weight: 500;
+      }
+      p:lang(ja) {
+        font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+      }
+      .phone {
+        position: absolute;
+        top: 44px;
+        right: 34px;
+        width: 346px;
+        background-image: url("../site/img/devices/phone.svg");
+      }
+      @media (aspect-ratio: 1 / 1) {
+        .hills {
+          height: 324px;
+          background-size:
+            1296px 216px,
+            1296px 216px,
+            1296px 216px,
+            auto;
+          background-position:
+            left bottom -24px,
+            left bottom 6px,
+            left bottom 60px,
+            center;
+        }
+        .pole {
+          width: 378px;
+          left: 88px;
+          bottom: -54px;
+        }
+        .flag {
+          top: 34px;
+          left: 600px;
+          height: 80px;
+        }
+        .word {
+          top: 142px;
+          left: 138px;
+          width: 924px;
+        }
+        p {
+          top: 376px;
+          left: 70px;
+          width: 1060px;
+          font-size: 64px;
+        }
+        .line {
+          top: 466px;
+          left: 138px;
+          width: 924px;
+          font-size: 42px;
+        }
+        .phone {
+          top: 552px;
+          right: 118px;
+          width: 578px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hills"></div>
+    <img class="pole" src="../../app/img/brand/pole-tall-4.webp" alt="" />
+    <div class="flag"></div>
+    <img class="word" src="word.svg" alt="" />
+    <p class="question"></p>
+    <p class="line"></p>
+    <div class="phone"><img class="phone-screen" alt="" /></div>
+  </body>
+</html>

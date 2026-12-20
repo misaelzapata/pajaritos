@@ -1,0 +1,212 @@
+/* Privacy illustrations use the same ink and shapes as the original Pajaritos icons. */
+#family-card {
+  container: privacy / inline-size;
+}
+#family-card .family-mark {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.privacy-pair {
+  display: grid;
+  gap: 12px;
+}
+.privacy-rule {
+  display: grid;
+  grid-template-columns: clamp(52px, 19cqi, 88px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-radius: 18px;
+  background: var(--glass-soft, var(--panel-alt));
+  padding: 12px;
+}
+#people-rule > div {
+  grid-column: 2 / -1;
+}
+.privacy-rule :is(strong, label) {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.privacy-rule .notice {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.35;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.privacy-art {
+  position: relative;
+  display: block;
+}
+.privacy-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.privacy-art .privacy-badge {
+  position: absolute;
+  width: 39%;
+  bottom: -1%;
+  right: -2%;
+}
+.privacy-rule .protection-paused,
+.privacy-rule .protection-off,
+#family-card.is-guard-paused .privacy-badge,
+#family-card.is-guard-paused .protection-on,
+#pets-rule:has(input:not(:checked)) :is(.privacy-badge, .protection-on, .protection-paused) {
+  display: none;
+}
+#family-card.is-guard-paused .protection-paused,
+#pets-rule:has(input:not(:checked)) .protection-off {
+  display: inline;
+}
+@container privacy (min-width: 494px) {
+  .privacy-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .privacy-rule {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding: 16px;
+  }
+  #people-rule > div {
+    grid-column: 1 / -1;
+  }
+  .privacy-art {
+    grid-column: 1 / -1;
+    width: 88px;
+    margin: 0 auto 6px;
+  }
+}
+@container privacy (max-width: 305px) {
+  .privacy-rule {
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding: 10px;
+  }
+  .privacy-rule > div,
+  #people-rule > div {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .privacy-rule .privacy-art,
+  .privacy-rule input {
+    grid-column: 1;
+    justify-self: center;
+  }
+  .privacy-rule .privacy-art {
+    width: 60px;
+  }
+  #people-rule .privacy-art {
+    grid-row: 1 / span 2;
+  }
+  .privacy-rule input {
+    grid-row: 2;
+  }
+}
+#settings-heading {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 14px;
+}
+#settings-heading h2,
+#settings-heading .segmented {
+  margin: 0;
+}
+.about-entry {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: var(--glass-plane, var(--panel));
+  box-shadow: var(--glass-edge, var(--shadow));
+  color: var(--ink);
+}
+.about-entry svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (min-width: 640px) {
+  [data-appearance] #settings-heading:has(#settings-mode:not([hidden])) h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .about-entry {
+    margin-left: auto;
+  }
+}
+@media (max-width: 639px) {
+  #settings-heading .segmented {
+    order: 3;
+    width: 100%;
+  }
+  #settings-heading .segmented button {
+    padding-inline: 6px;
+  }
+}
+/* The whole 52 by 44 target is interactive, including the space around the switch. */
+@media (forced-colors: none) {
+  #public-settings .setting-row input[type="checkbox"] {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 44px;
+    min-width: 52px;
+    width: 52px;
+    border: 0;
+    margin: 0;
+    border-radius: 16px;
+    background: transparent;
+  }
+  #public-settings .setting-row input[type="checkbox"]::before,
+  #public-settings .setting-row input[type="checkbox"]::after {
+    content: "";
+    display: block;
+    position: absolute;
+    border-radius: 50px;
+    background: var(--muted);
+    inset: 8px 1px;
+  }
+  #public-settings .setting-row input[type="checkbox"]::after {
+    inset: 11px auto auto 4px;
+    width: 22px;
+    height: 22px;
+    background: var(--panel);
+    box-shadow: 0 1px 4px #0004;
+  }
+  #public-settings .setting-row input[type="checkbox"]:checked::before {
+    background: var(--action);
+  }
+  #public-settings .setting-row input[type="checkbox"]:checked::after {
+    transform: translateX(22px);
+    background: var(--action-ink);
+  }
+  #public-settings .setting-row input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--action);
+  }
+  #public-settings .setting-row input[type="checkbox"]:disabled {
+    opacity: 0.52;
+    cursor: default;
+  }
+}

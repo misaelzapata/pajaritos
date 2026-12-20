@@ -1,0 +1,60 @@
+/* Footer disclosures keep the notes beside their labels. */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  color: var(--muted);
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  column-gap: 26px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.footer-links details {
+  max-width: 38ch;
+  font-size: 14px;
+}
+.footer-links summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+}
+.footer-links summary::-webkit-details-marker {
+  display: none;
+}
+.footer-links summary:hover,
+.footer-links details[open] summary {
+  text-decoration: underline;
+}
+.footer-links p {
+  margin: 0 0 14px;
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+}
+.source-link {
+  align-self: start;
+}
+.made-in {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin: 0;
+  font-size: 11px;
+}
+.made-in img {
+  opacity: 0.6;
+}

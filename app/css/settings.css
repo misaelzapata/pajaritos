@@ -1,0 +1,446 @@
+/* Settings cards, device checks, release notes, statistics and finder controls. */
+/* Settings cards and controls. */
+.card {
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 0 0 14px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+}
+.card h3 {
+  margin: 0;
+  font-size: 19px;
+}
+#phone-tools {
+  grid-template-columns: minmax(0, 1fr);
+}
+#phone-computer-name {
+  overflow-wrap: anywhere;
+}
+#disconnect-phone {
+  min-width: 0;
+  padding-inline: 10px;
+  font-size: clamp(14px, 4vw, 17px);
+}
+#disconnect-phone span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* The paired phone's last action can scroll into view behind the fixed tab bar. */
+@media (max-width: 899px) and (orientation: portrait) {
+  #disconnect-phone,
+  #scan-computer-code {
+    scroll-margin-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+.danger-zone {
+  border: 2px solid var(--danger-line);
+  background: var(--danger-bg);
+}
+.danger-zone h3 {
+  color: var(--danger-title);
+}
+.danger-zone > .notice {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.danger-zone button {
+  background: var(--danger-button);
+  color: var(--danger-ink);
+}
+img.icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: -6px;
+  margin-right: 7px;
+}
+/* Device capability checks. */
+.device-test-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.device-test-results li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+}
+.device-test-results li::before {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.device-test-results li.is-ok::before {
+  content: "✓";
+  background: var(--ok);
+  color: var(--ok-ink);
+}
+.device-test-results li.confidence-medium::before {
+  content: "!";
+  background: #e0a100;
+  color: var(--accent-ink);
+}
+.device-test-results li.is-failed::before {
+  content: "✕";
+  background: var(--rec);
+  color: var(--rec-ink);
+}
+.device-test-results li.is-pending::before {
+  content: "…";
+  background: var(--muted);
+  color: var(--panel);
+}
+.verdict {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+.verdict.is-ok {
+  background: #d8f3e0;
+  color: #145c32;
+}
+.verdict.confidence-medium {
+  background: #fff1c7;
+  color: #5a4300;
+}
+.verdict.is-failed {
+  background: #ffe2d6;
+  color: #7a2e10;
+}
+/* Release notes. */
+.whats-new-panel {
+  max-width: 460px;
+}
+.whats-new-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.whats-new-list ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+button.link,
+a.link {
+  background: none;
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: inherit;
+  color: var(--ok);
+  text-decoration: underline;
+  font-weight: 700;
+}
+a.link {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+/* Visit statistics. */
+.stats-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.stats-totals div {
+  background: var(--panel-alt);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.stats-totals b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.stats-totals span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.chart-scroll {
+  overflow-x: auto;
+  padding: 0 0 4px;
+  scrollbar-width: thin;
+}
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--bar-columns), minmax(0, 1fr));
+  gap: var(--bar-gap, 4px);
+  height: 154px;
+  padding-top: 22px;
+  min-width: calc(var(--bar-columns) * (var(--bar-width) + var(--bar-gap, 4px)) - var(--bar-gap, 4px));
+}
+.bar-chart.is-dense .bar-count {
+  font-size: 9.5px;
+  letter-spacing: -0.02em;
+}
+.bar-chart .bar-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 20px;
+  text-align: center;
+}
+.bar-chart .bar-area {
+  display: flex;
+  align-items: flex-end;
+}
+.bar-chart i {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--ok);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+.bar-chart .bar-count {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  padding-bottom: 3px;
+  font-size: 11px;
+  line-height: 16px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bar-chart small {
+  display: block;
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.bar-chart[hidden],
+.bar-chart .bar-column[hidden],
+.bar-chart .bar-area[hidden],
+.bar-chart i[hidden],
+.bar-chart small[hidden] {
+  display: none;
+}
+/* The species album: its progress over Argentina's list, and the species still to see. */
+.album-progress {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.album-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel-alt);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.album-bar i {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: var(--ok);
+}
+.album-missing {
+  margin-top: 10px;
+}
+.album-missing summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.album-missing-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  column-gap: 12px;
+  margin: 6px 0;
+  padding: 0;
+  list-style-position: inside;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.album-missing-list li {
+  overflow-wrap: anywhere;
+}
+.album-missing-list[hidden] {
+  display: none;
+}
+.album-missing summary[hidden] {
+  display: none;
+}
+.stats-species {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stats-species td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.stats-species td:first-child {
+  width: 43%;
+  font-weight: 700;
+  hyphens: auto;
+}
+.stats-species td:nth-child(2) {
+  width: 34%;
+}
+.stats-species td:last-child {
+  width: 23%;
+}
+.stats-species small,
+.stats-species .stats-date {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.stats-species small[hidden],
+.stats-species .stats-date[hidden] {
+  display: none;
+}
+.stats-species .species-bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  margin-top: 3px;
+}
+.stats-species small,
+.stats-records small {
+  color: var(--muted);
+}
+.stats-records {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.title-icon {
+  vertical-align: -5px;
+  margin-right: 6px;
+}
+.title-icon:not(.pole-icon) {
+  width: 26px;
+  height: 26px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+label span {
+  color: var(--muted);
+  font-size: 14px;
+}
+#record-sound-row label {
+  min-height: 44px;
+  align-items: center;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.setting-row > div {
+  display: grid;
+  gap: 2px;
+}
+.setting-row:has(> button) {
+  flex-wrap: wrap;
+}
+.setting-row:has(> button) > div {
+  flex: 1 1 180px;
+}
+.setting-row > button {
+  flex: none;
+  max-width: 100%;
+}
+.setting-row .notice {
+  overflow-wrap: anywhere;
+}
+.finder-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.finder-option {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+.finder-option.is-selected {
+  border-color: var(--ok);
+}
+.finder-option-title {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  min-height: 44px;
+}
+.finder-option-title input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--ok);
+}
+.finder-option-title > span {
+  display: grid;
+  gap: 2px;
+}
+.finder-option .notice.error {
+  color: var(--error);
+}
+.finder-option-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.finder-option-actions button {
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+details summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+}
+details[open] summary {
+  margin-bottom: 8px;
+}
+details .settings-group {
+  display: grid;
+  gap: 14px;
+}
+.update-row {
+  margin: 14px 0 4px;
+}

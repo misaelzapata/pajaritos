@@ -1,0 +1,324 @@
+/* Watch is the public entry. Keep the real video, overlay, camera status and controls in their normal places. */
+.entry-landscape,
+[data-appearance] .camera-view:not(.has-camera) > .is-empty,
+[data-appearance] .camera-view:not(.has-camera) > .motion-meter,
+.camera-view.has-camera #watch-example,
+.camera-view.has-camera + .watch-controls #watch-intro,
+#watch-photo .example-credit,
+#example-pause[aria-pressed="true"] .entry-stop,
+#example-pause[aria-pressed="false"] .entry-play {
+  display: none;
+}
+#watch-example,
+#watch-photo {
+  position: absolute;
+  inset: 0;
+}
+#watch-photo {
+  aspect-ratio: auto;
+  border-radius: inherit;
+  background: #17251d;
+}
+#watch-photo .example-chip {
+  inset: 12px 12px auto auto;
+  background: #fff8ec;
+  color: #23402f;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+#example-caption {
+  position: absolute;
+  inset: auto auto 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px;
+  background: rgba(12, 27, 18, 0.87);
+  color: #fff8ec;
+  border-radius: 18px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.64),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+#example-caption[data-corner="top-left"] {
+  inset: 60px auto auto 12px;
+}
+.entry-label {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  line-height: 1.3;
+}
+#example-name {
+  font-weight: 800;
+  font-size: 20px;
+}
+#example-scientific {
+  font-size: 15px;
+}
+#example-credit {
+  font-size: 13px;
+  margin-top: 2px;
+}
+#example-pause {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-height: 44px;
+  width: 44px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+}
+#example-pause:focus-visible {
+  outline-color: #ffbe2e;
+}
+#example-pause svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+#watch-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#watch-intro img {
+  flex: none;
+}
+#watch-intro h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.1vw, 29px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+#watch-intro p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+[data-appearance] #status:empty {
+  display: none;
+}
+[data-appearance] .watch-actions {
+  container-type: inline-size;
+}
+[data-appearance] #watch-toggle {
+  /* The sound control, gap and padding share 68px with the longest label. */
+  font-size: clamp(14px, (100cqi - 68px) / 12.5, 21px);
+  white-space: nowrap;
+  line-height: 1.25;
+  padding-block: 8px;
+}
+@media (min-width: 900px) and (min-height: 601px) {
+  [data-appearance] #panel-watch.is-active {
+    align-items: stretch;
+  }
+  [data-appearance] #panel-watch.is-active .camera-view {
+    align-self: stretch;
+  }
+  [data-appearance] #panel-watch.is-active .camera-view.has-camera {
+    align-self: start;
+  }
+  [data-appearance] #panel-watch.is-active .watch-controls {
+    padding: clamp(16px, 2vw, 28px);
+    align-content: center;
+    gap: 16px;
+    background: var(--panel);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+  [data-appearance] .watch-tips {
+    background: var(--panel-alt);
+    box-shadow: none;
+  }
+  [data-appearance] .watch-controls .notice {
+    line-height: 1.45;
+  }
+  [data-appearance] #watch-toggle {
+    font-size: clamp(17px, 1.5vw, 21px);
+  }
+}
+@media (max-width: 899px), (max-height: 600px) {
+  #watch-intro {
+    order: 1;
+    gap: 10px;
+  }
+  #watch-intro h2 {
+    font-size: 18px;
+  }
+  #watch-intro p {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  #watch-intro img {
+    width: 52px;
+    height: auto;
+  }
+  [data-appearance] .watch-controls :is(.zone-controls, #zone-notice, .watch-tips) {
+    order: 2;
+  }
+  #watch-example {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  #watch-photo {
+    position: relative;
+    border-radius: 0;
+  }
+  #watch-photo .keeps-top:has(.is-top-left) img {
+    object-fit: contain;
+    object-position: center;
+  }
+  #example-caption,
+  #example-caption[data-corner] {
+    position: relative;
+    inset: auto;
+    padding: 6px 8px;
+    gap: 6px;
+    border-radius: 0;
+    box-shadow: none;
+    background: #10231b;
+    max-width: none;
+  }
+  #example-name {
+    font-size: 16px;
+  }
+  #example-credit {
+    font-size: 12px;
+  }
+  #example-scientific {
+    display: none;
+  }
+  #watch-photo .example-chip {
+    inset: 10px 10px auto auto;
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+}
+@media (orientation: portrait) and (max-width: 899px) {
+  [data-appearance] #panel-watch.is-active .camera-view:not(.has-camera) {
+    max-height: none;
+    aspect-ratio: auto;
+    height: auto;
+  }
+  #watch-example {
+    position: relative;
+    grid-template-rows: auto auto;
+  }
+  #watch-photo {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    max-height: 44vh;
+  }
+}
+/* A tablet held upright has room for a full-width viewfinder above two short rows of controls. */
+@media (orientation: portrait) and (min-width: 600px) {
+  [data-appearance] #panel-watch.is-active {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  [data-appearance] #panel-watch.is-active .camera-view {
+    max-height: min(70svh, max(48svh, 100svh - 440px));
+  }
+  [data-appearance] #panel-watch.is-active .watch-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .watch-controls > * {
+    grid-column: 1 / -1;
+  }
+  .camera-view:not(.has-camera) + .watch-controls #watch-intro,
+  .watch-controls .zone-controls {
+    grid-column: 1;
+  }
+  .camera-view:not(.has-camera) + .watch-controls #watch-intro {
+    order: 0;
+  }
+  .camera-view:not(.has-camera) + .watch-controls .watch-actions,
+  .watch-controls #zone-notice {
+    grid-column: 2;
+  }
+  .watch-controls .watch-tips {
+    text-align: center;
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 899px) {
+  #watch-photo {
+    max-height: clamp(34svh, 100svh - 532px - env(safe-area-inset-bottom) - var(--install-space, 0px), 60svh);
+  }
+}
+@media (orientation: portrait) and (min-width: 900px) {
+  [data-appearance] #panel-watch.is-active .watch-controls {
+    margin-top: 16px;
+  }
+  [data-appearance] #panel-watch.is-active .camera-view:not(.has-camera) {
+    max-height: clamp(38svh, 100svh - 590px - var(--install-space, 0px), 64svh);
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 780px) {
+  [data-appearance] #watch-toggle {
+    padding-inline: 2px;
+    font-size: 14px;
+    letter-spacing: -0.015em;
+  }
+  [data-appearance] .zone-controls button {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  #watch-photo .example-chip,
+  [data-appearance] .camera-badge {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  #example-name {
+    font-size: 14px;
+  }
+}
+@media (max-width: 375px) {
+  [data-appearance] nav.tabs button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  [data-appearance] #watch-toggle {
+    font-size: 17px;
+  }
+}
+@media (orientation: portrait) and (max-width: 599px) {
+  [data-appearance] #panel-watch.is-active .watch-controls {
+    gap: 9px;
+  }
+  [data-appearance] #panel-watch.is-active .watch-tips {
+    padding: 9px 12px;
+    line-height: 1.36;
+  }
+  [data-appearance] #panel-watch.is-active #zone-notice {
+    line-height: 1.36;
+  }
+  [data-appearance] #panel-watch.is-active #watch-toggle {
+    min-height: clamp(52px, 7svh, 66px);
+  }
+  #watch-photo {
+    max-height: clamp(28svh, 100svh - 608px - env(safe-area-inset-bottom) - var(--install-space, 0px), 44svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #watch-photo .example-slide {
+    transition: none;
+  }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  #example-caption {
+    background: #0d1911;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

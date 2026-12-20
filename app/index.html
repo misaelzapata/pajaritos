@@ -1,0 +1,2382 @@
+<!doctype html>
+<html class="is-untranslated" lang="es-AR" data-version="v149.4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8ec" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Pajaritos" />
+    <link rel="icon" href="icons/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="icons/icon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" sizes="180x180" />
+    <!-- Sharing metadata -->
+    <link rel="manifest" href="manifest.json" data-card-languages="es en ja" />
+    <title>Pajaritos · Observá tu comedero</title>
+    <meta
+      name="description"
+      content="Apuntá el celular al comedero: cuando llega un pajarito, la app le saca una foto, graba un video y te dice quién es. Gratis y todo queda en casa."
+    />
+    <link rel="canonical" href="https://pajaritos.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pajaritos" />
+    <meta property="og:url" content="https://pajaritos.app/" />
+    <meta property="og:title" content="Pajaritos · Observá tu comedero" />
+    <meta
+      property="og:description"
+      content="Apuntá el celular al comedero: cuando llega un pajarito, la app le saca una foto, graba un video y te dice quién es. Gratis y todo queda en casa."
+    />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:image" content="https://pajaritos.app/img/share/visits.es.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="La bandera argentina, el logo de Pajaritos y las fotos de un benteveo y un gorrión en Visitas."
+    />
+    <meta property="og:image" content="https://pajaritos.app/img/share/square.es.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta
+      property="og:image:alt"
+      content="La bandera argentina, el logo de Pajaritos y las fotos de un benteveo y un gorrión en Visitas."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pajaritos · Observá tu comedero" />
+    <meta
+      name="twitter:description"
+      content="Apuntá el celular al comedero: cuando llega un pajarito, la app le saca una foto, graba un video y te dice quién es. Gratis y todo queda en casa."
+    />
+    <meta name="twitter:image" content="https://pajaritos.app/img/share/visits.es.png" />
+    <meta
+      name="twitter:image:alt"
+      content="La bandera argentina, el logo de Pajaritos y las fotos de un benteveo y un gorrión en Visitas."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Pajaritos",
+            "url": "https://pajaritos.app/",
+            "inLanguage": ["es", "en", "ja"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Pajaritos",
+            "url": "https://pajaritos.app/",
+            "description": "Apuntá el celular al comedero: cuando llega un pajarito, la app le saca una foto, graba un video y te dice quién es. Gratis y todo queda en casa.",
+            "operatingSystem": "Web",
+            "applicationCategory": "MultimediaApplication",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": 0,
+              "priceCurrency": "USD",
+              "url": "https://pajaritos.app/"
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- End sharing metadata -->
+    <link rel="preload" as="image" href="img/examples/rufous-hornero-573966082.webp" fetchpriority="high" />
+    <style id="critical-watch">
+      /* Keep labels hidden until translation and reserve the watch layout before the app CSS arrives. */
+      .is-untranslated body {
+        visibility: hidden;
+      }
+      .first-watch {
+        display: none;
+      }
+      html:where(:not([data-started], [data-updating], :has(#startup-notice, #camera-view.has-camera))) .first-watch {
+        --ground: #121a16;
+        --plate: #23372c;
+        --bar: #405648;
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        align-content: start;
+        gap: 12px;
+        padding: calc(10px + env(safe-area-inset-top)) max(16px, (100% - 1168px) / 2);
+        overflow: hidden;
+        visibility: visible;
+        pointer-events: none;
+        background: var(--ground);
+      }
+      html[data-theme="light"] .first-watch {
+        --ground: #fff8ec;
+        --plate: #fff;
+        --bar: #dce5d8;
+      }
+      .first-watch div {
+        box-sizing: border-box;
+        border-radius: 22px;
+        background: var(--plate);
+      }
+      .first-watch .first-brand {
+        height: 44px;
+        color: #eff6ef;
+        display: flex;
+        align-items: center;
+        font: 650 clamp(15px, 4.4vw, 20px) / 1.25 system-ui;
+        overflow-wrap: anywhere;
+        background: none;
+      }
+      html[data-theme="light"] .first-brand {
+        color: #233b32;
+      }
+      .first-watch .first-camera {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        max-height: 58vh;
+        background: linear-gradient(165deg, #675f46, #a78e6b 64%, #706348);
+      }
+      .first-camera img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .first-camera small {
+        position: absolute;
+        inset: auto auto 12px 12px;
+        padding: 8px 10px;
+        font: 600 12px/1.35 system-ui;
+        color: #fff8ec;
+        background: #0c1b12de;
+        border-radius: 16px;
+      }
+      @media (orientation: portrait) and (max-width: 899px) {
+        .first-watch .first-camera {
+          aspect-ratio: auto;
+          max-height: none;
+        }
+        .first-camera img {
+          display: block;
+          height: auto;
+          aspect-ratio: 3 / 2;
+          max-height: 44vh;
+        }
+        .first-camera small {
+          display: block;
+          position: static;
+          padding: 12px;
+          line-height: 17px;
+          border-radius: 0;
+          background: #10231b;
+        }
+      }
+      .first-watch .first-actions {
+        padding: 12px;
+        min-height: 168px;
+      }
+      .first-actions::before,
+      .first-actions::after {
+        content: "";
+        display: block;
+        height: 52px;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #6ba579 calc(100% - 62px), transparent calc(100% - 62px)) left / 100% 100%,
+          radial-gradient(circle at calc(100% - 26px), var(--bar) 25px, transparent 26px);
+      }
+      .first-actions::after {
+        margin-top: 18px;
+        background: linear-gradient(var(--bar) 0 26%, transparent 26% 44%, var(--bar) 44% 70%, transparent 70%);
+      }
+      .first-watch .first-tabs {
+        position: fixed;
+        inset: auto 8px 8px;
+        height: calc(64px + env(safe-area-inset-bottom));
+        background: repeating-linear-gradient(90deg, var(--plate) 0 calc(20% - 4px), var(--ground) calc(20% - 4px) 20%);
+      }
+      @media (min-width: 900px) and (min-height: 601px) {
+        .first-watch .first-tabs {
+          position: static;
+          height: 60px;
+        }
+      }
+      @media (min-width: 900px) and (min-height: 601px) and (orientation: landscape) {
+        html .first-watch {
+          grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+          column-gap: 20px;
+        }
+        .first-watch .first-brand,
+        .first-watch .first-tabs {
+          grid-column: 1 / -1;
+        }
+        .first-watch .first-camera {
+          aspect-ratio: 4 / 3;
+          height: auto;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 600px) {
+        html .first-watch {
+          grid-template-columns: 64px minmax(0, 1fr) minmax(180px, 30vw);
+        }
+        .first-watch .first-brand {
+          grid-column: 1 / -1;
+        }
+        .first-watch .first-tabs,
+        .first-watch .first-camera {
+          position: static;
+          height: calc(100dvh - 80px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="first-watch">
+      <div class="first-brand" id="first-status" role="status">Pajaritos</div>
+      <div class="first-tabs" aria-hidden="true"></div>
+      <div class="first-camera">
+        <img src="img/examples/rufous-hornero-573966082.webp" alt="" fetchpriority="high" />
+        <small>Furnarius rufus<br />Donald Davesne · CC BY 4.0</small>
+      </div>
+      <div class="first-actions"></div>
+    </div>
+    <script id="first-status-text">
+      // A hint only. No address, approval, or start can be inferred from a paint.
+      {
+        // Generated from app/locales by tools/first_watch_texts.mjs.
+        const copy = {
+          es: {
+            "status.openingApp": "Abriendo Pajaritos…",
+            "joining.connectingToTheComputer": "Conectando con la compu…",
+            "status.openingAfterJoin": "Conectado. Abriendo la cámara…",
+            "status.openingCamera": "Abriendo la cámara…",
+          },
+          en: {
+            "status.openingApp": "Opening Pajaritos…",
+            "joining.connectingToTheComputer": "Connecting to the computer…",
+            "status.openingAfterJoin": "Connected. Opening the camera…",
+            "status.openingCamera": "Opening the camera…",
+          },
+          ja: {
+            "status.openingApp": "Pajaritosを開いています…",
+            "joining.connectingToTheComputer": "パソコンに接続しています…",
+            "status.openingAfterJoin": "接続しました。カメラを開いています…",
+            "status.openingCamera": "カメラを開いています…",
+          },
+        };
+        const line = document.getElementById("first-status");
+        const fragment = new URLSearchParams(location.hash.slice(1));
+        let selected;
+        let state = "status.openingApp";
+        try {
+          selected = JSON.parse(localStorage.getItem("pajaritos-settings"))?.language;
+        } catch (error) {}
+        if (!fragment.has("c") && (fragment.get("i") || fragment.get("j"))) {
+          state = "joining.connectingToTheComputer";
+        } else if (!fragment.has("c")) {
+          try {
+            const home = JSON.parse(localStorage.getItem("pajaritos-direct-home"));
+            const resume = Number(localStorage.getItem("pajaritos-resume"));
+            const now = Date.now();
+            const recent = (time, limit) => Number.isFinite(time) && time > 1 && time <= now && now - time < limit;
+            if ((home?.fingerprint || new URLSearchParams(location.search).has("diag")) && recent(resume, 3600000))
+              state = "status.openingCamera";
+            const join = JSON.parse(sessionStorage.getItem("pajaritos-start-after-join"));
+            if (join?.fingerprint && join.fingerprint === home?.fingerprint && recent(join.time, 60000))
+              state = "status.openingAfterJoin";
+          } catch (error) {}
+        }
+        const device = (navigator.language || "").split("-")[0].toLowerCase();
+        const known = (key) => typeof key === "string" && Object.hasOwn(copy, key);
+        line.lang = known(selected) ? selected : known(device) ? device : "en";
+        line.textContent = copy[line.lang][state];
+      }
+    </script>
+    <script id="secondary-styles">
+      // Allow the first screen to paint while the styles for other screens load in cascade order.
+      document.addEventListener(
+        "load",
+        (event) => {
+          const sheet = event.target;
+          if (sheet.tagName === "LINK" && sheet.rel === "stylesheet" && sheet.media === "print") sheet.media = "all";
+        },
+        true,
+      );
+    </script>
+    <link rel="stylesheet" href="css/shared.css" />
+    <link rel="stylesheet" href="css/watch.css" />
+    <link rel="stylesheet" media="print" href="css/settings.css" />
+    <link rel="stylesheet" media="print" href="css/visits.css" />
+    <link rel="stylesheet" media="print" href="css/visit-window.css" />
+    <link rel="stylesheet" media="print" href="css/photo.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" media="print" href="css/qr-scanner.css" />
+    <link rel="stylesheet" media="print" href="css/about.css" />
+    <link rel="stylesheet" media="print" href="css/more.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/language.css" />
+    <link rel="stylesheet" href="css/multivista-ribbon.css" />
+    <link rel="stylesheet" href="css/welcome.css" />
+    <link rel="stylesheet" href="css/camera-home.css" />
+    <link rel="stylesheet" href="css/camera-glass.css" />
+    <link rel="stylesheet" href="css/welcome-art.css" />
+    <link rel="stylesheet" media="print" href="css/settings-groups.css" />
+    <link rel="stylesheet" href="css/sidebars.css" />
+    <link rel="stylesheet" media="print" href="css/field-guide.css" />
+    <link rel="stylesheet" media="print" href="css/finder-choices.css" />
+    <link rel="stylesheet" media="print" href="css/settings-art.css" />
+    <link rel="stylesheet" href="css/brand-options.css" />
+    <link rel="stylesheet" media="print" href="css/range-controls.css" />
+    <link rel="stylesheet" media="print" href="css/date-choices.css" />
+    <link rel="stylesheet" media="print" href="css/visit-detail.css" />
+    <link rel="stylesheet" media="print" href="css/stats-dashboard.css" />
+    <link rel="stylesheet" media="print" href="css/install-guide.css" />
+    <link rel="modulepreload" href="js/i18n/i18n.js" />
+    <link rel="modulepreload" href="js/i18n/page-metadata.js" />
+    <link rel="modulepreload" href="js/i18n/text-bindings.js" />
+    <link rel="modulepreload" href="js/main.js" />
+    <link rel="modulepreload" href="js/storage/data-migration.js" />
+    <link rel="modulepreload" href="js/i18n/locale.js" />
+    <link rel="modulepreload" href="locales/en.js" />
+    <link rel="modulepreload" href="locales/es.js" />
+    <link rel="modulepreload" href="locales/ja.js" />
+    <script type="module" id="pre-paint">
+      import { migrateLocalStorage } from "./js/storage/data-migration.js";
+      import { localeTag, preferredLanguage } from "./js/i18n/locale.js";
+      try {
+        migrateLocalStorage(localStorage);
+      } catch (error) {
+        if (error.name !== "SecurityError") throw error;
+      }
+      {
+        let theme = "dark";
+        let appearance = "glass";
+        let language = "";
+        try {
+          const settings = JSON.parse(localStorage.getItem("pajaritos-settings") || "{}");
+          if (["auto", "light", "dark"].includes(settings.theme)) theme = settings.theme;
+          if (["calm", "glass"].includes(settings.appearance)) appearance = settings.appearance;
+          const level = Number(settings.transparency);
+          if (settings.transparency != null && level >= 0 && level <= 50 && level % 5 === 0)
+            document.documentElement.style.setProperty("--glass-transparency", String(level / 100));
+          language = settings.language || "";
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.appearance = appearance;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)
+            ? "#0d0d0d"
+            : "#fff8ec";
+        document.documentElement.lang = localeTag(preferredLanguage(language, navigator.language));
+        document.documentElement.classList.add("is-untranslated");
+        setTimeout(() => document.documentElement.classList.remove("is-untranslated"), 2000);
+      }
+    </script>
+    <script id="startup-watchdog">
+      // Recovery works even when the module graph fails. Wait for migrations and updates to finish.
+      // A recent resume flag allows automatic retries with increasing delays.
+      {
+        const STARTED_WITHIN_MS = 15000,
+          FIRST_RETRY_MS = 5000,
+          LONGEST_RETRY_MS = 300000,
+          RESUME_MAX_AGE_MS = 3600e3;
+        const RETRY_DELAY = "pajaritos-start-retry";
+        // Locale files have no imports, so recovery does not depend on the main module graph.
+        const recoveryText = async () => {
+          const locale = document.documentElement.lang;
+          const choices = locale === "ja-JP" ? ["ja", "en", "es"] : locale === "en-US" ? ["en", "es"] : ["es"];
+          for (const languageCode of choices) {
+            try {
+              const { default: messages } = await import("./locales/" + languageCode + ".js");
+              return [messages["error.appCouldNotStart"], messages["settings.updateTheApp"]];
+            } catch (error) {}
+          }
+          return ["!", "↻"];
+        };
+        // After confirming network access, remove release caches and service workers, then reload from the network.
+        // Visits, settings, downloaded finders and the shared cache survive recovery.
+        const cleanStart = async () => {
+          try {
+            if (!(await fetch("sw.js?check=" + Date.now(), { cache: "no-store" })).ok) return false;
+          } catch (error) {
+            return false;
+          }
+          try {
+            for (const name of await caches.keys()) if (/^pajaritos-v\d+(?:\.\d+)?$/.test(name)) await caches.delete(name);
+          } catch (error) {}
+          try {
+            for (const registration of await navigator.serviceWorker.getRegistrations())
+              await registration.unregister();
+          } catch (error) {}
+          const address = new URL(location.href);
+          address.searchParams.set("r", Date.now().toString(36));
+          location.replace(address.toString());
+          return true;
+        };
+        // Pre-paint may have failed before the legacy resume flag was renamed.
+        const RESUME_KEYS = ["pajaritos-resume", "pajaritos-reanudar"];
+        // Timestamp older flags on first read to limit their age.
+        const resumeIsRecent = () => {
+          let value = null;
+          try {
+            const key = RESUME_KEYS.find((name) => localStorage.getItem(name) !== null);
+            if (key) value = localStorage.getItem(key);
+            if (value !== null && !(+value > 1)) localStorage.setItem(key, (value = String(Date.now())));
+          } catch (error) {}
+          return value !== null && Date.now() - value < RESUME_MAX_AGE_MS;
+        };
+        const started = () =>
+          "started" in document.documentElement.dataset || "updating" in document.documentElement.dataset;
+        const migrating = () => "migrating" in document.documentElement.dataset;
+        const watching = () => !!document.querySelector("#watch-toggle.is-on");
+        const showNotice = () => {
+          document.documentElement.classList.remove("is-untranslated");
+          const notice = document.createElement("div"),
+            button = document.createElement("button");
+          notice.id = "startup-notice";
+          notice.setAttribute("role", "alert");
+          notice.textContent = "! ";
+          notice.style.cssText =
+            "position:fixed;left:12px;right:12px;bottom:12px;z-index:100;padding:14px;border-radius:14px;" +
+            "background:#fff1c7;color:#5a4300;font:16px/1.4 system-ui,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)";
+          button.textContent = "↻";
+          button.style.cssText = "min-height:48px;margin-left:8px;font:inherit";
+          button.onclick = () => {
+            button.disabled = true;
+            cleanStart().then((done) => {
+              button.disabled = done;
+            });
+          };
+          notice.appendChild(button);
+          document.body.appendChild(notice);
+          recoveryText().then(([message, buttonLabel]) => {
+            notice.firstChild.nodeValue = message + " ";
+            button.textContent = buttonLabel;
+          });
+        };
+        const retry = () => {
+          let delay = FIRST_RETRY_MS;
+          try {
+            delay = +sessionStorage.getItem(RETRY_DELAY) || FIRST_RETRY_MS;
+            sessionStorage.setItem(RETRY_DELAY, String(Math.min(delay * 2, LONGEST_RETRY_MS)));
+          } catch (error) {}
+          // Startup or watching may have begun during the delay, making recovery unnecessary.
+          setTimeout(() => {
+            if (started() || watching() || !resumeIsRecent()) return;
+            if (migrating()) retry();
+            else
+              cleanStart().then((done) => {
+                if (!done) retry();
+              });
+          }, delay);
+        };
+        const check = () => {
+          if (started()) {
+            try {
+              sessionStorage.removeItem(RETRY_DELAY);
+            } catch (error) {}
+            return;
+          }
+          if (migrating()) return setTimeout(check, STARTED_WITHIN_MS);
+          showNotice();
+          if (resumeIsRecent()) retry();
+        };
+        addEventListener("load", () => setTimeout(check, STARTED_WITHIN_MS));
+      }
+    </script>
+    <div id="multivista-ribbon" hidden>
+      <a
+        id="multivista-ribbon-link"
+        href="https://pajaritos.app/downloads/"
+        rel="noreferrer"
+        aria-label="{{ribbon.getMultivista}}"
+        ><span class="ribbon-full">{{ribbon.getMultivista}}</span
+        ><span class="ribbon-short">{{more.multivista}}</span></a
+      >
+      <button type="button" id="multivista-ribbon-close" aria-label="{{ribbon.close}}" title="{{ribbon.close}}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+      </button>
+    </div>
+    <header class="app-header">
+      <h1 class="logo">
+        <span class="logo-classic"
+          ><img class="pole-icon" src="icons/icon-28.png" alt="" width="28" height="28" />Pajaritos</span
+        >
+        <img class="logo-pixel" src="img/brand/wordmark-a.webp" width="126" height="44" alt="Pajaritos" />
+        <span class="logo-pole"><img alt="" />Pajaritos</span>
+      </h1>
+      <button
+        type="button"
+        id="language-open"
+        aria-label="{{country.languageAndCountry}}"
+        aria-expanded="false"
+        aria-controls="language-menu"
+      ></button>
+      <div id="language-menu" hidden>
+        <div
+          class="language-picker"
+          id="header-languages"
+          role="group"
+          aria-label="{{country.languageAndCountry}}"
+        ></div>
+      </div>
+      <div id="appearance-switch" role="group" aria-label="{{settings.appearance}}">
+        <button type="button" id="appearance-calm" aria-pressed="false">{{settings.calm}}</button>
+        <button type="button" id="appearance-glass" aria-pressed="true">{{settings.glass}}</button>
+      </div>
+      <div class="header-actions">
+        <button
+          id="install-open"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="{{watch.install}}"
+          title="{{watch.install}}"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+          </svg>
+          <span>{{watch.install}}</span>
+        </button>
+        <button id="full-screen-toggle" hidden aria-label="{{watch.fullScreen}}" title="{{watch.fullScreen}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="full-screen-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+            <path class="full-screen-exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />
+          </svg>
+        </button>
+        <button id="help">{{watch.howItWorks}}</button>
+      </div>
+    </header>
+    <div id="install-hint">
+      <span id="install-text"></span><button id="install-button" hidden>{{watch.install}}</button
+      ><button id="install-dismiss" aria-label="{{watch.close}}">✕</button>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button id="tab-watch" class="is-on" role="tab" aria-selected="true" aria-controls="panel-watch">
+        <b aria-hidden="true" class="eyes is-asleep" id="eyes"
+          ><svg viewBox="0 0 48 30">
+            <g class="is-open">
+              <ellipse class="eye-sclera" cx="13" cy="15" rx="9.5" ry="11.5" />
+              <ellipse class="eye-sclera" cx="35" cy="15" rx="9.5" ry="11.5" />
+              <g class="eye-pupil">
+                <circle cx="13" cy="16" r="5" />
+                <circle class="eye-glint" cx="11.3" cy="14.2" r="1.7" />
+              </g>
+              <g class="eye-pupil">
+                <circle cx="35" cy="16" r="5" />
+                <circle class="eye-glint" cx="33.3" cy="14.2" r="1.7" />
+              </g>
+            </g>
+            <g class="is-closed">
+              <path d="M4.5 14.5 Q13 22.5 21.5 14.5" />
+              <path d="M26.5 14.5 Q35 22.5 43.5 14.5" />
+            </g></svg></b
+        >{{watch.watch}}
+      </button>
+      <button id="tab-identify" role="tab" aria-selected="false" aria-controls="panel-identify">
+        <b aria-hidden="true"><img class="icon" src="img/icon-photo.svg" alt="" /></b>{{watch.photo}}
+      </button>
+      <button id="tab-visits" role="tab" aria-selected="false" aria-controls="panel-visits">
+        <b aria-hidden="true"><img class="icon" src="img/icon-visits.svg" alt="" /></b>{{watch.visits}}<span
+          class="tab-badge"
+          id="pending-count"
+          hidden
+        ></span>
+      </button>
+      <button id="tab-species" role="tab" aria-selected="false" aria-controls="panel-species" hidden>
+        <b aria-hidden="true">
+          <svg class="guide-icon" viewBox="-1 -1 20 20">
+            <path
+              d="M1 11Q5 10 6 6C6 1 11 0 13 4l4 2-4 1Q13 11 10 12Q7 15 2 14l3-3H1M9 7Q8 10 5 11M8 14l-1 3M10 13l1 4"
+            />
+          </svg> </b
+        >{{guide.title}}
+      </button>
+      <button id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings">
+        <b aria-hidden="true"><img class="icon" src="img/icon-settings.svg" alt="" /></b>{{watch.settings}}
+      </button>
+      <button id="tab-more" role="tab" aria-selected="false" aria-controls="panel-more" hidden>
+        <b class="more-tab-icon" aria-hidden="true">⋯</b>{{more.title}}
+      </button>
+    </nav>
+
+    <main>
+      <!-- Live camera and watch controls. -->
+      <section class="panel is-active" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch">
+        <div class="camera-view" id="camera-view">
+          <video id="camera-video" playsinline muted autoplay></video>
+          <canvas id="camera-overlay"></canvas>
+          <div id="camera-interruption" role="alert" hidden></div>
+          <div class="is-empty">
+            <img src="img/idle-camera.svg" alt="" />{{watch.pointTheCameraAtTheFeederOrTheWindow}}
+          </div>
+          <div id="watch-example" hidden>
+            <div class="example-photo" id="watch-photo">
+              <span class="example-chip">{{welcome.example}}</span>
+            </div>
+            <div class="entry-caption" id="example-caption">
+              <span id="example-drawing" class="species-portrait" aria-hidden="true"></span>
+              <span class="entry-label"
+                ><b id="example-name"></b><i id="example-scientific" lang="la"></i><small id="example-credit"></small
+              ></span>
+              <button id="example-pause" type="button" aria-label="{{welcome.pauseExamples}}" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="entry-stop" d="M7 5h3v14H7zM14 5h3v14h-3z" />
+                  <path class="entry-play" d="M7 4l12 8-12 8Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="camera-badge" id="camera-badge">{{watch.ready}}</div>
+          <button id="nobody-here" class="nobody-banner" hidden>{{watch.nobodyIsHere}}</button>
+          <div class="motion-meter"><i id="motion-level"></i><b id="motion-threshold"></b></div>
+          <button id="back-to-watch" type="button" aria-label="{{watch.backToWatch}}" hidden></button>
+        </div>
+        <div class="watch-controls">
+          <div id="watch-intro" hidden>
+            <img src="img/idle-camera.svg" alt="" width="70" height="49" />
+            <div>
+              <h2>{{watch.pointAtTheFeeder}}</h2>
+              <p>{{watch.feederIntro}}</p>
+            </div>
+          </div>
+          <div class="watch-actions">
+            <button id="watch-toggle">{{watch.startWatching}}</button>
+            <button
+              id="watch-sound-toggle"
+              type="button"
+              aria-labelledby="watch-sound-off"
+              aria-describedby="watch-sound-next-start"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="2.5" width="6" height="12" rx="3" />
+                <path d="M5 10.5a7 7 0 0 0 14 0M12 17.5v4m-3 0h6" />
+                <path class="microphone-slash" d="m3 3 18 18" />
+              </svg>
+              <span id="watch-sound-off" hidden>{{watch.soundOff}}</span>
+              <span id="watch-sound-on" hidden>{{watch.soundOn}}</span>
+            </button>
+          </div>
+          <span id="watch-sound-next-start" hidden>{{settings.soundNextStart}}</span>
+          <div class="small-notice" id="watch-sound-notice" role="status"></div>
+          <div id="status" role="status" aria-live="polite"></div>
+          <div class="small-notice" id="home-computer-line" hidden></div>
+          <div class="small-notice" id="finder-list-status" hidden>
+            {{watch.birdFinder}} <b id="finder-status">{{watch.notReadyYet}}</b>
+          </div>
+          <div class="zone-controls">
+            <button id="zone-toggle">{{watch.markTheFeedingSpot}}</button
+            ><button id="zone-clear" hidden>{{watch.remove}}</button>
+          </div>
+          <div class="notice" id="zone-notice">{{watch.optionalUseYourFingerToMarkWhereTheBirds}}</div>
+          <div class="watch-tips">{{watch.keepItStillPluggedInAndWithTheScreen}}</div>
+        </div>
+        <div class="entry-landscape" aria-hidden="true">
+          <img class="ridge-pole" alt="" hidden /><svg
+            viewBox="0 0 1200 78"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            class="ridge-outline"
+          >
+            <path d="M0 78V52C140 30 260 26 400 40S700 60 860 34 1100 8 1200 22V78Z" />
+            <path d="M0 78V62C180 44 360 40 560 52S900 70 1040 48 1160 36 1200 40V78Z" />
+          </svg>
+          <div class="entry-day light-theme-only"></div>
+          <div class="entry-night dark-theme-only"></div>
+        </div>
+      </section>
+
+      <!-- Photo identification. -->
+      <section class="panel" id="panel-identify" role="tabpanel" aria-labelledby="tab-identify">
+        <div class="section-sidebar photo-tools">
+          <h2>{{photo.whatBirdIsThis}}</h2>
+          <p class="intro">{{photo.takeAPhotoOfABirdOrPickOne}}</p>
+          <div class="two-columns">
+            <button id="identify-shoot" class="button-primary">
+              <img class="icon" src="img/icon-photo.svg" alt="" />{{photo.takePhoto}}</button
+            ><button id="identify-choose" class="button-accent">
+              <img class="icon" src="img/icon-gallery.svg" alt="" />{{photo.pickPhoto}}
+            </button>
+          </div>
+          <input type="file" id="identify-camera-file" accept="image/*" capture="environment" hidden />
+          <input type="file" id="identify-file" accept="image/*" hidden />
+          <button type="button" id="photo-return" hidden>{{photo.backToExamples}}</button>
+          <div id="photo-samples" hidden>
+            <h3>{{photo.tryExamples}}</h3>
+            <div id="photo-choices" role="group" aria-label="{{photo.tryExamples}}"></div>
+          </div>
+        </div>
+        <div class="section-stage photo-stage">
+          <figure id="photo-example" hidden>
+            <div class="sample-frame">
+              <img id="photo-example-image" alt="" />
+              <span class="example-chip">{{welcome.example}}</span>
+            </div>
+            <figcaption>
+              <span class="species-portrait" id="photo-portrait" aria-hidden="true"></span>
+              <span class="sample-words">
+                <b id="photo-example-name"></b><i id="photo-example-scientific" lang="la"></i>
+              </span>
+              <small id="photo-example-credit"></small>
+            </figcaption>
+          </figure>
+          <div id="identify-camera" hidden>
+            <video id="identify-preview" playsinline muted autoplay></video>
+            <div class="two-columns">
+              <button id="identify-shutter" class="button-primary">{{photo.takeThePhoto}}</button
+              ><button id="identify-cancel">{{photo.cancel}}</button>
+            </div>
+          </div>
+          <div id="identify-status" role="status" aria-live="polite"></div>
+          <div id="identify-view" hidden><canvas id="identify-canvas"></canvas></div>
+          <div id="identify-results"></div>
+        </div>
+      </section>
+
+      <!-- Visit videos and photos. -->
+      <section class="panel" id="panel-visits" role="tabpanel" aria-labelledby="tab-visits">
+        <div class="section-sidebar visit-tools">
+          <div class="section-header">
+            <h2>{{watch.visits}}</h2>
+            <button id="reel-open" class="button-accent" hidden>
+              <img class="icon" src="img/icon-highlights.svg" alt="" />{{visits.highlights}}
+            </button>
+          </div>
+          <div class="visit-view-row">
+            <div class="segmented" id="list-mode" hidden>
+              <button id="show-videos" class="is-on">{{visits.videos}}</button
+              ><button id="show-photos">{{visits.photos}}</button>
+            </div>
+            <button id="choose-visits" aria-pressed="false" hidden>{{visits.select}}</button>
+          </div>
+          <div id="visit-dates" hidden>
+            <div id="visit-row" class="date-row">
+              <div id="visit-shortcuts" class="date-shortcuts" role="group" aria-label="{{visits.when}}"></div>
+              <button
+                type="button"
+                class="round-filter"
+                id="visit-filters"
+                aria-haspopup="dialog"
+                aria-label="{{visits.filters}}"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
+                <span>{{visits.filters}}</span><b id="visit-filter-number" hidden></b>
+              </button>
+            </div>
+            <input id="visit-period" type="hidden" value="all" />
+            <div id="visit-date-summary" class="period-head" aria-live="polite"></div>
+            <div id="visit-day-controls" class="period-controls" hidden>
+              <button id="visit-earlier" type="button" aria-label="{{visits.earlierDay}}">‹</button>
+              <input type="hidden" id="visit-day" />
+              <button id="visit-day-label" type="button" aria-haspopup="dialog"></button>
+              <select id="visit-month" aria-label="{{visits.month}}" hidden></select>
+              <button id="visit-later" type="button" aria-label="{{visits.laterDay}}">›</button>
+            </div>
+            <div id="visit-range" hidden>
+              <label for="visit-from">{{visits.from}}</label><input type="date" id="visit-from" required />
+              <label for="visit-through">{{visits.through}}</label><input type="date" id="visit-through" required />
+            </div>
+            <p class="notice" id="visit-order-notice" role="status" hidden>{{visits.datesSwapped}}</p>
+          </div>
+          <div class="visit-quick" id="visit-quick" hidden>
+            <div id="visit-species-quick" class="filter-choice">
+              <button type="button" id="visit-open-species" aria-haspopup="dialog"></button>
+              <button type="button" id="visit-clear-species" aria-label="{{visits.clearSpecies}}" hidden>✕</button>
+            </div>
+            <div id="visit-saved-quick" class="filter-choice">
+              <button type="button" id="visit-open-saved" aria-haspopup="dialog"></button>
+              <button type="button" id="visit-clear-saved" aria-label="{{visits.clearSaved}}" hidden>✕</button>
+            </div>
+            <button type="button" id="visit-only-unconfirmed" aria-pressed="false" hidden></button>
+          </div>
+          <button id="visit-clear" type="button" hidden>{{visits.clear}}</button>
+        </div>
+        <div class="section-stage visit-stage">
+          <div id="save-panel">
+            <div id="selection-row" hidden>
+              <span id="selection-text"></span><button id="finish-selection">{{photo.cancel}}</button>
+            </div>
+            <button id="save-pending" hidden></button>
+            <p class="notice" id="visit-save-scope" hidden>{{visits.pendingScope}}</p>
+            <div id="save-pending-notice" class="notice"></div>
+            <div id="save-status" class="notice" role="status" aria-live="polite"></div>
+          </div>
+          <div id="visit-selection-tools" hidden>
+            <button type="button" id="visit-select-results" aria-pressed="false"></button>
+            <button type="button" id="visit-review" aria-pressed="false">{{visits.reviewChosen}}</button>
+            <p id="visit-selection-note" role="status"></p>
+          </div>
+          <p id="visits-reading" class="visits-note" role="status">{{visits.loadingYourVisits}}</p>
+          <div id="visits-read-failed" class="visits-note" role="alert" hidden>
+            <p>{{visits.yourVisitsCouldNotBeRead}}</p>
+            <button type="button" id="visits-read-retry" class="button-primary">{{country.retry}}</button>
+          </div>
+          <p id="visits-empty" hidden>
+            <img src="img/empty-visits.webp" alt="" />{{visits.noBirdsYetWhenOneComesItsVideoAnd}}
+          </p>
+          <div id="visit-pages" class="visit-pages" hidden>
+            <button type="button" id="visit-previous" aria-label="{{visits.earlierPage}}">‹</button>
+            <select id="visit-page" aria-label="{{visits.page}}"></select>
+            <button type="button" id="visit-next" aria-label="{{visits.laterPage}}">›</button>
+          </div>
+          <div id="visit-list"></div>
+          <div id="visit-pages-end" class="visit-pages" hidden>
+            <button type="button" id="visit-previous-end" aria-label="{{visits.earlierPage}}">‹</button>
+            <span id="visit-range-label" role="status"></span>
+            <button type="button" id="visit-next-end" aria-label="{{visits.laterPage}}">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- The camera's album and the local catalogue share the same drawings as Multivista. -->
+      <section class="panel" id="panel-species" role="tabpanel" aria-labelledby="tab-species" hidden>
+        <div class="guide-toolbar">
+          <h2>{{guide.title}}</h2>
+          <label class="guide-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input
+              type="search"
+              id="guide-search"
+              aria-label="{{guide.search}}"
+              placeholder="{{guide.search}}"
+              autocomplete="off"
+            />
+          </label>
+          <div class="segmented" id="guide-order" role="group" aria-label="{{guide.order}}">
+            <button id="guide-recent" type="button" aria-pressed="true" class="is-on">{{guide.recent}}</button>
+            <button id="guide-name" type="button" aria-pressed="false">{{guide.byName}}</button>
+          </div>
+        </div>
+        <p id="guide-note" role="status"></p>
+        <div id="guide-seen" class="guide-grid" aria-label="{{guide.seen}}" role="group"></div>
+        <div id="guide-explore">
+          <div class="guide-heading">
+            <div>
+              <h3>{{guide.explore}}</h3>
+              <p>{{guide.nearby}}</p>
+            </div>
+            <button id="guide-credits" type="button">{{guide.credits}}</button>
+          </div>
+          <div id="guide-discover" class="guide-grid"></div>
+          <button id="guide-more" type="button" hidden>{{guide.more}}</button>
+          <details id="guide-missing" hidden>
+            <summary id="guide-missing-count"></summary>
+            <div id="guide-pending" class="guide-grid"></div>
+            <button id="guide-next" type="button" hidden>{{guide.more}}</button>
+          </details>
+        </div>
+      </section>
+
+      <!-- Settings. -->
+      <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
+        <div id="settings-heading">
+          <h2>{{watch.settings}}</h2>
+          <div class="segmented" id="settings-mode" role="group" aria-label="{{watch.settings}}">
+            <button id="show-settings" aria-controls="settings-view" aria-pressed="true" class="is-on">
+              {{watch.settings}}</button
+            ><button id="show-stats" aria-controls="stats-view" aria-pressed="false">{{settings.statistics}}</button>
+          </div>
+          <button id="about-open" type="button" class="about-entry" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5m0-9v.5" />
+            </svg>
+            {{settings.about}}
+          </button>
+        </div>
+        <div id="stats-view" hidden>
+          <section id="stats-summary" aria-label="{{settings.statistics}}">
+            <div class="date-row">
+              <div class="date-shortcuts" id="stats-shortcuts" role="group" aria-label="{{visits.when}}"></div>
+              <b id="stats-period"></b>
+              <div id="stats-day-controls" class="period-controls" hidden>
+                <button id="stats-earlier" type="button" aria-label="{{visits.earlierDay}}">‹</button>
+                <button id="stats-day-label" type="button" aria-haspopup="dialog"></button>
+                <button id="stats-later" type="button" aria-label="{{visits.laterDay}}">›</button>
+              </div>
+            </div>
+            <div id="stats-highlights" aria-live="polite" aria-atomic="true">
+              <div>
+                <b id="stats-count"></b><span id="stats-count-label">{{stats.visits}}</span>
+                <img class="stats-icon" src="img/icon-visits.svg" alt="" />
+              </div>
+              <div>
+                <b id="stats-distinct"></b><span id="stats-distinct-label">{{stats.species2}}</span>
+                <svg class="stats-icon" viewBox="0 0 48 48" aria-hidden="true">
+                  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 36v5m10-5v5M4 42h39" />
+                    <path
+                      fill="#ffc93c"
+                      d="M11 29 4 21l9 2c0-9 5-16 14-16 7 0 11 5 11 11l7 4-8 3c-2 8-8 12-16 12-5 0-9-4-10-8Z"
+                    />
+                    <path fill="#ff9c35" d="M26 23c-5-4-11-1-13 3 3 5 11 5 13-3Z" />
+                    <circle fill="#3d2b1f" stroke="none" cx="31" cy="17" r="2" />
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <b id="stats-peak"></b><span>{{stats.peakHour}}</span>
+                <svg class="stats-icon" viewBox="0 0 48 48" aria-hidden="true">
+                  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round">
+                    <circle fill="#84c9dc" cx="24" cy="24" r="20" />
+                    <circle fill="#fff1c7" stroke-width="2" cx="24" cy="24" r="15" />
+                    <path d="M24 24V13" />
+                    <path id="stats-hand" d="M24 24V16" />
+                    <circle fill="#ffad31" cx="24" cy="24" r="2" stroke-width="1" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <p class="notice" id="stats-note">{{stats.fromHistory}}</p>
+            <p class="card notice" id="stats-quiet" hidden></p>
+            <div id="stats-charts">
+              <div class="card activity-panel">
+                <div class="stats-tools">
+                  <h3 id="stats-activity-title">{{stats.activity}}</h3>
+                  <div role="group" aria-labelledby="stats-activity-title">
+                    <button id="stats-hourly" aria-pressed="true">{{stats.hourly}}</button>
+                    <button id="stats-weekdays" aria-pressed="false">{{stats.weekdays}}</button>
+                  </div>
+                </div>
+                <p id="stats-insight" aria-live="polite"></p>
+                <div id="stats-columns" aria-hidden="true"></div>
+                <details id="stats-numbers">
+                  <summary>{{stats.numbers}}</summary>
+                  <dl id="stats-data"></dl>
+                </details>
+              </div>
+              <div class="card ranking-panel">
+                <h3>{{stats.popular}}</h3>
+                <div id="stats-ranking"></div>
+                <button id="stats-more" aria-expanded="false">{{stats.moreSpecies}}</button>
+              </div>
+            </div>
+          </section>
+          <details id="stats-archive">
+            <summary>{{stats.allTime}}</summary>
+            <div id="stats-history"></div>
+          </details>
+        </div>
+        <div id="settings-view">
+          <div class="card" id="home-computer-card">
+            <h3><img class="title-icon" src="img/icon-settings.svg" alt="" />{{homeComputer.title}}</h3>
+            <p class="notice" id="home-computer-state"></p>
+            <button id="scan-computer-code">{{homeComputer.scanItsCode}}</button>
+          </div>
+          <div class="card" id="phone-tools" hidden>
+            <h3>{{homeComputer.tools}}</h3>
+            <bdi id="phone-computer-name" hidden></bdi>
+            <button id="disconnect-phone" type="button"></button>
+            <p id="disconnect-error" class="notice" role="status" hidden>{{homeComputer.cannotDisconnect}}</p>
+          </div>
+          <div class="card" id="language-card">
+            <h3>{{country.languageAndCountry}}</h3>
+            <div class="language-picker" role="group" aria-label="{{country.languageAndCountry}}"></div>
+            <button type="button" id="country-find" aria-haspopup="dialog" aria-controls="country-dialog">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              {{country.search}}
+            </button>
+            <p id="country-notice" class="notice" role="status"></p>
+            <div id="country-problem" hidden>
+              <p class="notice" role="status">{{country.problem}}</p>
+              <button type="button" id="country-retry">{{country.retry}}</button>
+            </div>
+            <input type="hidden" id="setting-language" value="" />
+            <input type="hidden" id="setting-country" value="" />
+          </div>
+          <div class="card" id="device-test-card">
+            <h3><img class="title-icon" src="img/icon-settings.svg" alt="" />{{settings.willThisDeviceWork}}</h3>
+            <p class="notice">{{settings.weTestTheCameraTheRecordingAndTheBird}}</p>
+            <button id="device-test-start" class="button-primary">{{settings.testThisDevice}}</button>
+            <ul id="device-test-results" class="device-test-results" hidden></ul>
+            <p id="device-test-verdict" class="verdict" hidden></p>
+          </div>
+          <div class="card" id="storage-card">
+            <h3><img class="title-icon" src="img/icon-save.svg" alt="" />{{settings.savingVideos}}</h3>
+            <div class="setting-row">
+              <div>
+                <label id="auto-save-title" for="setting-auto-save">{{settings.saveThemAutomatically}}</label
+                ><span class="notice" id="auto-save-notice"></span>
+              </div>
+              <input type="checkbox" id="setting-auto-save" aria-describedby="auto-save-notice" checked />
+            </div>
+            <button id="pick-folder" hidden>
+              <img class="icon" src="img/icon-folder.svg" alt="" />{{settings.chooseFolder}}
+            </button>
+          </div>
+          <div class="card" id="theme-card">
+            <label
+              >{{settings.theme}}
+              <select id="setting-theme">
+                <option value="auto">{{settings.automatic}}</option>
+                <option value="light">{{settings.light}}</option>
+                <option value="dark" selected>{{settings.dark}}</option>
+              </select>
+              <span>{{settings.automaticFollowsTheThemeOfYourPhoneOrComputer}}</span></label
+            >
+            <input type="hidden" id="setting-appearance" value="glass" />
+            <input type="hidden" id="setting-logo" value="classic" />
+            <input type="hidden" id="setting-footer" value="auto" />
+          </div>
+          <div class="card" id="video-card">
+            <h3><img class="title-icon" src="img/icon-video.svg" alt="" />{{visits.videos}}</h3>
+            <label
+              >{{settings.lengthOfEachVideo}}
+              <select id="setting-max-visit-seconds">
+                <option value="0">{{settings.whileThereAreBirds}}</option>
+                <option value="30">{{settings.cutEvery30Seconds}}</option>
+                <option value="60" selected>{{settings.count1MinuteAtMost}}</option>
+                <option value="120">{{settings.cutEvery2Minutes}}</option>
+                <option value="300">{{settings.count5MinutesAtMost}}</option>
+              </select>
+              <span id="max-visit-notice">{{settings.keepsRecordingWhileTheBirdsStayAVeryLong}}</span></label
+            >
+            <label
+              >{{settings.camera}} <span>{{settings.ifYouHaveMoreThanOneOrAUsb}}</span>
+              <select id="setting-camera-id">
+                <option value="">{{settings.automatic2}}</option>
+              </select></label
+            >
+            <div class="setting-row" id="sharp-photos-row" hidden>
+              <div>
+                <label for="setting-sharp-photos">{{settings.sharperPhotos}}</label
+                ><span class="notice" id="sharp-photos-notice"
+                  >{{settings.eachVisitSPhotosComeOutTwiceAsSharp}}
+                  {{settings.onSomePhonesItMakesTheVideoStutter}}</span
+                >
+              </div>
+              <input type="checkbox" id="setting-sharp-photos" aria-describedby="sharp-photos-notice" />
+            </div>
+            <div class="setting-row" id="record-sound-row">
+              <div>
+                <label for="setting-record-sound">{{settings.recordSound}}</label>
+                <span class="notice" id="record-sound-notice">{{settings.soundNextStart}}</span>
+              </div>
+              <input type="checkbox" id="setting-record-sound" aria-describedby="record-sound-notice" />
+            </div>
+            <div class="setting-row" id="slow-motion-row" hidden>
+              <div>
+                <label for="setting-slow-motion">{{settings.slowMotion}}</label
+                ><span class="notice" id="slow-motion-notice"
+                  >{{settings.withSlowYouCanSeeThemTakeOffAnd}} {{settings.onSomePhonesItMakesTheVideoStutter}}</span
+                >
+              </div>
+              <input type="checkbox" id="setting-slow-motion" aria-describedby="slow-motion-notice" />
+            </div>
+          </div>
+          <div class="card" id="family-card">
+            <h3>
+              <img
+                class="title-icon family-mark"
+                src="img/family.webp"
+                width="32"
+                height="32"
+                alt=""
+              />{{settings.familyPrivacy}}
+            </h3>
+            <div class="privacy-pair">
+              <div class="privacy-rule" id="people-rule">
+                <span class="privacy-art" aria-hidden="true">
+                  <img src="img/privacy-people.svg" width="100" height="88" alt="" />
+                  <img class="privacy-badge" src="img/privacy-no-video.svg" width="38" height="38" alt="" />
+                </span>
+                <div>
+                  <strong>{{settings.noPeople}}</strong>
+                  <span class="notice protection-on">{{settings.ifAPersonShowsUpItDoesnTRecord}}</span>
+                  <span class="notice protection-paused">{{settings.guardPaused}}</span>
+                </div>
+              </div>
+              <div class="setting-row privacy-rule" id="pets-rule">
+                <span class="privacy-art" aria-hidden="true">
+                  <img src="img/privacy-pets.svg" width="100" height="88" alt="" />
+                  <img class="privacy-badge" src="img/privacy-no-video.svg" width="38" height="38" alt="" />
+                </span>
+                <div>
+                  <label for="setting-skip-pets">{{settings.donTRecordPets}}</label>
+                  <span class="notice" id="skip-pets-notice" aria-live="polite">
+                    <span class="protection-on">{{settings.ifItSeesADogACatOrAnother}}</span>
+                    <span class="protection-paused">{{settings.guardPaused}}</span>
+                    <span class="protection-off">{{settings.petsAllowed}}</span>
+                  </span>
+                </div>
+                <input type="checkbox" id="setting-skip-pets" aria-describedby="skip-pets-notice" checked />
+              </div>
+            </div>
+            <div class="setting-row" id="ignored-spots-row" hidden>
+              <div>{{settings.partsOfThePictureItIgnores}}<span class="notice" id="ignored-spots-notice"></span></div>
+              <button id="ignored-spots-forget">{{settings.checkEverythingAgain}}</button>
+            </div>
+          </div>
+          <div class="card" id="finder-card">
+            <h3><img class="title-icon" src="img/icon-photo.svg" alt="" />{{settings.birdFinder}}</h3>
+            <div id="finder-list" class="finder-list" role="group" aria-label="{{settings.birdFinder}}">
+              <div id="finder-primary"></div>
+              <div class="finder-trial">
+                <div>
+                  <p id="finder-selected"></p>
+                  <p id="finder-advice"></p>
+                </div>
+                <button
+                  id="finder-device"
+                  class="button-primary"
+                  type="button"
+                  aria-describedby="finder-selected finder-advice"
+                >
+                  {{settings.finderTest}}
+                </button>
+                <p id="finder-result" role="status"></p>
+              </div>
+              <details id="finder-advanced">
+                <summary>{{settings.advancedTab}}</summary>
+                <p class="notice">{{settings.itSWhatFindsTheBirdsInThePicture}}</p>
+                <div id="finder-others" class="finder-list"></div>
+              </details>
+            </div>
+            <input type="hidden" id="setting-finder-id" value="basic" />
+          </div>
+          <div class="card" id="species-card-settings">
+            <h3>
+              <img
+                class="title-icon pole-icon"
+                src="icons/icon-28.png"
+                alt=""
+                width="28"
+                height="28"
+              />{{settings.nameTheSpecies}}
+            </h3>
+            <div class="setting-row">
+              <div>
+                <label for="setting-name-species">{{settings.sayWhichBirdItIs}}</label
+                ><span class="notice" id="name-species-notice">{{settings.onVeryOldPhonesYouCanTurnItOff}}</span>
+              </div>
+              <input type="checkbox" id="setting-name-species" aria-describedby="name-species-notice" checked />
+            </div>
+            <div class="setting-row" id="argentina-filter-row">
+              <div>
+                <label for="setting-argentina-only">{{settings.onlyBirdsOfArgentina}}</label
+                ><span class="notice" id="argentina-only-notice">{{settings.withTheWorldListItOnlyPicksAmongThe}}</span>
+              </div>
+              <input type="checkbox" id="setting-argentina-only" aria-describedby="argentina-only-notice" checked />
+            </div>
+            <label id="species-model-row" hidden
+              >{{settings.speciesList}}
+              <span id="list-explanation"></span>
+              <select id="setting-species-model-id">
+                <option value="auto">{{settings.automatic2}}</option>
+                <option value="ar" id="regional-list-option"></option>
+                <option value="aiy">{{settings.worldBirdList}}</option>
+              </select></label
+            >
+          </div>
+          <div class="card" id="advanced-card">
+            <details>
+              <summary>{{settings.moreSettings}}</summary>
+              <div class="settings-group" id="advanced-fields">
+                <div class="range-controls">
+                  <div class="range-card">
+                    <div class="range-label">
+                      <label id="min-score-name" for="setting-min-score">{{settings.howSureItMustBeToRecord}}</label
+                      ><b id="min-score-value"></b>
+                    </div>
+                    <div class="range-track">
+                      <input
+                        type="range"
+                        id="setting-min-score"
+                        min="25"
+                        max="85"
+                        step="5"
+                        value="50"
+                        aria-describedby="min-score-reference min-score-hint"
+                      />
+                    </div>
+                    <div class="range-scale" aria-hidden="true">
+                      <span>{{settings.lessStrict}}</span><span>{{settings.moreStrict}}</span>
+                    </div>
+                    <div class="range-reference" id="min-score-reference"></div>
+                    <p class="range-hint" id="min-score-hint">{{settings.ifItRecordsThingsThatArenTBirdsRaise}}</p>
+                  </div>
+                  <div class="range-card">
+                    <div class="range-label">
+                      <label id="motion-sensitivity-name" for="setting-motion-sensitivity"
+                        >{{settings.motionSensitivity}}</label
+                      ><b id="motion-value"></b>
+                    </div>
+                    <div class="range-track">
+                      <input
+                        type="range"
+                        id="setting-motion-sensitivity"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value="60"
+                        aria-describedby="motion-sensitivity-reference motion-sensitivity-hint"
+                      />
+                    </div>
+                    <div class="range-scale" aria-hidden="true">
+                      <span>{{settings.bigMovements}}</span><span>{{settings.smallMovements}}</span>
+                    </div>
+                    <div class="range-reference" id="motion-sensitivity-reference"></div>
+                    <p class="range-hint" id="motion-sensitivity-hint">
+                      {{settings.movementTellsTheAppWhereToLookItAlso}}
+                    </p>
+                  </div>
+                  <div class="range-card">
+                    <div class="range-label">
+                      <label id="postroll-seconds-name" for="setting-postroll-seconds"
+                        >{{settings.keepRecordingAfterItLeaves}}</label
+                      ><b id="postroll-value"></b>
+                    </div>
+                    <div class="range-track">
+                      <input
+                        type="range"
+                        id="setting-postroll-seconds"
+                        min="1"
+                        max="20"
+                        step="1"
+                        value="4"
+                        aria-describedby="postroll-seconds-reference postroll-seconds-hint"
+                      />
+                    </div>
+                    <div class="range-scale" aria-hidden="true"><span>1 s</span><span>20 s</span></div>
+                    <div class="range-reference" id="postroll-seconds-reference"></div>
+                    <p class="range-hint" id="postroll-seconds-hint">{{settings.extraSeconds}}</p>
+                  </div>
+                  <div class="range-card">
+                    <div class="range-label">
+                      <label id="start-delay-seconds-name" for="setting-start-delay-seconds"
+                        >{{settings.waitBeforeStarting}}</label
+                      ><b id="start-delay-value"></b>
+                    </div>
+                    <div class="range-track">
+                      <input
+                        type="range"
+                        id="setting-start-delay-seconds"
+                        min="0"
+                        max="60"
+                        step="5"
+                        value="10"
+                        aria-describedby="start-delay-seconds-reference start-delay-seconds-hint"
+                      />
+                    </div>
+                    <div class="range-scale" aria-hidden="true">
+                      <span>{{settings.immediately}}</span><span>60 s</span>
+                    </div>
+                    <div class="range-reference" id="start-delay-seconds-reference"></div>
+                    <p class="range-hint" id="start-delay-seconds-hint">
+                      {{settings.soYouCanWalkAwayWithoutBeingRecorded}}
+                    </p>
+                  </div>
+                </div>
+                <button id="reset-ranges" type="button">{{settings.resetRanges}}</button>
+                <span class="range-status" id="range-note" role="status"></span>
+                <div class="setting-row" id="full-screen-row" hidden>
+                  <div>
+                    <label for="setting-full-screen-while-watching">{{settings.fullScreenWhileWatching}}</label
+                    ><span class="notice" id="full-screen-while-watching-notice"
+                      >{{settings.whenYouTapStartWatchingTheAppFillsThe}}</span
+                    >
+                  </div>
+                  <input
+                    type="checkbox"
+                    id="setting-full-screen-while-watching"
+                    aria-describedby="full-screen-while-watching-notice"
+                  />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="setting-show-boxes">{{settings.showBoxes}}</label
+                    ><span class="notice" id="show-boxes-notice">{{settings.drawsABoxAroundEachBirdItFinds}}</span>
+                  </div>
+                  <input type="checkbox" id="setting-show-boxes" aria-describedby="show-boxes-notice" checked />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="setting-check-at-end">{{settings.checkPrivacyAtTheEndOfEachVisitTest}}</label
+                    ><span class="notice" id="check-at-end-notice">{{settings.whenAVisitEndsItLooksAtTheWhole}}</span>
+                  </div>
+                  <input type="checkbox" id="setting-check-at-end" aria-describedby="check-at-end-notice" />
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="setting-zone-only">{{settings.onlyBirdsInTheFeedingSpot}}</label
+                    ><span class="notice" id="zone-only-notice">{{settings.ifYouMarkedWhereTheyEatItOnlyRecords}}</span>
+                  </div>
+                  <input type="checkbox" id="setting-zone-only" aria-describedby="zone-only-notice" checked />
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="card" id="metadata-card">
+            <h3>{{settings.videoPrivacy}}</h3>
+            <p class="cookie-notice">
+              <img
+                class="icon"
+                src="img/icon-cookie.svg"
+                alt=""
+              />{{settings.photosAndVideosAreNeverUploadedToTheInternet}}
+            </p>
+            <div class="setting-row">
+              <div>
+                <label for="setting-keep-metadata">{{settings.keepThePhoneSDataInVideos}}</label
+                ><span class="notice" id="keep-metadata-notice">{{settings.theDateThePhoneModelAndIfThePhone}}</span>
+              </div>
+              <input type="checkbox" id="setting-keep-metadata" aria-describedby="keep-metadata-notice" />
+            </div>
+          </div>
+          <div class="card danger-zone" id="deletion-card">
+            <h3>{{settings.dangerZone}}</h3>
+            <p class="notice">{{settings.deletingVisitsFromTheAppCanTBeUndone}}</p>
+            <button id="delete-saved">{{settings.deleteTheSavedOnes}}</button>
+            <p class="notice" id="space-used"></p>
+            <button id="delete-all">{{settings.deleteAllVideos}}</button>
+          </div>
+          <div id="public-settings" hidden>
+            <div
+              id="settings-tabs"
+              class="settings-tabs section-sidebar"
+              role="tablist"
+              aria-label="{{watch.settings}}"
+            >
+              <button
+                id="settings-tab-camera"
+                role="tab"
+                aria-selected="true"
+                aria-controls="options-camera"
+                tabindex="0"
+                type="button"
+              >
+                <img src="img/icon-video.svg" alt="" width="25" height="25" /><span>{{settings.camera}}</span>
+              </button>
+              <button
+                id="settings-tab-species"
+                role="tab"
+                aria-selected="false"
+                aria-controls="options-species"
+                tabindex="-1"
+                type="button"
+              >
+                <img src="img/icon-photo.svg" alt="" width="25" height="25" /><span>{{settings.speciesTab}}</span>
+              </button>
+              <button
+                id="settings-tab-privacy"
+                role="tab"
+                aria-selected="false"
+                aria-controls="options-privacy"
+                tabindex="-1"
+                type="button"
+              >
+                <img src="img/icon-family.svg" alt="" width="25" height="25" /><span>{{settings.aboutPrivacy}}</span>
+              </button>
+              <button
+                id="settings-tab-appearance"
+                role="tab"
+                aria-selected="false"
+                aria-controls="options-appearance"
+                tabindex="-1"
+                type="button"
+              >
+                <img src="img/icon-settings.svg" alt="" width="25" height="25" /><span>{{settings.appearance}}</span>
+              </button>
+              <button
+                id="settings-tab-connection"
+                role="tab"
+                aria-selected="false"
+                aria-controls="options-connection"
+                tabindex="-1"
+                type="button"
+              >
+                <img src="img/icon-gallery.svg" alt="" width="25" height="25" /><span>{{more.multivista}}</span>
+              </button>
+              <button
+                id="settings-tab-advanced"
+                role="tab"
+                aria-selected="false"
+                aria-controls="options-advanced"
+                tabindex="-1"
+                type="button"
+              >
+                <img src="img/icon-folder.svg" alt="" width="25" height="25" /><span>{{settings.advancedTab}}</span>
+              </button>
+            </div>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-camera"
+              aria-labelledby="settings-tab-camera"
+            >
+              <h3>{{settings.cameraAndVideos}}</h3>
+              <p class="section-hint">{{settings.cameraAndVideosHint}}</p>
+              <div class="section-content" data-cards="video-card storage-card device-test-card"></div>
+            </section>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-species"
+              aria-labelledby="settings-tab-species"
+              hidden
+            >
+              <h3>{{settings.recognitionHint}}</h3>
+              <div class="section-content" data-cards="finder-card species-card-settings"></div>
+            </section>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-privacy"
+              aria-labelledby="settings-tab-privacy"
+              hidden
+            >
+              <h3>{{settings.aboutPrivacy}}</h3>
+              <p class="section-hint">{{settings.privacyHint}}</p>
+              <div class="section-content" data-cards="family-card metadata-card"></div>
+            </section>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-appearance"
+              aria-labelledby="settings-tab-appearance"
+              hidden
+            >
+              <h3>{{settings.styleAndLanguage}}</h3>
+              <div
+                class="settings-preferences"
+                data-cards="appearance-setting logo-setting footer-setting language-card theme-card"
+              ></div>
+            </section>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-connection"
+              aria-labelledby="settings-tab-connection"
+              hidden
+            >
+              <h3>{{homeComputer.title}}</h3>
+              <p class="section-hint">{{settings.connectionHint}}</p>
+              <div class="section-content" data-cards="home-computer-card phone-tools"></div>
+              <img class="family-illustration" src="img/family.webp" width="170" height="170" alt="" />
+            </section>
+            <section
+              class="settings-section"
+              role="tabpanel"
+              id="options-advanced"
+              aria-labelledby="settings-tab-advanced"
+              hidden
+            >
+              <h3>{{settings.moreSettings}}</h3>
+              <p class="section-hint">{{settings.adjustmentsHint}}</p>
+              <div class="section-content" data-cards="advanced-fields settings-update-row deletion-card"></div>
+            </section>
+            <fieldset id="appearance-setting">
+              <legend>{{settings.appearance}}</legend>
+              <div class="appearance-choices">
+                <label>
+                  <span class="look-sample" aria-hidden="true">
+                    <span class="look-title"
+                      ><img src="icons/icon-28.png" alt="" width="18" height="18" />Pajaritos</span
+                    >
+                    <img class="look-photo" src="img/examples/rufous-hornero-573966082.webp" alt="" />
+                    <span class="look-play">▶</span>
+                  </span>
+                  <b>{{settings.calm}}</b>
+                  <input type="radio" name="camera-appearance" value="calm" id="look-calm" />
+                </label>
+                <label>
+                  <span class="look-sample look-frost" aria-hidden="true">
+                    <span class="look-title"
+                      ><img src="icons/icon-28.png" alt="" width="18" height="18" />Pajaritos</span
+                    >
+                    <img class="look-photo" src="img/examples/rufous-hornero-573966082.webp" alt="" />
+                    <span class="look-play">▶</span>
+                  </span>
+                  <b>{{settings.glass}}</b>
+                  <input type="radio" name="camera-appearance" value="glass" id="look-glass" checked />
+                </label>
+              </div>
+              <div class="glass-level">
+                <label for="setting-transparency">{{settings.transparency}}</label>
+                <input id="setting-transparency" type="range" min="0" max="50" step="5" value="35" />
+                <output for="setting-transparency" id="transparency-value" aria-hidden="true"></output>
+              </div>
+              <p class="glass-limited notice">{{settings.solidPanels}}</p>
+            </fieldset>
+            <fieldset id="logo-setting" class="brand-choices">
+              <legend>{{settings.logo}}</legend>
+              <div class="brand-grid">
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><span class="sample-classic"
+                      ><img class="pole-icon" src="icons/icon-28.png" width="25" height="25" alt="" />Pajaritos</span
+                    ></span
+                  ><b>{{settings.classicLogo}}</b
+                  ><input type="radio" name="camera-logo" value="classic" id="logo-classic" checked
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><img class="sample-pixel" src="img/brand/wordmark-a.webp" alt="" /></span
+                  ><b>{{settings.pixelLogo}}</b><input type="radio" name="camera-logo" value="pixel" id="logo-pixel"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><img class="sample-high" src="img/brand/pole-tall-1.webp" alt="" /><img
+                      class="sample-low"
+                      src="img/brand/pole-1.webp"
+                      alt="" /></span
+                  ><b>{{settings.pole1}}</b><input type="radio" name="camera-logo" value="pole-1" id="logo-pole-1"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><img class="sample-high" src="img/brand/pole-tall-2.webp" alt="" /><img
+                      class="sample-low"
+                      src="img/brand/pole-2.webp"
+                      alt="" /></span
+                  ><b>{{settings.pole2}}</b><input type="radio" name="camera-logo" value="pole-2" id="logo-pole-2"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><img class="sample-high" src="img/brand/pole-tall-3.webp" alt="" /><img
+                      class="sample-low"
+                      src="img/brand/pole-3.webp"
+                      alt="" /></span
+                  ><b>{{settings.pole3}}</b><input type="radio" name="camera-logo" value="pole-3" id="logo-pole-3"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><img class="sample-high" src="img/brand/pole-tall-4.webp" alt="" /><img
+                      class="sample-low"
+                      src="img/brand/pole-4.webp"
+                      alt="" /></span
+                  ><b>{{settings.pole4}}</b><input type="radio" name="camera-logo" value="pole-4" id="logo-pole-4"
+                /></label>
+              </div>
+              <div class="setting-row pole-height">
+                <label for="setting-tall-pole">{{settings.poleLogo}}</label
+                ><input type="checkbox" id="setting-tall-pole" checked />
+              </div>
+            </fieldset>
+            <fieldset id="footer-setting" class="brand-choices">
+              <legend>{{settings.footer}}</legend>
+              <div class="brand-grid">
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><span class="sample-split"
+                      ><span class="sample-landscape entry-day light-theme-only"></span
+                      ><span class="sample-landscape entry-night dark-theme-only"></span></span
+                    ><span class="sample-split plateau"
+                      ><span class="sample-landscape entry-day light-theme-only"></span
+                      ><span class="sample-landscape entry-night dark-theme-only"></span></span></span
+                  ><b>{{settings.automatic}}</b
+                  ><input type="radio" name="camera-footer" value="auto" id="footer-auto" checked
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><span class="sample-landscape entry-day light-theme-only"></span
+                    ><span class="sample-landscape entry-night dark-theme-only"></span></span
+                  ><b>{{settings.sierras}}</b><input type="radio" name="camera-footer" value="hills" id="footer-hills"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><span class="plateau"
+                      ><span class="sample-landscape entry-day light-theme-only"></span
+                      ><span class="sample-landscape entry-night dark-theme-only"></span></span></span
+                  ><b>{{settings.plateau}}</b
+                  ><input type="radio" name="camera-footer" value="plateau" id="footer-plateau"
+                /></label>
+                <label
+                  ><span class="brand-sample" aria-hidden="true"
+                    ><svg viewBox="0 0 1200 78" preserveAspectRatio="none" aria-hidden="true" class="ridge-outline">
+                      <path d="M0 78V52C140 30 260 26 400 40S700 60 860 34 1100 8 1200 22V78Z" />
+                      <path d="M0 78V62C180 44 360 40 560 52S900 70 1040 48 1160 36 1200 40V78Z" /></svg></span
+                  ><b>{{settings.simpleFooter}}</b
+                  ><input type="radio" name="camera-footer" value="simple" id="footer-simple"
+                /></label>
+              </div>
+              <p class="notice" id="auto-footer-hint">{{settings.dailyLandscape}}</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="setting-row update-row" id="settings-update-row">
+          <div>
+            {{settings.updateTheApp}}<span class="notice" id="clean-update-notice"
+              >{{settings.deletesTheAppSSavedCopyAndDownloadsIt}}</span
+            >
+          </div>
+          <button id="clean-update">{{settings.update}}</button>
+        </div>
+      </section>
+      <section class="panel more-panel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+        <h2>{{more.title}}</h2>
+        <div class="segmented" id="more-tabs" role="tablist" aria-label="{{more.title}}">
+          <button type="button" id="more-app-tab" role="tab" aria-controls="more-app" aria-selected="true">
+            {{more.app}}
+          </button>
+          <button
+            type="button"
+            id="more-downloads-tab"
+            role="tab"
+            aria-controls="more-downloads"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            {{more.downloads}}
+          </button>
+        </div>
+        <div class="more-section" id="more-app" role="tabpanel" aria-labelledby="more-app-tab">
+          <div class="card more-card more-intro">
+            <img src="img/family.webp" class="family-illustration" alt="" width="128" height="128" />
+            <section>
+              <h3>{{more.browser}}</h3>
+              <p>{{more.browserDescription}}</p>
+              <button id="more-install" type="button" aria-haspopup="dialog" hidden>{{install.title}}</button>
+            </section>
+            <section>
+              <h3><a id="more-multivista" class="about-link" href="/app/multivista/">{{more.multivista}}</a></h3>
+              <p>{{more.multivistaDescription}}</p>
+              <button type="button" id="more-scan">{{more.scanCode}}</button>
+            </section>
+          </div>
+          <section class="card more-card" aria-labelledby="more-models-title">
+            <h3 id="more-models-title">{{more.models}}</h3>
+            <ul class="more-models">
+              <li><strong>{{more.regions}}</strong><span>{{more.regionsDescription}}</span></li>
+              <li>{{more.otherSpeciesModels}}</li>
+              <li><strong>{{more.coco}}</strong><span>{{more.cocoDescription}}</span></li>
+              <li><strong>{{more.deim}}</strong><span>{{more.deimDescription}}</span></li>
+              <li><strong>{{more.tunedDeim}}</strong><span>{{more.tunedDeimDescription}}</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="more-section" id="more-downloads" role="tabpanel" aria-labelledby="more-downloads-tab" hidden>
+          <section class="card more-card">
+            <h3>{{more.desktop}}</h3>
+            <p>{{more.desktopDescription}}</p>
+            <div class="download-links">
+              <a
+                href="https://pajaritos.app/downloads/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-platform="windows"
+              >
+                <strong>{{more.windows}}</strong><span></span>
+              </a>
+              <a href="https://pajaritos.app/downloads/" target="_blank" rel="noopener noreferrer" data-platform="mac">
+                <strong>{{more.mac}}</strong><span></span>
+              </a>
+              <a
+                href="https://pajaritos.app/downloads/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-platform="linux"
+              >
+                <strong>{{more.linux}}</strong><span></span>
+              </a>
+            </div>
+            <p id="more-downloads-offline" class="notice" role="status" hidden>{{more.downloadsOffline}}</p>
+          </section>
+          <section class="card more-card more-web">
+            <img src="icons/icon-64.png" width="64" height="64" alt="" />
+            <h3>{{more.web}}</h3>
+            <p>{{more.webDescription}}</p>
+            <a class="more-open" href="https://pajaritos.app/" target="_blank" rel="noopener noreferrer"
+              >{{more.openApp}}</a
+            >
+          </section>
+        </div>
+        <footer class="more-footer">
+          <div class="more-links">
+            <button type="button" id="more-about" class="about-link" aria-haspopup="dialog">{{settings.about}}</button>
+            <button type="button" id="more-privacy" class="about-link" aria-haspopup="dialog">
+              {{settings.aboutPrivacy}}
+            </button>
+            <button type="button" id="more-credits" class="about-link" aria-haspopup="dialog">
+              {{settings.creditsAndLicenses}}
+            </button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Saved v147 and v148 code still binds these IDs. Remove with versioned paths. -->
+    <div hidden inert>
+      <span id="more-signup-title"></span>
+      <span id="more-signup"></span>
+      <span id="more-signup-fields"></span>
+      <span id="more-email"></span>
+      <span id="more-signup-status"></span>
+      <span id="more-info"></span>
+      <span id="more-info-offline"></span>
+      <span id="public-signup-privacy"></span>
+    </div>
+
+    <dialog class="picker-sheet" id="country-dialog" aria-labelledby="country-title" closedby="any">
+      <div class="picker-title-row">
+        <h2 id="country-title">{{country.choose}}</h2>
+        <button type="button" id="country-close" aria-label="{{watch.close}}">✕</button>
+      </div>
+      <input
+        id="country-search"
+        type="search"
+        role="combobox"
+        aria-expanded="true"
+        aria-autocomplete="list"
+        aria-controls="country-results"
+        placeholder="{{country.search}}"
+        aria-label="{{country.search}}"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div id="country-results" role="listbox" aria-labelledby="country-title"></div>
+      <p id="country-empty" class="notice" role="status" hidden>{{country.empty}}</p>
+    </dialog>
+    <dialog class="picker-sheet" id="date-picker" aria-labelledby="picker-title" closedby="any">
+      <div class="picker-title-row">
+        <h2 id="picker-title" hidden>{{visits.chooseDate}}</h2>
+        <div class="segmented" id="picker-mode" role="group" aria-label="{{visits.when}}">
+          <button id="picker-by-day" type="button" aria-label="{{visits.chooseDay}}" aria-pressed="true">
+            {{visits.shortDay}}
+          </button>
+          <button id="picker-by-week" type="button" aria-pressed="false">{{visits.shortWeek}}</button>
+        </div>
+        <button id="picker-close" type="button" aria-label="{{watch.close}}">✕</button>
+      </div>
+      <div class="picker-months">
+        <button id="picker-previous" type="button" aria-label="{{visits.monthBefore}}">‹</button>
+        <select id="picker-month" aria-label="{{visits.month}}"></select>
+        <button id="picker-next" type="button" aria-label="{{visits.monthAfter}}">›</button>
+      </div>
+      <div id="picker-days" class="picker-days"></div>
+      <div id="picker-weeks" hidden></div>
+      <p id="picker-guide" class="notice">{{visits.calendarGuide}}</p>
+      <div class="picker-actions">
+        <button id="picker-full-month" type="button">{{visits.monthAll}}</button>
+        <button id="picker-all" type="button">{{visits.anyTime}}</button>
+        <button id="picker-interval" type="button">{{visits.interval}}</button>
+        <button id="picker-recent" type="button">{{visits.monthSpan}}</button>
+      </div>
+      <div id="picker-recents" hidden>
+        <h3>{{visits.earlierPicks}}</h3>
+        <div id="picker-recent-dates"></div>
+      </div>
+    </dialog>
+    <dialog class="picker-sheet" id="visit-filter-sheet" aria-labelledby="filter-title" closedby="any">
+      <div class="picker-title-row">
+        <h2 id="filter-title">{{visits.filters}}</h2>
+        <button id="filter-close" type="button" aria-label="{{watch.close}}">✕</button>
+      </div>
+      <button id="filter-unconfirmed" type="button" hidden aria-pressed="false"></button>
+      <div id="saved-options">
+        <h3>{{visits.saveStatus}}</h3>
+        <div id="saved-state-chips" role="group" aria-label="{{visits.whichVisitsToShow}}"></div>
+      </div>
+      <div id="species-options">
+        <h3>{{stats.species3}}</h3>
+        <input
+          type="search"
+          id="species-filter-search"
+          aria-label="{{visits.findSpecies}}"
+          placeholder="{{visits.findSpecies}}"
+          autocomplete="off"
+        />
+        <p id="filter-empty" class="notice" hidden>{{visits.noMatches}}</p>
+        <div id="species-chips" role="group" aria-label="{{stats.species3}}"></div>
+      </div>
+      <div class="filter-actions">
+        <button id="filter-clear" type="button">{{visits.clear}}</button>
+        <button id="filter-apply" class="button-primary" type="button">{{visits.showFilters}}</button>
+      </div>
+    </dialog>
+
+    <div class="dialog" id="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-heading" tabindex="-1">
+      <div class="guide-detail">
+        <div>
+          <h2 id="guide-heading"></h2>
+          <button id="guide-close" type="button">{{watch.close}}</button>
+        </div>
+        <div id="guide-content"></div>
+      </div>
+    </div>
+
+    <div
+      class="dialog"
+      id="visit-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{photo.visitVideo}}"
+      tabindex="-1"
+    >
+      <div class="visit-detail">
+        <div class="picker-title-row">
+          <div id="visit-caption">
+            <b id="visit-title"></b>
+            <i id="visit-latin" lang="la"></i>
+          </div>
+          <button id="visit-close" type="button" aria-label="{{watch.close}}">✕</button>
+        </div>
+        <div class="video-player" id="visit-player">
+          <div class="video-box">
+            <video id="visit-video" playsinline></video
+            ><canvas id="visit-track" class="visit-track" aria-hidden="true" hidden></canvas>
+          </div>
+          <div class="video-controls">
+            <button id="video-play" class="video-play" aria-label="{{photo.play}}"></button>
+            <span id="video-time" class="video-time">0:00 / 0:00</span>
+            <button
+              id="visit-sound"
+              class="video-step visit-sound"
+              aria-label="{{photo.soundMute}}"
+              aria-pressed="true"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4Z" />
+                <path class="sound-on" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14" />
+                <path class="sound-off" d="m16 9 5 6m0-6-5 6" hidden />
+              </svg>
+            </button>
+            <button
+              id="video-full-screen"
+              class="video-step"
+              aria-label="{{watch.fullScreen}}"
+              title="{{watch.fullScreen}}"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+            </button>
+            <input
+              type="range"
+              id="video-timeline"
+              class="video-timeline"
+              min="0"
+              max="2000"
+              step="1"
+              value="0"
+              aria-label="{{photo.videoPosition}}"
+            />
+            <div class="segmented video-speed" role="group" aria-label="{{photo.speed}}">
+              <button id="speed-normal" class="is-on" aria-pressed="true">{{photo.normal}}</button
+              ><button id="speed-slow" aria-pressed="false">{{photo.slow}}</button>
+            </div>
+            <button
+              id="frame-back"
+              class="video-step"
+              aria-label="{{photo.previousFrame}}"
+              title="{{photo.previousFrame}}"
+            >
+              ‹</button
+            ><button id="frame-forward" class="video-step" aria-label="{{photo.nextFrame}}" title="{{photo.nextFrame}}">
+              ›
+            </button>
+            <button id="video-track" class="video-step video-track" aria-pressed="false" hidden>
+              {{track.follow}}
+            </button>
+          </div>
+        </div>
+        <div class="dialog-caption" id="visit-time-caption"></div>
+        <p class="notice media-notice" id="visit-silent" hidden>{{photo.videoWithoutSound}}</p>
+        <p class="notice media-notice" id="media-notice" hidden></p>
+        <div class="actions">
+          <button id="visit-save">{{visits.save}}<span class="button-label-long"> {{photo.share}}</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog" id="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photo-caption" tabindex="-1">
+      <img class="dialog-photo" id="photo-large" alt="" />
+      <div class="dialog-caption" id="photo-caption"></div>
+      <p class="notice media-notice" id="identify-notice" role="status" hidden></p>
+      <div class="actions">
+        <button id="photo-save">{{photo.savePhoto}}</button><button id="photo-close">{{watch.close}}</button>
+      </div>
+    </div>
+
+    <div class="dialog" id="reel-dialog" role="dialog" aria-modal="true" aria-labelledby="reel-title" tabindex="-1">
+      <div class="dialog-panel">
+        <div class="picker-title-row">
+          <h3 id="reel-title">
+            <img class="title-icon" src="img/icon-highlights.svg" alt="" />{{photo.visitHighlights}}
+          </h3>
+          <button id="reel-close" type="button" aria-label="{{watch.close}}">✕</button>
+        </div>
+        <label>{{photo.day}}<select id="reel-day"></select></label>
+        <div class="reel-species-box">
+          <span class="reel-species-title">{{stats.species3}}</span>
+          <div class="chips reel-species-chips" id="reel-species" role="group" aria-label="{{stats.species3}}"></div>
+        </div>
+        <div class="two-columns">
+          <label
+            >{{photo.speed}}<select id="reel-speed">
+              <option value="1">{{photo.normal}}</option>
+              <option value="2">×2</option>
+              <option value="4" selected>×4</option>
+              <option value="8">×8</option>
+            </select></label
+          >
+          <label
+            >{{photo.fromEachVisit}}<select id="reel-seconds">
+              <option value="5">5 s</option>
+              <option value="10" selected>10 s</option>
+              <option value="20">20 s</option>
+              <option value="0">{{photo.all}}</option>
+            </select></label
+          >
+        </div>
+        <div class="notice" id="reel-info"></div>
+        <div class="progress-bar" id="reel-progress" hidden><i id="reel-progress-fill"></i></div>
+        <canvas id="reel-canvas" hidden></canvas>
+        <video id="reel-video" controls playsinline hidden></video>
+        <div class="actions">
+          <button id="reel-create" class="button-primary">{{photo.makeVideo}}</button
+          ><button id="reel-save" class="button-accent" hidden>{{photo.saveShare}}</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="dialog"
+      id="sound-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sound-title"
+      aria-describedby="sound-warning"
+      tabindex="-1"
+    >
+      <div class="dialog-panel">
+        <h3 id="sound-title">{{settings.recordSound}}</h3>
+        <p id="sound-warning">{{settings.soundWarning}}</p>
+        <div class="actions">
+          <button id="sound-enable" class="button-primary">{{settings.soundEnable}}</button>
+          <button id="sound-cancel">{{photo.cancel}}</button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="dialog"
+      id="whats-new-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="whats-new-title"
+      tabindex="-1"
+    >
+      <div class="dialog-panel whats-new-panel">
+        <h3 id="whats-new-title">{{settings.whatSNew}}</h3>
+        <ul id="whats-new-list" class="whats-new-list"></ul>
+        <button id="whats-new-ok">{{settings.aboutBack}}</button>
+      </div>
+    </div>
+    <div
+      class="dialog"
+      id="install-guide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="install-title"
+      tabindex="-1"
+    >
+      <div class="dialog-panel install-panel">
+        <div class="install-heading">
+          <img src="icons/icon-64.png" width="48" height="48" alt="" />
+          <h3 id="install-title">{{install.title}}</h3>
+        </div>
+        <p class="notice" id="install-intro">{{install.intro}}</p>
+        <label for="install-platform">{{install.device}}</label>
+        <select id="install-platform">
+          <option value="apple">iPhone / iPad</option>
+          <option value="android">Android · Chrome</option>
+          <option value="mac">Mac · Safari</option>
+          <option value="computer">{{install.computer}}</option>
+        </select>
+        <div id="install-steps" aria-live="polite">
+          <ol data-device="apple" hidden>
+            <li>{{install.appleShare}}</li>
+            <li>{{install.appleHome}}</li>
+          </ol>
+          <ol data-device="android" hidden>
+            <li>{{install.androidMenu}}</li>
+            <li>{{install.androidInstall}}</li>
+          </ol>
+          <ol data-device="mac" hidden>
+            <li>{{install.macFile}}</li>
+            <li>{{install.macAdd}}</li>
+          </ol>
+          <ol data-device="computer" hidden>
+            <li>{{install.desktopMenu}}</li>
+            <li>{{install.desktopAdd}}</li>
+          </ol>
+        </div>
+        <p class="notice">{{install.browser}}</p>
+        <button type="button" id="install-finish" class="button-primary">{{visits.done}}</button>
+      </div>
+    </div>
+    <div class="dialog" id="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title" tabindex="-1">
+      <div class="dialog-panel about-panel">
+        <div class="about-identity">
+          <img class="about-icon pole-icon" src="icons/icon-64.png" width="64" height="64" alt="" />
+          <h3 id="about-title" class="about-name">{{settings.aboutName}}</h3>
+          <p id="app-version" class="about-version"></p>
+          <p class="about-intro">{{settings.aboutIntro}}</p>
+        </div>
+        <div class="about-actions">
+          <button id="whats-new-open" class="about-row">{{settings.whatSNew}}</button>
+          <button id="about-privacy-open" class="about-row">{{settings.aboutPrivacy}}</button>
+          <button id="about-credits-open" class="about-row">{{settings.creditsAndLicenses}}</button>
+        </div>
+        <button id="about-close" class="about-back">{{settings.aboutBack}}</button>
+        <p class="about-origin">
+          <span>{{settings.madeInCba}}</span>
+        </p>
+      </div>
+    </div>
+    <div
+      class="dialog"
+      id="about-privacy-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="about-privacy-title"
+      tabindex="-1"
+    >
+      <div class="dialog-panel about-privacy-panel">
+        <h3 id="about-privacy-title">{{settings.aboutPrivacy}}</h3>
+        <p>{{settings.aboutPrivacySummary}}</p>
+        <button id="about-privacy-close" class="about-back">{{settings.aboutBack}}</button>
+      </div>
+    </div>
+    <div
+      class="dialog"
+      id="about-credits-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="about-credits-title"
+      tabindex="-1"
+    >
+      <div class="dialog-panel about-credits-panel">
+        <h3 id="about-credits-title">{{settings.creditsAndLicenses}}</h3>
+        <p class="notice">{{more.openSource}}</p>
+        <a href="licencias.html" class="about-link" target="_blank" rel="noopener">{{settings.aboutFullCredits}}</a>
+        <section class="about-credits" aria-labelledby="about-photos-title">
+          <h4 id="about-photos-title">{{settings.examplePhotos}}</h4>
+          <ul id="example-photo-credits"></ul>
+        </section>
+        <button id="about-credits-close" class="about-back">{{settings.aboutBack}}</button>
+      </div>
+    </div>
+    <div
+      class="dialog"
+      id="welcome-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+      tabindex="-1"
+    >
+      <div class="welcome-layout">
+        <div class="welcome-top">
+          <div class="brand-logo" id="welcome-logo">
+            <span class="full-logo-frame"><img class="full-logo" alt="Pajaritos" /></span>
+            <span class="brand-word"
+              ><img
+                class="light-theme-only"
+                src="img/brand/word-alone.webp"
+                srcset="img/brand/word-alone.webp 1x, img/brand/word-alone-2x.webp 2x, img/brand/word-alone-3x.webp 3x"
+                width="132"
+                height="32"
+                alt="Pajaritos" /><img
+                class="dark-theme-only"
+                src="img/brand/word-alone-dark.webp"
+                srcset="
+                  img/brand/word-alone-dark.webp    1x,
+                  img/brand/word-alone-dark-2x.webp 2x,
+                  img/brand/word-alone-dark-3x.webp 3x
+                "
+                width="132"
+                height="32"
+                alt="Pajaritos"
+            /></span>
+          </div>
+          <button id="welcome-help" class="welcome-help">{{watch.howItWorks}}</button>
+        </div>
+        <figure class="example-card">
+          <div class="example-photo" id="example-photo">
+            <span class="example-chip">{{welcome.example}}</span>
+          </div>
+          <figcaption>
+            <b>{{welcome.seeWhoCame}}</b>
+            <span>{{welcome.aVisitToWatchAgain}}</span>
+          </figcaption>
+        </figure>
+        <div class="welcome-text">
+          <h2 id="welcome-title">{{welcome.whoComesDownWhenYouReNotLooking}}</h2>
+          <p class="welcome-body">{{welcome.leaveThePhoneWatchingTheFeeder}}</p>
+          <!-- The promise: the same four points, in this order, on every first-run screen. -->
+          <ul class="promise-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="6" width="13" height="12" rx="2.5" />
+                <path d="M15.5 10.5 21.5 7v10l-6-3.5" />
+              </svg>
+              {{welcome.filmsAndPhotographsEveryVisit}}
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="4" width="14" height="11" rx="2" />
+                <path d="M2.5 7.5h14" />
+                <rect x="14.5" y="9" width="7" height="12" rx="1.8" />
+              </svg>
+              {{welcome.inTheBrowserOrTheApp}}
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="9" width="17" height="11.5" rx="1.8" />
+                <path d="M2.5 9h19M12 9v11.5M12 9C9.5 3.5 5.5 5 7.5 8.2M12 9c2.5-5.5 6.5-4 4.5-.8" />
+              </svg>
+              {{welcome.freeNothingElseToInstall}}
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 11 12 4l8.5 7" />
+                <path d="M6 9.2V20h12V9.2M10 20v-5.5h4V20" />
+              </svg>
+              {{welcome.everythingStaysAtHome}}
+            </li>
+          </ul>
+          <p class="welcome-note">{{welcome.keepTheCameraStill}}</p>
+          <button id="welcome-start" class="button-primary">{{welcome.setUpTheCamera}}</button>
+          <button id="welcome-scan" class="welcome-skip">{{homeComputer.scanItsCode}}</button>
+          <button id="welcome-skip" class="welcome-skip">{{welcome.notNow}}</button>
+        </div>
+      </div>
+    </div>
+    <!-- The guided tour highlights each control above the dimmed screen and explains it in a fixed-size card. -->
+    <div
+      id="tour"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tour-title"
+      aria-describedby="tour-text"
+      tabindex="-1"
+      hidden
+    >
+      <div id="tour-spotlight"></div>
+      <div id="tour-card" aria-live="polite">
+        <div id="tour-art" hidden></div>
+        <div class="tour-heading">
+          <h2 id="tour-title">{{watch.howItWorks}}</h2>
+          <div id="tour-step"></div>
+        </div>
+        <p id="tour-text"></p>
+        <div class="language-picker" id="tour-languages" role="group" aria-label="{{country.languageAndCountry}}" hidden></div>
+        <div class="actions">
+          <button id="tour-back">{{welcome.back}}</button
+          ><button id="tour-next" class="button-primary">{{welcome.next}}</button>
+        </div>
+        <button id="tour-skip">{{welcome.exitTheTour}}</button>
+      </div>
+    </div>
+    <video id="reel-source" class="offscreen-media" muted playsinline></video>
+    <div id="toast" role="status" aria-live="polite">
+      <span id="toast-text"></span><button id="toast-action"></button>
+    </div>
+
+    <link rel="modulepreload" href="js/country/detection.js" />
+    <link rel="modulepreload" href="js/country/flags.js" />
+    <link rel="modulepreload" href="js/country/names.js" />
+    <link rel="modulepreload" href="js/country/selection.js" />
+    <link rel="modulepreload" href="js/country/switch.js" />
+    <link rel="modulepreload" href="js/country/time-zones.js" />
+    <link rel="modulepreload" href="js/screens/country-picker.js" />
+    <link rel="modulepreload" href="js/species/offline-region.js" />
+    <link rel="modulepreload" href="js/species/regional-package.js" />
+    <link rel="modulepreload" href="js/species/regions.js" />
+    <link rel="modulepreload" href="js/species/selected-list.js" />
+    <link rel="modulepreload" href="js/camera/arrival-frame.js" />
+    <link rel="modulepreload" href="js/camera/camera.js" />
+    <link rel="modulepreload" href="js/camera/frame.js" />
+    <link rel="modulepreload" href="js/camera/look-frames.js" />
+    <link rel="modulepreload" href="js/camera/rotation-change.js" />
+    <link rel="modulepreload" href="js/camera/zone.js" />
+    <link rel="modulepreload" href="js/core/device.js" />
+    <link rel="modulepreload" href="js/core/dom.js" />
+    <link rel="modulepreload" href="js/core/env.js" />
+    <link rel="modulepreload" href="js/core/fetch-progress.js" />
+    <link rel="modulepreload" href="js/core/geometry.js" />
+    <link rel="modulepreload" href="js/core/log.js" />
+    <link rel="modulepreload" href="js/core/error-reason.js" />
+    <link rel="modulepreload" href="js/core/error-report.js" />
+    <link rel="modulepreload" href="js/core/flags.js" />
+    <link rel="modulepreload" href="js/core/steps.js" />
+    <link rel="modulepreload" href="js/core/tf-backend.js" />
+    <link rel="modulepreload" href="js/core/timing.js" />
+    <link rel="modulepreload" href="js/core/version.js" />
+    <link rel="modulepreload" href="js/detection/bird-track.js" />
+    <link rel="modulepreload" href="js/detection/detect.js" />
+    <link rel="modulepreload" href="js/detection/look-lock.js" />
+    <link rel="modulepreload" href="js/detection/never-moved.js" />
+    <link rel="modulepreload" href="js/detection/still-spots.js" />
+    <link rel="modulepreload" href="js/detection/visit-tracker.js" />
+    <link rel="modulepreload" href="js/export/reel-render.js" />
+    <link rel="modulepreload" href="js/export/save-folder.js" />
+    <link rel="modulepreload" href="js/export/saved-state.js" />
+    <link rel="modulepreload" href="js/export/share-batch.js" />
+    <link rel="modulepreload" href="js/export/share.js" />
+    <link rel="modulepreload" href="js/finder/built-in-finder.js" />
+    <link rel="modulepreload" href="js/finder/catalog.js" />
+    <link rel="modulepreload" href="js/finder/chosen-finder.js" />
+    <link rel="modulepreload" href="js/finder/finder.js" />
+    <link rel="modulepreload" href="js/finder/onnx-finder.js" />
+    <link rel="modulepreload" href="js/i18n/finder-text.js" />
+    <link rel="modulepreload" href="js/i18n/format.js" />
+    <link rel="modulepreload" href="js/i18n/language-switch.js" />
+    <link rel="modulepreload" href="js/i18n/species-names.js" />
+    <link rel="modulepreload" href="js/i18n/japanese-names.js" />
+    <link rel="modulepreload" href="js/motion/frame-reader.js" />
+    <link rel="modulepreload" href="js/motion/motion.js" />
+    <link rel="modulepreload" href="js/multivista/connection-modes.js" />
+    <link rel="modulepreload" href="js/multivista/direct-home.js" />
+    <link rel="modulepreload" href="js/multivista/direct-link.js" />
+    <link rel="modulepreload" href="js/multivista/home-status.js" />
+    <link rel="modulepreload" href="js/multivista/instructions.js" />
+    <link rel="modulepreload" href="js/multivista/live-view.js" />
+    <link rel="modulepreload" href="js/multivista/page-life.js" />
+    <link rel="modulepreload" href="js/multivista/live-debug.js" />
+    <link rel="modulepreload" href="js/multivista/pictures.js" />
+    <link rel="modulepreload" href="js/multivista/report.js" />
+    <link rel="modulepreload" href="js/multivista/scan-entry.js" />
+    <link rel="modulepreload" href="js/multivista/shot-marks.js" />
+    <link rel="modulepreload" href="js/multivista/transport/same-origin.js" />
+    <link rel="modulepreload" href="js/multivista/transport/transport.js" />
+    <link rel="modulepreload" href="js/multivista/uploads.js" />
+    <link rel="modulepreload" href="js/multivista/visit-stream.js" />
+    <link rel="modulepreload" href="js/photos/cover-choice.js" />
+    <link rel="modulepreload" href="js/photos/photo-crop.js" />
+    <link rel="modulepreload" href="js/photos/photo-recheck.js" />
+    <link rel="modulepreload" href="js/photos/sharpness.js" />
+    <link rel="modulepreload" href="js/photos/video-cover.js" />
+    <link rel="modulepreload" href="js/photos/visit-photos.js" />
+    <link rel="modulepreload" href="js/privacy/fixed-objects.js" />
+    <link rel="modulepreload" href="js/privacy/guarded-classes.js" />
+    <link rel="modulepreload" href="js/privacy/guarded-sighting.js" />
+    <link rel="modulepreload" href="js/privacy/mark-blocked-spot.js" />
+    <link rel="modulepreload" href="js/privacy/marked-spots.js" />
+    <link rel="modulepreload" href="js/privacy/people-guard.js" />
+    <link rel="modulepreload" href="js/protocol/engine-wire.js" />
+    <link rel="modulepreload" href="js/protocol/multivista.js" />
+    <link rel="modulepreload" href="js/recording/bitrate.js" />
+    <link rel="modulepreload" href="js/recording/end-check.js" />
+    <link rel="modulepreload" href="js/recording/finish-recording.js" />
+    <link rel="modulepreload" href="js/recording/freeze-monitor.js" />
+    <link rel="modulepreload" href="js/recording/frozen-visit.js" />
+    <link rel="modulepreload" href="js/recording/look-throttle.js" />
+    <link rel="modulepreload" href="js/recording/privacy-review.js" />
+    <link rel="modulepreload" href="js/recording/recorder.js" />
+    <link rel="modulepreload" href="js/recording/segment-policy.js" />
+    <link rel="modulepreload" href="js/recording/sharp-photos-fallback.js" />
+    <link rel="modulepreload" href="js/recording/sound-mute.js" />
+    <link rel="modulepreload" href="js/recording/sound-setting.js" />
+    <link rel="modulepreload" href="js/recording/sound-stream.js" />
+    <link rel="modulepreload" href="js/recording/standby-limit.js" />
+    <link rel="modulepreload" href="js/screens/about.js" />
+    <link rel="modulepreload" href="js/screens/bird-marker.js" />
+    <link rel="modulepreload" href="js/screens/brand-logo.js" />
+    <link rel="modulepreload" href="js/screens/brand-options.js" />
+    <link rel="modulepreload" href="js/screens/camera-home.js" />
+    <link rel="modulepreload" href="js/screens/date-choices.js" />
+    <link rel="modulepreload" href="js/screens/date-periods.js" />
+    <link rel="modulepreload" href="js/screens/delete-visits.js" />
+    <link rel="modulepreload" href="js/screens/example-photos.js" />
+    <link rel="modulepreload" href="js/screens/example-rotation.js" />
+    <link rel="modulepreload" href="js/screens/identify-panel.js" />
+    <link rel="modulepreload" href="js/screens/install-guide.js" />
+    <link rel="modulepreload" href="js/screens/language-menu.js" />
+    <link rel="modulepreload" href="js/screens/language-switch.js" />
+    <link rel="modulepreload" href="js/screens/more.js" />
+    <link rel="modulepreload" href="js/screens/multivista-ribbon.js" />
+    <link rel="modulepreload" href="js/screens/photo-dialog.js" />
+    <link rel="modulepreload" href="js/screens/reel-dialog.js" />
+    <link rel="modulepreload" href="js/screens/save-button.js" />
+    <link rel="modulepreload" href="js/screens/settings-panel.js" />
+    <link rel="modulepreload" href="js/screens/species-choice.js" />
+    <link rel="modulepreload" href="js/screens/stats-panel.js" />
+    <link rel="modulepreload" href="js/screens/theme.js" />
+    <link rel="modulepreload" href="js/screens/tour-entry.js" />
+    <link rel="modulepreload" href="js/screens/video-controls.js" />
+    <link rel="modulepreload" href="js/screens/visit-dialog.js" />
+    <link rel="modulepreload" href="js/screens/visit-filters.js" />
+    <link rel="modulepreload" href="js/screens/visit-track.js" />
+    <link rel="modulepreload" href="js/screens/visit-window.js" />
+    <link rel="modulepreload" href="js/screens/visits-list.js" />
+    <link rel="modulepreload" href="js/screens/visits-reading.js" />
+    <link rel="modulepreload" href="js/screens/watch-eyes.js" />
+    <link rel="modulepreload" href="js/screens/watch-overlay.js" />
+    <link rel="modulepreload" href="js/screens/welcome.js" />
+    <link rel="modulepreload" href="js/screens/whats-new.js" />
+    <link rel="modulepreload" href="js/screens/zone-marking.js" />
+    <link rel="modulepreload" href="js/shell/install-hint.js" />
+    <link rel="modulepreload" href="js/shell/update.js" />
+    <link rel="modulepreload" href="js/shell/worker-registration.js" />
+    <link rel="modulepreload" href="js/species/checklist.js" />
+    <link rel="modulepreload" href="js/species/classify.js" />
+    <link rel="modulepreload" href="js/species/distance.js" />
+    <link rel="modulepreload" href="js/species/model-loader.js" />
+    <link rel="modulepreload" href="js/species/model-update.js" />
+    <link rel="modulepreload" href="js/species/naming-rule.js" />
+    <link rel="modulepreload" href="js/species/preroll-looks.js" />
+    <link rel="modulepreload" href="js/species/species-model.js" />
+    <link rel="modulepreload" href="js/species/visit-verdict.js" />
+    <link rel="modulepreload" href="js/species/worker-retry.js" />
+    <link rel="modulepreload" href="js/state/activity.js" />
+    <link rel="modulepreload" href="js/state/settings.js" />
+    <link rel="modulepreload" href="js/storage/database.js" />
+    <link rel="modulepreload" href="js/storage/finder-cache.js" />
+    <link rel="modulepreload" href="js/storage/local-storage.js" />
+    <link rel="modulepreload" href="js/storage/visit-store.js" />
+    <link rel="modulepreload" href="js/track/track-marker.js" />
+    <link rel="modulepreload" href="js/track/track-paint.js" />
+    <link rel="modulepreload" href="js/track/track-path.js" />
+    <link rel="modulepreload" href="js/track/visit-looks.js" />
+    <link rel="modulepreload" href="js/ui/dialogs.js" />
+    <link rel="modulepreload" href="js/ui/feature-loader.js" />
+    <link rel="modulepreload" href="js/ui/full-screen.js" />
+    <link rel="modulepreload" href="js/ui/migration-progress.js" />
+    <link rel="modulepreload" href="js/ui/status.js" />
+    <link rel="modulepreload" href="js/ui/screen-failure.js" />
+    <link rel="modulepreload" href="js/ui/tabs.js" />
+    <link rel="modulepreload" href="js/video/mp4.js" />
+    <link rel="modulepreload" href="js/video/strip-metadata.js" />
+    <link rel="modulepreload" href="js/video/webm.js" />
+    <link rel="modulepreload" href="js/visits/free-space.js" />
+    <link rel="modulepreload" href="js/visits/history.js" />
+    <link rel="modulepreload" href="js/visits/rotation-repair.js" />
+    <link rel="modulepreload" href="js/visits/species-index.js" />
+    <link rel="modulepreload" href="js/visits/stored-video.js" />
+    <link rel="modulepreload" href="js/visits/unreadable-videos.js" />
+    <link rel="modulepreload" href="js/visits/visit-info.js" />
+    <link rel="modulepreload" href="js/visits/visit-run.js" />
+    <link rel="modulepreload" href="js/watch/camera-changes.js" />
+    <link rel="modulepreload" href="js/watch/camera-recovery.js" />
+    <link rel="modulepreload" href="js/watch/finder-duty.js" />
+    <link rel="modulepreload" href="js/watch/look-region.js" />
+    <link rel="modulepreload" href="js/watch/phone-looks.js" />
+    <link rel="modulepreload" href="js/watch/recording-status.js" />
+    <link rel="modulepreload" href="js/watch/sharp-photos-off.js" />
+    <link rel="modulepreload" href="js/watch/watch-loop.js" />
+    <link rel="modulepreload" href="js/watch/screen-lock.js" />
+    <link rel="modulepreload" href="js/watch/watch-session.js" />
+    <link rel="modulepreload" href="js/watch/watch-species.js" />
+    <link rel="modulepreload" href="lib/engine-wire.js" />
+    <link rel="modulepreload" href="lib/msgpack.min.js" />
+    <link rel="modulepreload" href="locales/ja-display.js" />
+    <link rel="modulepreload" href="locales/ja-birds.js" />
+    <script type="module" id="static-text-start">
+      import { initStaticText } from "./js/i18n/text-bindings.js";
+      initStaticText();
+    </script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

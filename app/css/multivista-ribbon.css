@@ -1,0 +1,163 @@
+/* The Multivista ribbon crosses the page's top-right corner, with its close button just before its top end. Below
+   1100px it is a small ribbon with the name alone, and the header keeps its buttons clear of it. */
+:root {
+  --ribbon-size: 64px;
+  --ribbon-stripe: 18px;
+  --ribbon-text: 10px;
+  /* The width the ribbon and its close button take along the top edge. */
+  --ribbon-room: calc(var(--ribbon-size) + 30px);
+}
+@media (min-width: 1100px) and (min-height: 601px) {
+  :root {
+    --ribbon-size: 136px;
+    --ribbon-stripe: 28px;
+    --ribbon-text: 13px;
+  }
+}
+/* Landscape tablets stretch the tabs to the right edge, just under the header. */
+@media (orientation: landscape) and (min-width: 1180px) and (max-width: 1440px) and (min-height: 744px) {
+  :root {
+    --ribbon-size: 100px;
+    --ribbon-stripe: 22px;
+    --ribbon-text: 10px;
+  }
+}
+#multivista-ribbon {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--multivista-banner-height, 0px));
+  right: env(safe-area-inset-right);
+  z-index: 8;
+  width: var(--ribbon-room);
+  height: var(--ribbon-size);
+  overflow: hidden;
+  pointer-events: none;
+}
+body:has(> #multivista-reconnect:not([hidden])) #multivista-ribbon {
+  display: none;
+}
+/* A band 44px across, turned 45°: the coloured stripe is its outer part, and the part toward the corner only widens
+   the tap area. The stripe's outer edge meets the top and right edges --ribbon-size from the corner. */
+#multivista-ribbon-link {
+  --band: 44px;
+  --length: calc(var(--ribbon-size) * 1.5 + var(--band));
+  --centre: calc(var(--ribbon-size) / 2 - var(--band) * 0.3536);
+  position: absolute;
+  top: calc(var(--centre) - var(--band) / 2);
+  right: calc(var(--centre) - var(--length) / 2);
+  width: var(--length);
+  height: var(--band);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--band) - var(--ribbon-stripe));
+  transform: rotate(45deg);
+  color: var(--action-ink);
+  font-size: var(--ribbon-text);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: auto;
+}
+#multivista-ribbon-link .ribbon-full {
+  display: none;
+}
+@media (min-width: 1100px) and (min-height: 601px) {
+  #multivista-ribbon-link .ribbon-full {
+    display: inline;
+  }
+  #multivista-ribbon-link .ribbon-short {
+    display: none;
+  }
+}
+#multivista-ribbon-link::before,
+#multivista-ribbon-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  box-sizing: border-box;
+  height: var(--ribbon-stripe);
+}
+#multivista-ribbon-link::before {
+  background: var(--action);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+#multivista-ribbon-link::after {
+  bottom: 3px;
+  height: calc(var(--ribbon-stripe) - 6px);
+  border-block: 1px dashed color-mix(in srgb, var(--action-ink) 55%, transparent);
+}
+#multivista-ribbon-link:focus-visible {
+  outline: none;
+}
+#multivista-ribbon-link:focus-visible::before {
+  outline: 3px solid var(--ok);
+  outline-offset: 2px;
+}
+#multivista-ribbon-close {
+  position: absolute;
+  top: 0;
+  right: calc(var(--ribbon-size) - 18px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  pointer-events: auto;
+}
+#multivista-ribbon-close svg {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Narrow headers: the logo and the flag beside the ribbon, the header buttons on the row below, where the ribbon's
+   tail only reaches the padding. */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 601px) {
+  body:has(> #multivista-ribbon:not([hidden])) .app-header {
+    row-gap: 2px;
+  }
+  body:has(> #multivista-ribbon:not([hidden])) .app-header::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+  body:has(> #multivista-ribbon:not([hidden])) :is(#appearance-switch, .header-actions) {
+    order: 2;
+  }
+}
+/* One-row headers end before the ribbon. A centred header already has part of that room beside it. */
+@media (min-width: 768px), (orientation: landscape) and (max-height: 600px) {
+  body:has(> #multivista-ribbon:not([hidden])) .header-actions {
+    margin-inline-end: max(0px, var(--ribbon-room) - max(0px, (100vw - 1200px) / 2 - 8px));
+  }
+}
+@media (orientation: landscape) and (min-width: 1180px) and (max-width: 1440px) and (min-height: 744px) {
+  body:has(> #multivista-ribbon:not([hidden])) .header-actions {
+    margin-inline-end: calc(var(--ribbon-room) - var(--workspace-inset, 0px));
+  }
+}
+/* Where that row is tight, the install button shows its icon alone; its name stays in its label. */
+@media (min-width: 768px) and (max-width: 899px) and (min-height: 601px),
+  (orientation: landscape) and (max-height: 600px) and (max-width: 759px) {
+  body:has(> #multivista-ribbon:not([hidden])) #install-open {
+    width: 44px;
+    padding: 0;
+  }
+  body:has(> #multivista-ribbon:not([hidden])) #install-open span {
+    display: none;
+  }
+}

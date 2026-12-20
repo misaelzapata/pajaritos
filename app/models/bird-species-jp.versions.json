@@ -1,0 +1,14 @@
+{
+  "current": 5,
+  "versions": [
+    {
+      "version": 5,
+      "name": "birds_jp_v5",
+      "file": "bird-species-jp-v5.onnx",
+      "bytes": 18491552,
+      "sha256": "c2e7bc4663f4e9df214d6b605a42b7e7ee91de991ed51b44b6dbda1e792247cf",
+      "input_px": 320,
+      "metadata_sha256": "3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87"
+    }
+  ]
+}

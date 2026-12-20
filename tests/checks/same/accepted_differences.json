@@ -1,0 +1,26 @@
+[
+ {
+  "check": "D2",
+  "since": "1.1",
+  "where": "^html: attribute data-version: base no such attribute, candidate 'v#'$",
+  "why": "the page names its version on its root element (<html data-version>, ARCHITECTURE.md 12.1 rule 9); the one-file app does not. The value is the candidate's own version, made equal to the base's before comparing"
+ },
+ {
+  "check": "D5",
+  "since": "2.9",
+  "where": "^div\\.clip at [^·]+ · container-name: \\[tarjeta\\] in the base, \\[visit-card\\] in the candidate · ",
+  "why": "the visit card's CSS container was renamed from tarjeta to visit-card, with the container queries that name it; a container name is not drawn"
+ },
+ {
+  "check": "D5",
+  "since": "2.9",
+  "where": " · grid-template-areas: \\[\"arte titulo\" \"arte texto\" \"arte idiomas\" \"arte acc\"\\] in the base, \\[\"art title\" \"art text\" \"art languages\" \"art actions\"\\] in the candidate · ",
+  "why": "the welcome panel's grid areas were renamed: the same areas in the same places under English names"
+ },
+ {
+  "check": "D5",
+  "since": "2.9",
+  "where": " · grid-(row|column)-(start|end): (\\[arte\\] in the base, \\[art\\]|\\[titulo\\] in the base, \\[title\\]|\\[texto\\] in the base, \\[text\\]|\\[idiomas\\] in the base, \\[languages\\]|\\[acc\\] in the base, \\[actions\\]) in the candidate · ",
+  "why": "the welcome panel's grid areas were renamed: each element is placed in its own area, under the area's English name"
+ }
+]

@@ -1,0 +1,25 @@
+/* The released screen fits inside the vector casing, with its native screen ratio. */
+.device-preview {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.device-preview figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+.phone {
+  position: relative;
+  width: min(66vw, 228px);
+  aspect-ratio: 406 / 862;
+  background: url("/img/devices/phone.svg") center / contain no-repeat;
+  filter: drop-shadow(0 14px 16px rgba(11, 20, 11, 0.19));
+}
+.phone-screen {
+  position: absolute;
+  inset: 3.48% auto auto 3.45%;
+  width: 93.1%;
+  height: auto;
+  border-radius: 11.38% / 5.26%;
+}

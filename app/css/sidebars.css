@@ -1,0 +1,343 @@
+/* Public views share the camera's content edges. Private copies keep their original flow. */
+.photo-tools,
+.visit-tools,
+.section-stage {
+  display: contents;
+}
+.visit-filter-title {
+  display: none;
+}
+:root[data-appearance] {
+  --workspace-side: clamp(270px, 25vw, 302px);
+}
+[data-appearance] .photo-tools .intro {
+  font-size: 16px;
+}
+#photo-example {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--glass-plane, var(--panel));
+  box-shadow: var(--glass-edge, var(--shadow));
+}
+.sample-frame {
+  position: relative;
+  background: #131e18;
+}
+#photo-example-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 59vh;
+  object-fit: contain;
+}
+#photo-example figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 12px 18px;
+}
+.sample-words {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+}
+#photo-example-name {
+  font-size: clamp(19px, 2vw, 25px);
+}
+#photo-example-scientific,
+#photo-example-credit {
+  color: var(--muted);
+  font-size: 14px;
+}
+#photo-return {
+  min-height: 44px;
+  width: 100%;
+  color: var(--action);
+  background: var(--glass-soft, var(--panel-alt));
+  margin-top: 8px;
+}
+#panel-identify:has(#identify-camera:not([hidden])) #photo-return {
+  display: none;
+}
+#photo-samples {
+  margin: 12px 0;
+}
+#photo-samples h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+#photo-choices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+#photo-choices button {
+  --photo-inset: 0px;
+  position: relative;
+  min-height: 44px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: none;
+}
+#photo-choices button[aria-pressed="true"] {
+  --photo-inset: 3px;
+  border-color: var(--action);
+}
+/* WebKit sizes a normal-flow image against the full button height, including its border. */
+#photo-choices img {
+  position: absolute;
+  inset: var(--photo-inset);
+  width: calc(100% - 2 * var(--photo-inset));
+  height: calc(100% - 2 * var(--photo-inset));
+  display: block;
+  border-radius: 9px;
+  object-fit: cover;
+}
+#photo-choices span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.photo-stage:has(#identify-view:not([hidden]), #identify-camera:not([hidden])) #photo-example,
+#panel-identify:has(#identify-view:not([hidden]), #identify-camera:not([hidden])) #photo-samples,
+.photo-stage:has(#identify-camera:not([hidden])) :is(#identify-view, #identify-results),
+[data-appearance] #identify-status:empty,
+[data-appearance] .visit-tools .chips:empty {
+  display: none;
+}
+[data-appearance] .family-illustration {
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+[data-appearance] #panel-more .more-card,
+[data-appearance] #stats-history > .card,
+[data-appearance] #visits-empty,
+[data-appearance] .visits-note {
+  background: var(--glass-plane, var(--panel));
+  box-shadow: var(--glass-edge, var(--shadow));
+}
+[data-appearance] #panel-more .more-card {
+  align-content: start;
+  padding: clamp(16px, 2.3vw, 28px);
+}
+[data-appearance] #panel-more .more-intro {
+  gap: 20px;
+}
+#more-scan {
+  width: 100%;
+  font-size: 15px;
+  min-height: 46px;
+  padding-inline: 10px;
+  margin-top: 12px;
+}
+[data-appearance] .more-models li + li {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+[data-appearance] #options-connection:not([hidden]) {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+@media (min-width: 900px) and (min-height: 601px) {
+  [data-appearance] :is(#panel-identify, #panel-visits).is-active {
+    display: grid;
+    grid-template-columns: var(--workspace-side) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  #photo-example-image {
+    aspect-ratio: 8 / 5;
+    max-height: none;
+    object-fit: cover;
+  }
+  [data-appearance] .section-stage {
+    display: block;
+  }
+  [data-appearance] .section-sidebar {
+    position: sticky;
+    top: calc(78px + var(--multivista-banner-height, 0px));
+    max-height: calc(100dvh - 98px - var(--multivista-banner-height, 0px));
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  [data-appearance] :is(.photo-tools, .visit-tools) {
+    display: grid;
+    gap: 15px;
+    padding: clamp(16px, 1.6vw, 22px);
+    border-radius: 22px;
+    background: var(--glass-plane, var(--panel));
+    box-shadow: var(--glass-edge, var(--shadow));
+  }
+  [data-appearance] .section-sidebar :is(h2, .section-header, .intro, #photo-samples, .segmented, .visit-view-row) {
+    margin: 0;
+  }
+  [data-appearance] .section-sidebar :is(.section-header, .visit-view-row, .two-columns) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  [data-appearance] .photo-tools .two-columns button {
+    min-height: 52px;
+    font-size: 16px;
+  }
+  #photo-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  [data-appearance] :is(#identify-view, #identify-camera) {
+    margin-top: 0;
+  }
+  [data-appearance] .visit-tools .chips:not(:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 4px;
+    overflow-x: visible;
+  }
+  [data-appearance] .visit-filter-title:has(+ .chips:not(:empty, [hidden])) {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 4px -10px;
+  }
+  [data-appearance] .visit-tools .chips button {
+    text-align: left;
+    white-space: nowrap;
+    padding: 0 9px;
+    font-size: clamp(13px, 1.1vw, 15px);
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid transparent;
+    border-radius: 14px;
+  }
+  [data-appearance] .visit-tools .chips button.is-on {
+    color: var(--action);
+    background: var(--panel-alt);
+    border-color: currentColor;
+  }
+  [data-appearance] .visit-tools .segmented button {
+    padding-inline: 6px;
+  }
+  [data-appearance] .visit-tools #choose-visits {
+    margin: 0;
+  }
+  [data-appearance] #visits-empty {
+    margin: 0;
+    padding: 48px 12%;
+  }
+  [data-appearance] #visit-list > .visit-day:first-child {
+    margin-top: 0;
+  }
+  [data-appearance] .visit-grid {
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 16px;
+  }
+  [data-appearance] #options-connection:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) 32%;
+    gap: 8px 20px;
+  }
+  #options-connection .family-illustration {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    max-width: 100%;
+  }
+  [data-appearance] #stats-history:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  [data-appearance] #stats-history > .card {
+    margin: 0;
+  }
+  [data-appearance] #stats-history > .card:first-child {
+    grid-column: 1 / -1;
+  }
+  [data-appearance] #stats-history > .card:has(.stats-species) {
+    grid-row: span 3;
+    max-height: max(720px, 80vh);
+    overflow: auto;
+  }
+}
+/* Upright tablets put the samples above the photo, so a large empty rail cannot take up half the page. */
+@media (orientation: portrait) and (min-width: 600px) {
+  [data-appearance] #panel-identify.is-active {
+    display: block;
+  }
+  [data-appearance] #panel-identify .photo-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(324px, 1.05fr);
+    align-items: center;
+    gap: 6px 18px;
+    position: static;
+    max-height: none;
+    margin-bottom: 14px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  [data-appearance] #panel-identify .photo-tools :is(h2, .intro) {
+    grid-column: 1;
+    margin: 0;
+  }
+  [data-appearance] #panel-identify .photo-tools .two-columns {
+    grid-area: 1 / 2 / 3 / 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #photo-return,
+  [data-appearance] #panel-identify #photo-samples {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+  }
+  #photo-choices {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #photo-choices button {
+    aspect-ratio: 4 / 3;
+  }
+  #photo-example-image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    max-height: clamp(39svh, 100svh - 495px - env(safe-area-inset-bottom), 62svh);
+  }
+}
+@media (max-width: 620px) {
+  #photo-example figcaption {
+    gap: 4px 12px;
+    padding: 12px 16px;
+  }
+  #photo-example-credit {
+    width: 100%;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  #photo-choices {
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  #photo-choices {
+    max-width: 350px;
+  }
+}
+/* A live Watch thumbnail and the vertical tab bar can share a short screen with Photo. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 600px) {
+  main:has(.camera-view.is-watching) #photo-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

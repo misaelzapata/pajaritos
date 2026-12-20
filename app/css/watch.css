@@ -1,0 +1,315 @@
+/* Live camera, watch controls, supporting layouts and notices. */
+/* live camera */
+.camera-view {
+  position: relative;
+  background: #000;
+  aspect-ratio: 4/3;
+  max-height: 58vh;
+  margin: 0 auto;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+/* Absolute positioning fills the aspect-ratio container when percentage video height cannot resolve. */
+video#camera-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+#camera-interruption {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  overflow: auto;
+}
+#camera-interruption[hidden] {
+  display: none;
+}
+#camera-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Route all zone-marking drags to the overlay canvas and prevent page scrolling during the gesture. */
+.camera-view.is-marking {
+  touch-action: none;
+  cursor: crosshair;
+}
+.camera-view.is-marking > :not(#camera-overlay) {
+  pointer-events: none;
+}
+.camera-view.is-marking #camera-overlay {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+.camera-view .is-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #e9efe5;
+  text-align: center;
+  padding: 20px;
+}
+.camera-view .is-empty img {
+  width: min(44%, 190px);
+}
+.camera-view.has-camera .is-empty {
+  display: none;
+}
+.camera-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #000a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.camera-badge.is-recording {
+  background: var(--rec);
+  color: var(--rec-ink);
+}
+.nobody-banner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 28px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+.motion-meter {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: 8px;
+  background: #0008;
+  border-radius: 4px;
+}
+.motion-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.15s;
+}
+.motion-meter b {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #fff;
+}
+/* Keep the camera visible in a small window on other tabs so background video capture continues. */
+#panel-watch:not(.is-active) .camera-view {
+  position: fixed;
+  z-index: 7;
+  right: 12px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  width: 150px;
+  aspect-ratio: 4/3;
+  border-radius: 16px;
+  border: 3px solid var(--panel);
+  cursor: pointer;
+}
+#panel-watch:not(.is-active) .camera-view:not(.is-watching) {
+  display: none;
+}
+#back-to-watch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  z-index: 3;
+}
+#back-to-watch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -6px;
+}
+#panel-watch:not(.is-active) .motion-meter {
+  display: none;
+}
+main:has(.camera-view.is-watching) .panel.is-active:not(#panel-watch) {
+  padding-bottom: 140px;
+}
+#panel-watch:not(.is-active) .camera-badge {
+  top: 6px;
+  left: 6px;
+  font-size: 11px;
+  padding: 3px 7px;
+}
+.watch-controls {
+  display: grid;
+  gap: 12px;
+  padding: 14px 0;
+}
+.watch-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+#watch-toggle {
+  font-size: 21px;
+  min-height: 68px;
+  padding: 0 8px;
+  border-radius: 22px;
+  background: var(--action);
+  color: var(--action-ink);
+}
+#watch-toggle.is-on {
+  background: var(--rec);
+  color: var(--rec-ink);
+}
+#watch-sound-toggle {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#watch-sound-toggle[hidden],
+#watch-sound-toggle[aria-pressed="true"] .microphone-slash,
+#watch-sound-notice:empty {
+  display: none;
+}
+#watch-sound-toggle[aria-pressed="true"] {
+  color: var(--ok);
+  border-color: currentColor;
+}
+#watch-sound-toggle[aria-describedby="watch-sound-notice"] {
+  border-color: var(--rec);
+}
+#watch-sound-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#status {
+  font-size: 16px;
+  text-align: center;
+  font-weight: 600;
+  min-height: 24px;
+}
+#storage-wait,
+html[data-migrating] #status:not(:empty) {
+  visibility: visible;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 100;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+#storage-wait {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  max-height: calc(100dvh - 36px);
+  margin-inline: auto;
+  overflow: auto;
+  color: var(--ink);
+  line-height: 1.4;
+}
+#storage-wait span {
+  flex: 1 1 260px;
+}
+#storage-wait button {
+  min-height: 44px;
+  margin-left: auto;
+}
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.zone-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.zone-controls button {
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.25;
+  padding: 8px 12px;
+}
+.zone-controls #zone-toggle {
+  flex: 1 1 160px;
+}
+.zone-controls #zone-clear {
+  flex: none;
+}
+.two-columns button {
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+@media (max-width: 359px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+#zone-toggle.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.notice {
+  color: var(--muted);
+  font-size: 14px;
+}
+.small-notice {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+.watch-tips {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}

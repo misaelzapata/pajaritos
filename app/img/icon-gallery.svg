@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Foto con sol y colinas verdes">
+  <g stroke="#3d2b1f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="7" width="38" height="34" rx="5" fill="#fff1c7"/>
+    <rect x="10" y="12" width="28" height="22" rx="2" fill="#bde3f2" stroke="none"/>
+    <circle cx="30" cy="19" r="3.5" fill="#ffc93c"/>
+    <path d="M10 29Q18 19 27 34H10Z" fill="#6bbf59"/>
+    <path d="M20 34Q30 21 38 30V34Z" fill="#2e9e5b"/>
+  </g>
+</svg>

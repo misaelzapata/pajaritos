@@ -1,0 +1,50 @@
+        <section class="signup" id="signup" aria-labelledby="signup-title">
+          <h2 id="signup-title">{{signup}}</h2>
+          <p class="signup-intro">{{signupIntro}}</p>
+          <form id="signup-form" class="signup-form" action="/api/signup" method="post">
+            <fieldset class="choices">
+              <legend>{{signupChoices}}</legend>
+              <label class="choice">
+                <input type="radio" name="choice" value="beta" checked />
+                {{tryBeta}}
+              </label>
+              <label class="choice">
+                <input type="radio" name="choice" value="program" />
+                {{joinProgram}}
+                <span class="choice-note">{{inviteNote}}</span>
+              </label>
+            </fieldset>
+            <label class="email-label" for="signup-email">{{email}}</label>
+            <div class="email-row">
+              <input
+                id="signup-email"
+                name="email"
+                type="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="{{placeholder}}"
+              />
+              <button type="submit">{{signupSubmit}}</button>
+            </div>
+            <div class="trap" aria-hidden="true">
+              <label for="signup-web">{{leaveEmpty}}</label>
+              <input id="signup-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="language" value="{{lang}}" />
+            <p class="fine-print">{{emailNote}}</p>
+          </form>
+          <p id="signup-done" class="signup-status is-done" tabindex="-1" hidden>
+            {{done}}
+          </p>
+          <p id="signup-invalid" class="signup-status is-error" tabindex="-1" hidden>
+            {{invalid}}
+          </p>
+          <p id="signup-busy" class="signup-status is-error" tabindex="-1" hidden>
+            {{busy}}
+          </p>
+          <p id="signup-failed" class="signup-status is-error" tabindex="-1" hidden>
+            {{failed}}
+          </p>
+        </section>

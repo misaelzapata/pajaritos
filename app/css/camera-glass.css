@@ -1,0 +1,196 @@
+/* Vidrio uses a static, credited example behind the panels. The live camera is never mirrored into the backdrop. */
+:root[data-appearance="glass"] {
+  --glass-transparency: 0.35;
+  --glass-alpha: calc(1 - var(--glass-transparency));
+  --glass-nav-alpha: calc(1 - var(--glass-transparency) * 0.1);
+  --glass-nav: rgba(255, 251, 243, var(--glass-nav-alpha));
+  --glass-control-alpha: calc(1 - var(--glass-transparency) * 0.8);
+  --glass-plane: rgba(255, 251, 243, var(--glass-alpha));
+  --glass-soft: rgba(252, 248, 238, var(--glass-control-alpha));
+  --glass-edge:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.96), inset -1px -1px 0 rgba(255, 255, 255, 0.52),
+    0 5px 18px rgba(24, 34, 22, 0.13);
+  --glass-veil: rgba(255, 248, 236, max(0.65, calc(1 - var(--glass-transparency))));
+  --muted: #435445;
+}
+:root[data-appearance="glass"][data-theme="dark"] {
+  --glass-plane: rgba(15, 29, 21, var(--glass-alpha));
+  --glass-nav: rgba(15, 29, 21, var(--glass-nav-alpha));
+  --glass-soft: rgba(41, 54, 45, var(--glass-control-alpha));
+  --glass-veil: rgba(11, 21, 15, max(0.61, calc(1 - var(--glass-transparency))));
+  --glass-edge:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.64), inset -1px -1px 0 rgba(255, 255, 255, 0.23),
+    0 7px 22px rgba(0, 0, 0, 0.23);
+  --ink: #fff8ec;
+  --muted: #e0e6dc;
+  --line: #58655a;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="glass"]:not([data-theme="light"]) {
+    --glass-plane: rgba(15, 29, 21, var(--glass-alpha));
+    --glass-nav: rgba(15, 29, 21, var(--glass-nav-alpha));
+    --glass-soft: rgba(41, 54, 45, var(--glass-control-alpha));
+    --glass-veil: rgba(11, 21, 15, max(0.61, calc(1 - var(--glass-transparency))));
+    --glass-edge:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.64), inset -1px -1px 0 rgba(255, 255, 255, 0.23),
+      0 7px 22px rgba(0, 0, 0, 0.23);
+    --ink: #fff8ec;
+    --muted: #e0e6dc;
+    --line: #58655a;
+  }
+}
+[data-appearance="glass"] body {
+  background: transparent;
+}
+[data-appearance="glass"] body::before {
+  content: "";
+  position: fixed;
+  inset: -60px;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(var(--glass-veil), var(--glass-veil)),
+    url("../img/examples/great-kiskadee-225023154.webp") center / cover;
+  filter: blur(22px);
+}
+[data-appearance="glass"] :is(#help, #full-screen-toggle, .settings-section, .watch-tips),
+[data-appearance="glass"] #panel-watch.is-active .watch-controls {
+  background: var(--glass-plane);
+  box-shadow: var(--glass-edge);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+[data-appearance="glass"] :is(#watch-sound-toggle, .zone-controls button) {
+  background: var(--glass-soft);
+  border: 1px solid var(--line);
+}
+[data-appearance="glass"] #zone-toggle.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+[data-appearance="glass"] .camera-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--glass-edge);
+}
+[data-appearance="glass"] nav.tabs {
+  background: var(--glass-plane);
+  border-color: transparent;
+  box-shadow: var(--glass-edge);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+[data-appearance="glass"] nav.tabs button {
+  background: none;
+  color: var(--ink);
+  box-shadow: none;
+}
+[data-appearance="glass"] nav.tabs button.is-on {
+  background: var(--panel-alt);
+  color: var(--action);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+[data-appearance="glass"] #panel-watch.is-active .watch-controls {
+  padding: 16px;
+  border-radius: 22px;
+}
+[data-appearance="glass"] .watch-tips {
+  background: var(--glass-soft);
+  box-shadow: none;
+}
+@media (min-width: 900px) and (min-height: 601px) {
+  [data-appearance="glass"] nav.tabs {
+    width: min(calc(100% - 32px), 1168px);
+    padding: 6px;
+    gap: 4px;
+    border-radius: 21px;
+    margin-bottom: 16px;
+  }
+  [data-appearance="glass"] #panel-watch.is-active .watch-controls {
+    padding: clamp(16px, 2vw, 28px);
+  }
+}
+@media (max-width: 899px), (max-height: 600px) {
+  /* Scrolling text can show through fixed tabs on devices that skip the background blur. */
+  [data-appearance="glass"] nav.tabs {
+    background: var(--glass-nav);
+  }
+  [data-appearance="glass"] #panel-watch.is-active .watch-controls {
+    padding: 12px;
+  }
+}
+@media (max-width: 899px) and (min-height: 601px), (orientation: portrait) {
+  [data-appearance="glass"] #panel-watch.is-active .watch-controls {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 370px) {
+  [data-appearance="glass"] #watch-toggle {
+    font-size: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 780px) {
+  [data-appearance="glass"] #panel-watch.is-active .watch-controls {
+    padding-inline: 4px;
+  }
+}
+/* The setting only changes the material around the photo, never a frame, marker or control label. */
+.glass-level,
+.glass-limited {
+  display: none;
+}
+[data-appearance="glass"] .glass-level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: 14px;
+  margin: 12px 4px 0;
+  font-weight: 650;
+}
+.glass-level input {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--action);
+  cursor: pointer;
+}
+.glass-level output {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 550px) {
+  [data-appearance="glass"] .glass-level {
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    margin-top: 18px;
+  }
+  .glass-level input {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-appearance="glass"] .glass-level {
+    display: none;
+  }
+  [data-appearance="glass"] .glass-limited {
+    display: block;
+    margin-top: 12px;
+  }
+  [data-appearance="glass"] body::before {
+    display: none;
+  }
+  :root[data-appearance="glass"] body {
+    --glass-plane: var(--panel);
+    --glass-nav: var(--panel);
+    --glass-soft: var(--panel-alt);
+    --glass-edge: inset 0 0 0 1px var(--muted);
+  }
+  [data-appearance="glass"] nav.tabs {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

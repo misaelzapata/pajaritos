@@ -1,0 +1,50 @@
+# Every check that needs no browser and no phone, one job per part of tests/run_checks.sh, so a pull request and a
+# push to main are judged by the same command a contributor runs. Nothing is built for release, published or
+# deployed here. The private apps' parts run in their own workflow, which only the development repository holds.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+    # a release candidate tag (v131-rc1) runs the suites once on the tagged commit
+    tags: ["v[0-9]+-rc[0-9]+"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      # three rule checks import Playwright's error types; no browser is installed or started
+      - run: python -m pip install --quiet 'playwright>=1.40,<2'
+      - run: tests/run_checks.sh private web texts names
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # the model files come from the models release that tools/models.lock names
+      - run: tools/fetch_models.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: tests/run_checks.sh gate
+  landing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: tests/run_checks.sh landing

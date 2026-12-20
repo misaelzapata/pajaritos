@@ -1,0 +1,14 @@
+# Every file of the presentation. Its own files load, plus Google Tag Manager and Google Analytics (container
+# GTM-5FP7QCNB), with the hosts Google lists for them, and Cloudflare's own Web Analytics beacon.
+# 'unsafe-inline' is for the script Cloudflare injects at the edge for its bot detection: it changes on every request,
+# so no hash can name it. The pages themselves have no inline script and show no user content.
+# The app under /app/ replaces these policies with its own (worker/scripts/app-headers.mjs, written after this file).
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/downloads/available.json
+  Cache-Control: no-store, no-transform
+  X-Robots-Tag: noindex

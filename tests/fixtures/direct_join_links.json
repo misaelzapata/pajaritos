@@ -1,0 +1,203 @@
+{
+  "about": "Direct join links both readers must agree on: the engine's (multivista/internal/joinlink/direct.go and computer.go), which also writes each valid link from its fields, and the web app's (app/js/multivista/direct-link.js), which also writes the phones' link the computer's page shows. Fingerprints, pins and credentials are base64url SHA-256 digests of made-up bytes.",
+  "app": "https://pajaritos.app/",
+  "valid": [
+    {
+      "why": "every field, a Wi-Fi name with spaces, an ampersand, a plus and accents, the phones' fallback port",
+      "link": "https://pajaritos.app/#i=AbC_d-1.xYz&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&k=wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8&w=Casa%20de%20%C3%91and%C3%BA%20%26%20Co%2B&p=8790",
+      "fields": {
+        "invitation": "AbC_d-1.xYz",
+        "expires": 1796725500,
+        "address": "192.168.1.37",
+        "udpPort": 8793,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8",
+        "network": "Casa de Ñandú & Co+",
+        "port": 8790
+      }
+    },
+    {
+      "why": "only what the data channel needs: no pin, no Wi-Fi name, HTTPS's own port",
+      "link": "https://pajaritos.app/#i=a.b&e=1796725500&a=10.0.0.5&u=40000&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+      "fields": {
+        "invitation": "a.b",
+        "expires": 1796725500,
+        "address": "10.0.0.5",
+        "udpPort": 40000,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "",
+        "network": "",
+        "port": 443
+      }
+    },
+    {
+      "why": "a computer on a 172.16/12 network, the highest UDP port and the earliest end",
+      "link": "https://pajaritos.app/#i=a.b&e=1&a=172.31.255.254&u=65535&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+      "fields": {
+        "invitation": "a.b",
+        "expires": 1,
+        "address": "172.31.255.254",
+        "udpPort": 65535,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "",
+        "network": "",
+        "port": 443
+      }
+    },
+    {
+      "why": "a loopback address, for a browser on the computer itself",
+      "link": "https://pajaritos.app/#i=a.b&e=1796725500&a=127.0.0.1&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+      "fields": {
+        "invitation": "a.b",
+        "expires": 1796725500,
+        "address": "127.0.0.1",
+        "udpPort": 8793,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "",
+        "network": "",
+        "port": 443
+      }
+    }
+  ],
+  "broken": [
+    {
+      "why": "no invitation",
+      "fragment": "#e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "an invitation without its secret",
+      "fragment": "#i=abc&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "no end",
+      "fragment": "#i=a.b&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "an end that is no number",
+      "fragment": "#i=a.b&e=soon&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "no address",
+      "fragment": "#i=a.b&e=1796725500&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "a public address",
+      "fragment": "#i=a.b&e=1796725500&a=8.8.8.8&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "a name, not an address",
+      "fragment": "#i=a.b&e=1796725500&a=pajaritos.local&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "an IPv6 address",
+      "fragment": "#i=a.b&e=1796725500&a=fd00%3A%3A1&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "an address with a leading zero",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.037&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "UDP port 0",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=0&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "a UDP port past 65535",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=65536&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "a UDP port with a leading zero",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=08793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    },
+    {
+      "why": "a short fingerprint",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2"
+    },
+    {
+      "why": "a fingerprint in hexadecimal",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    {
+      "why": "a fingerprint with padding",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A%3D"
+    },
+    {
+      "why": "an HTTPS port that is no port",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&p=https"
+    },
+    {
+      "why": "a broken escape",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&w=Casa%2"
+    },
+    {
+      "why": "a semicolon between fields",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A;w=Casa"
+    }
+  ],
+  "notDirect": [
+    {
+      "why": "the casa link",
+      "fragment": "#h=k3xbq2m7c4v5&i=a.b&e=1796725500&k=wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8&a=192.168.1.37&w=Casa"
+    },
+    {
+      "why": "the engine's own QR address",
+      "fragment": "#j=a.b"
+    },
+    {
+      "why": "no fragment",
+      "fragment": ""
+    },
+    {
+      "why": "a fingerprint without the UDP port",
+      "fragment": "#i=a.b&e=1796725500&a=192.168.1.37&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A"
+    }
+  ],
+  "computer": [
+    {
+      "why": "with the invitation the engine made when it started, the pin and the phones' fallback port",
+      "link": "https://pajaritos.app/#i=AbC_d-1.xYz&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&k=wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8&p=8790&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8",
+      "fields": {
+        "invitation": "AbC_d-1.xYz",
+        "expires": 1796725500,
+        "address": "192.168.1.37",
+        "udpPort": 8793,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8",
+        "port": 8790,
+        "credential": "8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8"
+      },
+      "phoneLink": "https://pajaritos.app/#i=AbC_d-1.xYz&e=1796725500&a=192.168.1.37&u=8793&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&k=wmuvVgMNHllsEhMgXAgfBljMoiYGtLdeh5PSR6lEiQ8&p=8790"
+    },
+    {
+      "why": "without an invitation, as `multivista qr` writes it apart from the engine",
+      "link": "https://pajaritos.app/#a=10.0.0.5&u=40000&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8",
+      "fields": {
+        "invitation": "",
+        "expires": null,
+        "address": "10.0.0.5",
+        "udpPort": 40000,
+        "fingerprint": "5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A",
+        "pin": "",
+        "port": 443,
+        "credential": "8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8"
+      }
+    }
+  ],
+  "brokenComputer": [
+    {
+      "why": "a short credential",
+      "fragment": "#a=10.0.0.5&u=40000&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl"
+    },
+    {
+      "why": "no fingerprint",
+      "fragment": "#a=10.0.0.5&u=40000&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8"
+    },
+    {
+      "why": "a public address",
+      "fragment": "#a=8.8.8.8&u=40000&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8"
+    },
+    {
+      "why": "an invitation without its end",
+      "fragment": "#i=a.b&a=10.0.0.5&u=40000&f=5HyT05F7STc_rNAC7dIxFlwMeEBvMLjoKMi8O5lTU2A&c=8oIPnmDzXRc6PcwR-nZXQKMlkko8ikxI7rrAXkRjtl8"
+    }
+  ]
+}

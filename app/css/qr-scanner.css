@@ -1,0 +1,59 @@
+/* A full-screen camera view reserved for scanning the computer's code. */
+.qr-scanner {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  background: #101814;
+}
+.qr-scanner[hidden] {
+  display: none;
+}
+#qr-scanner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+#qr-scanner-instruction,
+#qr-scanner-cancel {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin: 0;
+}
+#qr-scanner-instruction {
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.76);
+  text-align: center;
+  line-height: 1.4;
+}
+#qr-scanner-target {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(76vw, calc(100vh - 180px), 560px);
+  width: min(76vw, calc(100dvh - 180px), 560px);
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+#qr-scanner-cancel {
+  min-width: 120px;
+  min-height: 48px;
+  padding: 12px 24px;
+  white-space: nowrap;
+  border: 2px solid #fff;
+  color: #101814;
+  background: #fff;
+}

@@ -1,0 +1,71 @@
+{
+  "about": "The exceptions of tools/check_wording.mjs in the public text: each is a rule, the file it applies to, a piece of the line it allows and the reason. An exception that no longer matches anything fails the check.",
+  "entries": [
+    {
+      "path": "app/locales/es.js",
+      "rule": "home",
+      "text": "\"Hecho en Córdoba\"",
+      "reason": "The maker's mark of «Acerca de»."
+    },
+    {
+      "path": "app/locales/en.js",
+      "rule": "home",
+      "text": "\"Made in Córdoba\"",
+      "reason": "The maker's mark of «Acerca de»."
+    },
+    {
+      "path": "landing/locales/es.json",
+      "rule": "home",
+      "text": "\"Hecho en Córdoba\"",
+      "reason": "The footer mark beside the arch on both public pages."
+    },
+    {
+      "path": "landing/locales/en.json",
+      "rule": "home",
+      "text": "\"Made in Córdoba\"",
+      "reason": "The English form of the same footer mark."
+    },
+    {
+      "path": "app/locales/ja.js",
+      "rule": "ja-technical",
+      "text": "\"ダウンロード\"",
+      "reason": "The requested Japanese label for the Downloads tab in More."
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "bird-word",
+      "text": "The screen never says «pájaro» or «pájaros»",
+      "reason": "The rule itself names the word it forbids."
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "bird-word",
+      "text": "(«Pájaro campana»)",
+      "reason": "A species' own name is data and keeps its words."
+    },
+    {
+      "path": "docs/TRACK_DRAWING.md",
+      "rule": "bird-word",
+      "text": "«Pájaro» and «Pajarito» become «Pajarito»",
+      "reason": "Names the stored label that the drawing shows as «Pajarito»."
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "author",
+      "text": "(«the developer», «el desarrollador», «the author»)",
+      "reason": "The rule itself names the words it forbids."
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "history",
+      "text": "no story of what was tried",
+      "reason": "The rule itself names what it forbids."
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "recipe",
+      "text": "(losses, learning rates, temperatures, schedules, sampling, relabelling)",
+      "reason": "The rule itself names what it forbids."
+    }
+  ]
+}

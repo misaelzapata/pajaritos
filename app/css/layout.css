@@ -1,0 +1,607 @@
+/* Wide, short and landscape layouts and reduced-motion preferences. */
+/* Wide layouts place tabs above the camera and controls, which share a row. */
+@media (min-width: 900px) and (min-height: 601px) {
+  html {
+    --sticky-tabs-height: 48px;
+    scroll-padding-top: calc(
+      max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) + var(--sticky-tabs-height) + 12px
+    );
+  }
+  nav.tabs {
+    position: sticky;
+    top: max(env(safe-area-inset-top), var(--multivista-banner-height, 0px));
+    bottom: auto;
+    max-width: 1200px;
+    margin: 0 auto 12px;
+    grid-template-columns: repeat(var(--tab-count), max-content);
+    border: 0;
+    background: none;
+    padding: 0 16px;
+    gap: 8px;
+  }
+  nav.tabs button {
+    flex-direction: row;
+    gap: 8px;
+    min-height: var(--sticky-tabs-height);
+    padding: 0 18px;
+    font-size: 16px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  nav.tabs button b {
+    font-size: 22px;
+  }
+  nav.tabs button.is-on {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .tab-badge {
+    position: static;
+  }
+  main {
+    padding-bottom: 40px;
+  }
+  #panel-watch:not(.is-active) .camera-view {
+    bottom: 16px;
+    width: 220px;
+  }
+  .panel:not(#panel-watch) {
+    max-width: 980px;
+    margin-inline: auto;
+  }
+  main:has(.camera-view.is-watching) .panel.is-active:not(#panel-watch) {
+    padding-bottom: 200px;
+  }
+  #toast {
+    left: auto;
+    width: 420px;
+    bottom: 16px;
+  }
+}
+/* Keep the preview above the controls on tall tablets. */
+@media (min-width: 900px) and (min-height: 601px) and (orientation: landscape) {
+  #panel-watch.is-active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  #panel-watch.is-active .camera-view {
+    max-height: none;
+  }
+  #panel-watch.is-active .watch-controls {
+    padding-top: 0;
+  }
+}
+/* Large landscape tablets have room for equal tabs and a wider viewfinder. Size the shell with
+   the space left by the actual header and install banner, including when browser bars move. */
+@media (orientation: landscape) and (min-width: 1180px) and (max-width: 1440px) and (min-height: 744px) {
+  :root[data-appearance] {
+    --workspace-inset: clamp(20px, 2vw, 28px);
+    --workspace-width: calc(100% - 2 * var(--workspace-inset));
+  }
+  :root[data-appearance] :is(.app-header, nav.tabs, main, #install-hint) {
+    width: var(--workspace-width);
+    max-width: none;
+    margin-inline: auto;
+  }
+  :root[data-appearance] .app-header,
+  :root[data-appearance] main > .panel {
+    padding-inline: 0;
+  }
+  :root[data-appearance] main > .panel:not(#panel-watch) {
+    max-width: none;
+  }
+  :root[data-appearance] nav.tabs {
+    grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+    padding-inline: 0;
+  }
+  :root[data-appearance="glass"] nav.tabs {
+    padding-inline: 6px;
+  }
+  :root[data-appearance] body:has(:is(#panel-watch, #panel-identify).is-active) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  :root[data-appearance] main:has(> :is(#panel-watch, #panel-identify).is-active) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 1 0 auto;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  [data-appearance] #panel-watch.is-active {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 100% - 90dvh, 432px);
+    grid-template-rows: 1fr auto;
+    row-gap: 14px;
+  }
+  [data-appearance] #panel-watch.is-active #camera-view {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: clamp(340px, 44dvh, 520px);
+  }
+  :root[data-appearance] #panel-watch.is-active .watch-controls {
+    gap: clamp(12px, 5dvh - 27px - var(--install-space, 0px) / 6, 24px);
+  }
+  [data-appearance] #panel-watch .watch-controls :is(.watch-tips, #zone-notice) {
+    text-align: center;
+    text-wrap: balance;
+    font-size: 15px;
+  }
+  [data-appearance] #panel-watch #watch-sound-toggle {
+    min-height: 52px;
+    width: 52px;
+  }
+  [data-appearance] #panel-watch .watch-actions {
+    grid-template-columns: minmax(0, 1fr) 52px;
+    gap: 10px;
+  }
+  /* Watch stays mounted for picture-in-picture. Only the active photo panel needs the free space. */
+  :root[data-appearance] main:has(> #panel-identify.is-active) {
+    grid-template-rows: auto 1fr;
+  }
+  [data-appearance] #panel-identify .photo-stage:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-width: 0;
+  }
+  [data-appearance] .photo-stage #photo-example:not([hidden]) {
+    display: grid;
+    flex: 1 0 auto;
+    grid-template-rows: minmax(360px, 1fr) auto;
+  }
+  [data-appearance] #panel-identify #photo-example-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    max-height: none;
+  }
+  #install-hint.is-on ~ main {
+    --install-space: 60px;
+  }
+}
+@media (orientation: landscape) and (min-width: 1180px) and (max-width: 1440px) and (min-height: 860px) {
+  [data-appearance] #panel-watch #watch-intro {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    text-wrap: balance;
+  }
+  [data-appearance] #watch-intro img {
+    width: clamp(88px, 100dvh - 800px - var(--install-space, 0px), 126px);
+    height: auto;
+  }
+  /* Leave a clear strip of sky above the tallest ridge, whichever landscape is selected. */
+  :root[data-appearance] #panel-watch.is-active .entry-landscape {
+    height: 132px;
+  }
+}
+@media (max-width: 510px) and (orientation: portrait) {
+  [data-appearance] nav.tabs:has(#tab-more[hidden]) {
+    grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+  }
+}
+/* Compact portrait layouts keep the camera, watch button and tabs visible without scrolling. */
+@media (orientation: portrait) and (max-height: 780px) {
+  html,
+  body {
+    font-size: 16px;
+  }
+  button {
+    min-height: 46px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+  .app-header {
+    padding: 4px 12px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  #help {
+    min-height: 44px;
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  nav.tabs {
+    padding: 3px 6px calc(3px + env(safe-area-inset-bottom));
+  }
+  nav.tabs button {
+    min-height: 46px;
+    font-size: 11px;
+    gap: 1px;
+  }
+  nav.tabs button b img {
+    width: 24px;
+    height: 24px;
+  }
+  nav.tabs button .more-tab-icon {
+    line-height: 24px;
+  }
+  .eyes svg {
+    width: 32px;
+    height: 20px;
+  }
+  main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .panel {
+    padding: 0 12px;
+  }
+  .panel h2 {
+    font-size: 21px;
+    margin: 4px 0 2px;
+  }
+  .camera-view {
+    max-height: 46vh;
+    border-radius: 18px;
+  }
+  .watch-controls {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  #watch-toggle {
+    min-height: 52px;
+    font-size: 18px;
+    border-radius: 18px;
+  }
+  #status {
+    font-size: 14px;
+    min-height: 0;
+  }
+  .notice {
+    font-size: 13px;
+  }
+  .watch-tips {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+  .card {
+    padding: 12px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+  .card h3 {
+    font-size: 17px;
+  }
+  #panel-watch:not(.is-active) .camera-view {
+    width: 120px;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+  #tour-text {
+    font-size: 16px;
+  }
+}
+/* Short landscape layouts place tabs on the left and use the full camera height.
+   The small camera window has reserved space on the right. */
+@media (orientation: landscape) and (max-height: 600px) {
+  :root {
+    --rail: calc(84px + env(safe-area-inset-left));
+  }
+  body {
+    padding-left: 0;
+  }
+  .app-header,
+  #install-hint,
+  main {
+    margin-left: var(--rail);
+  }
+  .app-header {
+    max-width: none;
+    /* The body already reserves the right safe area for the header and main. */
+    padding: 4px 12px 4px 14px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  #help {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  nav.tabs {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    max-width: none;
+    margin: 0;
+    width: var(--rail);
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom))
+      calc(6px + env(safe-area-inset-left));
+    border-top: 0;
+    border-right: 2px solid var(--line);
+  }
+  nav.tabs button {
+    min-height: 44px;
+    flex-direction: column;
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .tab-badge {
+    top: 4px;
+  }
+  main {
+    max-width: none;
+    padding: 0 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  main:has(> #panel-watch.is-active) {
+    /* The viewfinder leaves 4px below the 52px header. */
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+  .panel {
+    padding: 0 12px;
+  }
+  .panel h2 {
+    margin-top: 2px;
+  }
+  #panel-watch.is-active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(244px, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+  #panel-watch.is-active .camera-view {
+    aspect-ratio: auto;
+    height: calc(
+      100dvh - 56px - max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) - env(safe-area-inset-bottom)
+    );
+    max-height: none;
+  }
+  #panel-watch.is-active .watch-controls {
+    padding: 0 0 8px;
+    gap: 10px;
+    max-height: calc(
+      100dvh - 56px - max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) - env(safe-area-inset-bottom)
+    );
+    overflow-y: auto;
+  }
+  #watch-toggle {
+    min-height: 56px;
+    font-size: clamp(15px, 2vw, 19px);
+    padding: 0 6px;
+  }
+  #panel-watch:not(.is-active) .camera-view {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    right: calc(10px + env(safe-area-inset-right));
+    width: 150px;
+  }
+  main:has(.camera-view.is-watching) .panel.is-active:not(#panel-watch) {
+    padding-bottom: 10px;
+    padding-right: 174px;
+  }
+  #toast {
+    left: calc(var(--rail) + 12px);
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .dialog {
+    padding: 8px calc(8px + env(safe-area-inset-right)) 8px calc(8px + env(safe-area-inset-left));
+  }
+  .dialog video,
+  .dialog img.dialog-photo {
+    max-height: calc(100dvh - 110px);
+  }
+}
+/* On a phone with the browser toolbar open, the sound notice and the finder status can arrive together. */
+@media (orientation: landscape) and (max-height: 440px) {
+  :root[data-appearance] #panel-watch.is-active .watch-controls {
+    align-self: stretch;
+    grid-template-rows: max-content;
+    grid-auto-rows: minmax(max-content, auto);
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px 8px;
+    scroll-padding-top: 60px;
+  }
+  #panel-watch.is-active .watch-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* Carry the backing to the rounded edges. Scrolling text must never show around the sound button. */
+    margin-inline: -8px;
+    padding: 8px 8px 2px;
+    background: var(--glass-nav, var(--bg));
+  }
+  #panel-watch.is-active #watch-toggle {
+    min-height: 48px;
+  }
+  #panel-watch.is-active .zone-controls {
+    gap: 6px;
+  }
+  #panel-watch.is-active .zone-controls button {
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  #panel-watch.is-active #status {
+    min-height: 0;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  #panel-watch.is-active :is(.notice, .small-notice, .watch-tips) {
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  #panel-watch.is-active .watch-tips {
+    padding: 6px 10px;
+  }
+  /* Give changing messages priority over the static reminder. Keep zone instructions and errors visible. */
+  #panel-watch.is-active #zone-notice:empty,
+  #panel-watch.is-active .camera-view:not(.has-camera) + .watch-controls .watch-tips,
+  #panel-watch.is-active :is(#status, #watch-sound-notice):not(:empty) ~ .watch-tips {
+    display: none;
+  }
+}
+/* Six 44px tabs and the home indicator must fit even with both browser bars open. */
+@media (orientation: landscape) and (max-height: 306px) {
+  :root[data-appearance] nav.tabs {
+    padding-block: calc(3px + env(safe-area-inset-top)) calc(3px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  nav.tabs button .more-tab-icon {
+    line-height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* A live preview needs its own row above the scrollable panel. Only short landscape
+   windows already reserve space alongside the content for the floating camera. */
+@supports selector(main:has(#panel-watch)) {
+  @media (orientation: portrait), (min-height: 601px) {
+    /* Keep the camera, scrollable panel and tabs in separate rows. A sticky preview
+       would intercept the next control when it scrolls under the return button. */
+    body:has(> main > #panel-watch:not(.is-active) > .camera-view.is-watching) {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+    }
+    body:has(> main > #panel-watch:not(.is-active) > .camera-view.is-watching) > nav.tabs {
+      position: relative;
+      inset: auto;
+      flex: none;
+    }
+    body:has(> #multivista-reconnect:not([hidden])):has(#panel-watch:not(.is-active) > .camera-view.is-watching)
+      > .app-header {
+      margin-top: 72px;
+    }
+    :root main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      width: var(--workspace-width, 100%);
+      padding-bottom: 0;
+    }
+    #panel-watch:not(.is-active):has(> .camera-view.is-watching) {
+      flex: none;
+      padding-block: 8px;
+    }
+    #panel-watch:not(.is-active) > .camera-view.is-watching {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 60px;
+      aspect-ratio: auto;
+      max-height: none;
+      border: 0;
+      background: var(--panel);
+    }
+    #panel-watch:not(.is-active) .is-watching :is(#camera-video, #camera-overlay) {
+      inset: 0 auto 0 0;
+      width: 80px;
+      height: 100%;
+    }
+    #panel-watch:not(.is-active) .is-watching #camera-video {
+      background: #000;
+    }
+    #panel-watch:not(.is-active) .is-watching .camera-badge {
+      top: auto;
+      bottom: 6px;
+      left: 92px;
+      max-width: calc(100% - 100px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+    #panel-watch:not(.is-active) .is-watching #back-to-watch {
+      color: var(--ink);
+      text-align: left;
+      font-size: 15px;
+      line-height: 20px;
+    }
+    #panel-watch:not(.is-active) .is-watching #camera-interruption[hidden] ~ #back-to-watch::after {
+      content: attr(aria-label);
+      position: absolute;
+      top: 6px;
+      left: 92px;
+      right: 6px;
+    }
+    #panel-watch:not(.is-active) .is-watching #camera-interruption {
+      font-size: 13px;
+      padding: 4px;
+    }
+    /* Tapping the preview returns to Watch, where the person-guard control is available. */
+    #panel-watch:not(.is-active) .is-watching .nobody-banner {
+      display: none;
+    }
+    main:has(#panel-watch > .camera-view.is-watching) :is(#disconnect-phone, #scan-computer-code) {
+      scroll-margin-bottom: 0;
+    }
+    main:has(#panel-watch > .camera-view.is-watching) .panel.is-active:not(#panel-watch) {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      scroll-padding-block: 8px;
+      padding-bottom: 12px;
+    }
+    main:has(#panel-watch > .camera-view.is-watching) #panel-visits.is-selecting #save-panel {
+      top: 0;
+    }
+  }
+  @media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 601px) {
+    body:has(> main > #panel-watch:not(.is-active) > .camera-view.is-watching) > nav.tabs {
+      order: 1;
+    }
+    /* A narrow card has no inner action padding. Reserve the overlay scrollbar outside its buttons. */
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) #panel-visits.is-active {
+      padding-inline-end: 20px;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 365px) {
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) #visit-list .visit-grid {
+      column-gap: 6px;
+    }
+  }
+  @media (min-width: 900px) and (min-height: 601px) {
+    /* Keep the header and navigation above the preview, at the usual workspace edges. */
+    body:has(> main > #panel-watch:not(.is-active) > .camera-view.is-watching) > .app-header {
+      width: var(--workspace-width, 100%);
+    }
+    #panel-watch:not(.is-active):has(> .camera-view.is-watching) {
+      padding-block: 0 12px;
+    }
+    #panel-watch:not(.is-active) > .camera-view.is-watching {
+      max-width: 380px;
+    }
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) .panel.is-active {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  }
+  @media (orientation: landscape) and (min-width: 1180px) and (max-width: 1440px) and (min-height: 744px) {
+    /* Use part of the workspace inset for overlay scrollbars. Keep the cards aligned with the tabs. */
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) > .panel.is-active {
+      width: calc(100% + 20px);
+      margin-inline-end: -20px;
+      padding-inline-end: 20px;
+    }
+  }
+  @media (min-width: 760px) and (min-height: 601px) {
+    /* Sticky sidebars must fit the panel, even with the install or connection banner open. */
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching)
+      > :is(#panel-visits, #panel-identify, #panel-settings).is-active {
+      container-type: size;
+    }
+    main:has(> #panel-watch:not(.is-active) > .camera-view.is-watching) .panel.is-active .section-sidebar {
+      top: 0;
+      max-height: 100cqh;
+    }
+  }
+}

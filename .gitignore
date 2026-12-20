@@ -1,0 +1,54 @@
+# The operating system's and the editors' own files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+
+# Never in git: private notes, secrets, keys (tools/check_private.mjs refuses them too)
+notas/
+.env
+.env.*
+!.env.example
+.dev.vars
+*.keystore
+*.jks
+*.p8
+*.mobileprovision
+
+# What tools make: installed packages, Python's caches and virtual environments, archives, logs
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.zip
+*.log
+!tests/fixtures/**/*.log
+
+# Training data and runs stay on the training computer
+dataset/
+
+# What the browser checks write
+tests/e2e/fixtures/
+tests/e2e/out/
+
+# The model files come from the models releases (tools/models.lock, tools/fetch_models.sh): the Argentine species
+# model, each version under a file name of its own that birds_ar.json names, the downloadable bird finders, whose
+# list app/models/buscadores.json and licence notices stay in git, and the fine-tuned COCO-SSD weights of the
+# built-in finder
+app/models/birds_ar*.onnx
+app/models/birds_ar.json
+app/models/bird-species-*.onnx
+app/models/bird-species-*.json
+!app/models/bird-species-*.versions.json
+app/models/buscador/*
+!app/models/buscador/*.LICENSE.txt
+app/models/coco/
+
+# What the landing Worker builds (landing/worker/scripts/build-site.mjs)
+landing/dist/
+
+# What the release tools stage at the top of a checkout: the Hugging Face repositories of tools/release/hf_stage.mjs,
+# with copies of the model files, and the models release's SHA256SUMS
+/dist/

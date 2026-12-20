@@ -1,0 +1,24 @@
+# Release files installed under app/ by tools/fetch_models.sh.
+# Pajaritos weights and species metadata are CC BY-NC 4.0. Base finders and the COCO-SSD graph are Apache-2.0.
+# <app path> <bytes> <sha256> <release tag> [release asset name]
+# Without an asset name, fetch the basename of the app path (models-1 through models-3).
+# Example asset name: bird-species-ar-v5.onnx. Published releases are immutable.
+models/birds_ar.json 101612 b00abb7d645890e62a570be80c36f69e7005d0c3403d12c193e9ddef81c7138f models-4 bird-species-ar-v5.json
+models/birds_ar_v5.onnx 21273886 7423beff54b9993d7bc7e85fad03272821dde36751ef4c57c0c9fed3b7e4ae12 models-4 bird-species-ar-v5.onnx
+models/buscador/deim-n-480.onnx 7908810 6dc2b0e71a96d1060ae9779e24901da05680baa13e12fae56ae8899c183c1849 models-4 deim-n-480.onnx
+models/buscador/deim-n-480-afinado-q150.onnx 7908809 7fb01f37fa1772815aedbd5a0b611f5872dfd254a784a0ebf4674e55855e1656 models-4 bird-finder-deim-n-480-v1.onnx
+models/buscador/deim-s-480.onnx 21060646 128550c3d24828147fb71b0cfb77484ef54804164808e612d8c4d514e0873652 models-4 deim-s-480.onnx
+models/buscador/dfine-m-o365-480.onnx.parte-a 20000000 46cd36192bfd029c17fd48d13e0060a34b7fccae9276c723ebc74ce7fbf07032 models-4 dfine-m-o365-480.onnx.parte-a
+models/buscador/dfine-m-o365-480.onnx.parte-b 19168133 6d041c7849d7e2872281648477d333f8976f110884d53a6695c579b3d0e94686 models-4 dfine-m-o365-480.onnx.parte-b
+models/coco/round34/model.json 527315 3770b2528339b1e3340cb74360e1e40401816b009779aeb8d0cce3a4353ea3a9 models-4 bird-finder-ssdlite-v1-model.json
+models/coco/round34/group1-shard1of5 4194304 ae70190d7230b94f190744c9c2ad4aff96d592e6bff0040b28e5d1cab767837f models-4 bird-finder-ssdlite-v1-group1-shard1of5
+models/coco/round34/group1-shard2of5 4194304 b1de0afb1f40357036a12f62ea9a94cd1e20de9d193af6aced9bef37da6e6edd models-4 bird-finder-ssdlite-v1-group1-shard2of5
+models/coco/round34/group1-shard3of5 4194304 5af911222747a58be91bade79e7b635d04871755e927ca03ab8f106041e8bc60 models-4 bird-finder-ssdlite-v1-group1-shard3of5
+models/coco/round34/group1-shard4of5 4194304 6fca1c05be378774d5aa36afda01be89087d87af0324de49b4e4a9cb56fdc10f models-4 bird-finder-ssdlite-v1-group1-shard4of5
+models/coco/round34/group1-shard5of5 1257312 e8b0a19e2be5436da62873faf1033742045e30a1fc122e47f968bec117b2e2c5 models-4 bird-finder-ssdlite-v1-group1-shard5of5
+models/bird-species-us.json 80440 5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa models-4 bird-species-us-v6.json
+models/bird-species-us-v6.onnx 21678680 380abca73c149e9a39a6c41166e970036b59a3f71918cdd119b95c2ace75d38b models-4 bird-species-us-v6.onnx
+models/bird-species-uk.json 43291 d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974 models-4 bird-species-uk-v5.json
+models/bird-species-uk-v5.onnx 19229408 60fc5c05854631b74cde576310ab4fbec2f050f88077e4f6c7e151ce2d55bc19 models-4 bird-species-uk-v5.onnx
+models/bird-species-jp.json 33899 3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87 models-4 bird-species-jp-v5.json
+models/bird-species-jp-v5.onnx 18491552 c2e7bc4663f4e9df214d6b605a42b7e7ee91de991ed51b44b6dbda1e792247cf models-4 bird-species-jp-v5.onnx

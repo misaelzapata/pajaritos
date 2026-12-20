@@ -1,0 +1,54 @@
+# pajaritos.app shows the web app at its root, with its files under /app/. The presentation and its form live under
+# /info/.
+name = "pajaritos-landing"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [{ pattern = "pajaritos.app", custom_domain = true }]
+workers_dev = false
+
+[assets]
+# Built by `npm run build -- --app <app folder>`.
+directory = "../dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+# The Worker answers the root with the app's page and answers first for the presentation pages (a log line per view), the sign-up and the addresses that moved
+# (src/moved-addresses.js), the retired test copy's /_/dev/ among them. Every other file, the app's included, is served
+# directly.
+run_worker_first = [
+  "/", "/index.html", "/en", "/en/", "/en/index.html",
+  "/info", "/info/*", "/en/info", "/en/info/*", "/multivista", "/multivista/*",
+  "/api/signup", "/_/dev", "/_/dev/*",
+  "/downloads/files/*",
+]
+
+# Only package downloads use the bucket. Both localized pages are ordinary static assets.
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "pajaritos-downloads"
+
+# Sign-ups and the rate limit's counters. `wrangler kv namespace create pajaritos-landing-signups` prints the real id;
+# local runs and tests accept any value.
+[[kv_namespaces]]
+binding = "SIGNUPS"
+id = "7891caa7829b4c198aafcb434ae187ec"
+
+# No destination here: the owner's address is the NOTICE_TO secret, and must be a verified Email Routing destination.
+[[send_email]]
+name = "NOTIFY"
+
+[vars]
+# A sender on the zone where Email Routing is on.
+NOTICE_FROM = "landing@pajaritos.app"
+
+# Secrets (wrangler secret put NAME; locally, .dev.vars):
+#   NOTICE_TO    the owner's address that receives each sign-up notice
+#   IP_HASH_KEY  the key of the HMAC that replaces each IP address before it is stored
+
+# Capture explicit presentation and endpoint logs without logging each request.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+invocation_logs = false

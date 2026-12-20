@@ -1,0 +1,26 @@
+{
+  "source": "https://pajaritos.app/app/img/species/credits.json",
+  "cropped": true,
+  "resized": true,
+  "licenses": {
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "screens": {
+    "en": [4665, 16447, 13858, 19975],
+    "en-GB": [11901, 13858, 14850, 3017],
+    "en-IE": [13858, 14850, 11901, 3017],
+    "ja": [11901, 144455, 3017, 4981]
+  },
+  "photos": {
+    "3017": ["Gabriel Reinoso Franchino", "CC BY 4.0", "https://www.inaturalist.org/photos/430446584"],
+    "4665": ["Jonathan Eisen", "CC BY 4.0", "https://www.inaturalist.org/photos/180143049"],
+    "4981": ["Kyle Nessen", "CC0 1.0", "https://www.inaturalist.org/photos/49357930"],
+    "11901": ["Donald Davesne", "CC BY 4.0", "https://www.inaturalist.org/photos/635249690"],
+    "13858": ["Esteban Poveda", "CC BY 4.0", "https://www.inaturalist.org/photos/136543105"],
+    "14850": ["Timothy Lindsey", "CC BY 4.0", "https://www.inaturalist.org/photos/488854941"],
+    "16447": ["Ken-ichi Ueda", "CC BY 4.0", "https://www.inaturalist.org/photos/234371388"],
+    "19975": ["ChrisMcV", "CC0 1.0", "https://www.inaturalist.org/photos/206415101"],
+    "144455": ["William Harland", "CC BY 4.0", "https://www.inaturalist.org/photos/525481634"]
+  }
+}

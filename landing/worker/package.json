@@ -1,0 +1,20 @@
+{
+  "name": "pajaritos-landing-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "pretest": "node --test --test-concurrency=1 ../test/*.test.mjs && node scripts/build-site.mjs --app test/fixtures/dev-app",
+    "dev": "wrangler dev",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "esbuild": "0.28.2",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.171.0"
+  }
+}

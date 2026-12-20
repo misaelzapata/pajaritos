@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev`. Locally the notice never leaves the machine: wrangler writes it to a file.
+NOTICE_TO=owner@example.com
+IP_HASH_KEY=local-development-key

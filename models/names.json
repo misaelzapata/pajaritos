@@ -1,0 +1,22 @@
+{
+  "about": "Model cards and release assets share the <slug>-<variant> name. Hugging Face repository IDs also include the namespace.",
+  "status": "confirmed",
+  "namespace": "pajaritos",
+  "families": {
+    "species": {
+      "name": "Bird species",
+      "slug": "bird-species",
+      "why": "The species models, one per region."
+    },
+    "finder": {
+      "name": "Bird finder",
+      "slug": "bird-finder",
+      "why": "The bird finders: where the bird is in the picture."
+    },
+    "guard": {
+      "name": "Pajaritos guard",
+      "slug": "guard",
+      "why": "The people-and-pets guard that stops a recording."
+    }
+  }
+}

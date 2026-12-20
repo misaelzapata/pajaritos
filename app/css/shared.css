@@ -1,0 +1,532 @@
+/* Shared theme, base elements, buttons, navigation and install prompt. */
+:root {
+  --bg: #fff8ec;
+  --panel: #fff;
+  --panel-alt: #f6eedc;
+  --ink: #23402f;
+  --muted: #556358;
+  --line: #eadfc8;
+  --accent: #ffbe2e;
+  --accent-ink: #3b2a00;
+  --ok: #237a46;
+  --ok-ink: #fff;
+  --action: #237a46;
+  --action-ink: #fff;
+  --rec: #c7353d;
+  --rec-ink: #fff;
+  --error: #c7353d;
+  --sky: #3b8fd9;
+  --shadow: 0 2px 12px rgba(90, 70, 20, 0.09);
+  --install-bg: #fff1c7;
+  --install-ink: #5a4300;
+  --danger-line: #f0b3ae;
+  --danger-bg: #fff6f5;
+  --danger-title: #b3261e;
+  --danger-button: #fde3e0;
+  --danger-ink: #8c1d18;
+  --shown-in-light: block;
+  --shown-in-dark: none;
+  color-scheme: light;
+}
+/* The same black and yellow palette for a forced theme and the phone's automatic theme. The action is yellow and
+   "ok" a soft green, so a status never reads as a button. */
+:root[data-theme="dark"] {
+  --bg: #0d0d0d;
+  --panel: #1b1b1b;
+  --panel-alt: #2e2e2e;
+  --ink: #f3f2ee;
+  --muted: #c0c0c0;
+  --line: #3a3a3a;
+  --accent: #ffbe2e;
+  --accent-ink: #0d0d0d;
+  --ok: #8fd19e;
+  --ok-ink: #0d0d0d;
+  --action: #ffbe2e;
+  --action-ink: #0d0d0d;
+  --rec: #ff5a4e;
+  --rec-ink: #0d0d0d;
+  --error: #ff5a4e;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --install-bg: #2e2e2e;
+  --install-ink: #f3f2ee;
+  --danger-line: #5a2320;
+  --danger-bg: #1a0f0e;
+  --danger-title: #ff5a4e;
+  --danger-button: #3a1a18;
+  --danger-ink: #ff8a80;
+  --shown-in-light: none;
+  --shown-in-dark: block;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0d0d;
+    --panel: #1b1b1b;
+    --panel-alt: #2e2e2e;
+    --ink: #f3f2ee;
+    --muted: #c0c0c0;
+    --line: #3a3a3a;
+    --accent: #ffbe2e;
+    --accent-ink: #0d0d0d;
+    --ok: #8fd19e;
+    --ok-ink: #0d0d0d;
+    --action: #ffbe2e;
+    --action-ink: #0d0d0d;
+    --rec: #ff5a4e;
+    --rec-ink: #0d0d0d;
+    --error: #ff5a4e;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    --install-bg: #2e2e2e;
+    --install-ink: #f3f2ee;
+    --danger-line: #5a2320;
+    --danger-bg: #1a0f0e;
+    --danger-title: #ff5a4e;
+    --danger-button: #3a1a18;
+    --danger-ink: #ff8a80;
+    --shown-in-light: none;
+    --shown-in-dark: block;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  font:
+    17px/1.45 ui-rounded,
+    "SF Pro Rounded",
+    "Nunito",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+html {
+  scroll-padding-top: calc(max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) + 12px);
+}
+body {
+  padding: max(env(safe-area-inset-top), var(--multivista-banner-height, 0px)) env(safe-area-inset-right) 0
+    env(safe-area-inset-left);
+}
+#multivista-banner {
+  position: fixed;
+  top: 0;
+  left: var(--rail, 0px);
+  right: 0;
+  z-index: 9;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: calc(env(safe-area-inset-top) + 4px) max(12px, env(safe-area-inset-right)) 4px
+    max(12px, env(safe-area-inset-left));
+  text-align: center;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#multivista-banner-text {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e2effa;
+  color: #1d5f99;
+  font-weight: 700;
+}
+#multivista-banner-text[hidden] {
+  display: none;
+}
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 16px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0 18px;
+  background: var(--panel-alt);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid var(--ok);
+  outline-offset: 3px;
+}
+button.button-primary {
+  background: var(--action);
+  color: var(--action-ink);
+}
+button.button-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+select {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  min-height: 50px;
+  padding: 10px 32px 10px 12px;
+  width: 100%;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--ok);
+}
+input[type="checkbox"] {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  accent-color: var(--ok);
+  margin: 0;
+}
+/* Shared header and tab navigation. */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Images made for one theme only show in it (the word alone on the welcome). */
+.light-theme-only {
+  display: var(--shown-in-light);
+}
+.dark-theme-only {
+  display: var(--shown-in-dark);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0;
+  white-space: nowrap;
+}
+.logo img {
+  display: block;
+}
+.pole-icon {
+  image-rendering: pixelated;
+  transform: scale(var(--pole-icon-scale, 1));
+}
+#help {
+  min-height: 44px;
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 0 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+@media (max-width: 340px) {
+  #help {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 380px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .header-actions {
+    margin-left: auto;
+    gap: 6px;
+  }
+  #help {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}
+#reel-open {
+  white-space: nowrap;
+  flex: none;
+}
+#watch-toggle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#delete-saved {
+  font-size: 15px;
+}
+.cookie-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+  font-size: 15px;
+}
+.cookie-notice img.icon {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  flex: none;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#full-screen-toggle {
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#full-screen-toggle[hidden] {
+  display: none;
+}
+#full-screen-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#full-screen-toggle .full-screen-exit,
+:fullscreen #full-screen-toggle .full-screen-enter {
+  display: none;
+}
+:fullscreen #full-screen-toggle .full-screen-exit {
+  display: inline;
+}
+nav.tabs {
+  --tab-count: 5;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--tab-count), 1fr);
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 2px solid var(--line);
+}
+nav.tabs:has(#tab-more:not([hidden])) {
+  --tab-count: 6;
+}
+nav.tabs button {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: none;
+  font-size: 13px;
+  padding: 0 4px;
+  border-radius: 14px;
+  position: relative;
+  color: var(--muted);
+}
+nav.tabs button b {
+  font-size: 25px;
+  line-height: 1;
+}
+nav.tabs button b img {
+  width: 30px;
+  height: 30px;
+  display: block;
+  margin: 0;
+}
+nav.tabs button[hidden] {
+  display: none;
+}
+nav.tabs button .more-tab-icon {
+  line-height: 30px;
+}
+/* The previous screen remains interactive until the destination is ready. */
+#help[aria-busy="true"] {
+  position: relative;
+}
+#help[aria-busy="true"]::after,
+nav.tabs button[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  bottom: 1px;
+  left: calc(50% - 11px);
+  background: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #help[aria-busy="true"]::after,
+  nav.tabs button[aria-busy="true"]::after {
+    animation: tab-progress 0.7s ease-in-out infinite alternate;
+  }
+  @keyframes tab-progress {
+    from {
+      transform: scaleX(0.35);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+nav.tabs button.is-on {
+  background: var(--panel-alt);
+  color: var(--ink);
+}
+/* The watch tab eyes reflect whether the camera is watching, blinking or following a bird. */
+.eyes svg {
+  width: 40px;
+  height: 25px;
+  display: block;
+  overflow: visible;
+}
+.eyes .eye-sclera {
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.eyes .eye-pupil {
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.eyes .eye-pupil circle {
+  fill: #1d2a22;
+}
+.eyes .eye-pupil .eye-glint {
+  fill: #fff;
+}
+.eyes .is-closed path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.eyes .is-open,
+.eyes .is-closed {
+  transition: opacity 0.12s;
+}
+.eyes .is-closed,
+.eyes.is-asleep .is-open,
+.eyes.is-blinking .is-open {
+  opacity: 0;
+}
+.eyes.is-asleep .is-closed,
+.eyes.is-blinking .is-closed {
+  opacity: 1;
+}
+.tab-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 22px);
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--rec);
+  color: var(--rec-ink);
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 5px;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom));
+}
+.panel {
+  display: none;
+  padding: 0 16px;
+}
+.panel.is-active {
+  display: block;
+}
+#panel-watch {
+  display: block;
+}
+#panel-watch:not(.is-active) .watch-controls {
+  display: none;
+}
+.panel h2 {
+  font-size: 24px;
+  margin: 8px 0 4px;
+}
+.intro {
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+#install-hint {
+  margin: 0 16px 8px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 12px;
+  background: var(--install-bg);
+  color: var(--install-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+#install-hint.is-on {
+  display: flex;
+}
+#install-hint span {
+  flex: 1;
+}
+#install-hint button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  flex: none;
+}
+#install-button {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#install-dismiss {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(90, 67, 0, 0.14);
+  color: inherit;
+  font-weight: 900;
+}

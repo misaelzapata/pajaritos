@@ -1,0 +1,28 @@
+// This closed list covers the language, browser APIs and libraries used by the app.
+// A library global must be added here explicitly when its loading code is introduced.
+export const BROWSER_GLOBALS = new Set([
+  'AggregateError', 'Array', 'ArrayBuffer', 'Atomics', 'BigInt', 'BigInt64Array', 'BigUint64Array', 'Boolean',
+  'DataView', 'Date', 'Error', 'EvalError', 'FinalizationRegistry', 'Float32Array', 'Float64Array', 'Function',
+  'Infinity', 'Int8Array', 'Int16Array', 'Int32Array', 'Intl', 'JSON', 'Map', 'Math', 'NaN', 'Number', 'Object',
+  'Promise', 'Proxy', 'RangeError', 'ReferenceError', 'Reflect', 'RegExp', 'Set', 'SharedArrayBuffer', 'String',
+  'Symbol', 'SyntaxError', 'TypeError', 'URIError', 'Uint8Array', 'Uint8ClampedArray', 'Uint16Array', 'Uint32Array',
+  'WeakMap', 'WeakRef', 'WeakSet', 'decodeURI', 'decodeURIComponent', 'encodeURI', 'encodeURIComponent', 'escape',
+  'eval', 'globalThis', 'isFinite', 'isNaN', 'parseFloat', 'parseInt', 'undefined', 'unescape',
+  'AbortController', 'AbortSignal', 'Audio', 'AudioContext', 'Blob', 'BroadcastChannel', 'Cache', 'CacheStorage',
+  'CanvasRenderingContext2D', 'ClipboardItem', 'CloseEvent', 'Comment', 'CompressionStream', 'CustomEvent',
+  'DOMException', 'DOMMatrix', 'DOMParser', 'DOMPoint', 'DOMRect', 'DeviceMotionEvent', 'Document', 'Element', 'Event',
+  'EventTarget',
+  'File', 'FileReader', 'FormData', 'Headers', 'HTMLCanvasElement', 'HTMLElement', 'HTMLMediaElement',
+  'HTMLVideoElement', 'IDBKeyRange', 'Image', 'ImageBitmap', 'ImageCapture', 'ImageData', 'IntersectionObserver', 'MediaRecorder',
+  'MediaSource', 'MediaStream', 'MediaStreamTrack', 'MessageChannel', 'MessageEvent', 'MutationObserver', 'Node', 'NodeFilter',
+  'Notification', 'OffscreenCanvas', 'Option', 'Path2D', 'PerformanceObserver', 'PointerEvent', 'ReadableStream',
+  'Request', 'ResizeObserver', 'Response', 'RTCPeerConnection', 'RTCSessionDescription', 'TextDecoder',
+  'TextEncoder', 'TransformStream', 'URL', 'URLSearchParams', 'WebSocket', 'Worker', 'WritableStream', 'XMLHttpRequest',
+  'alert', 'atob', 'btoa', 'caches', 'cancelAnimationFrame', 'cancelIdleCallback', 'clearInterval', 'clearTimeout',
+  'confirm', 'console', 'createImageBitmap', 'crypto', 'devicePixelRatio', 'dispatchEvent', 'document', 'fetch',
+  'getComputedStyle', 'history', 'indexedDB', 'innerHeight', 'innerWidth', 'localStorage', 'location', 'matchMedia',
+  'navigator', 'performance', 'postMessage', 'prompt', 'queueMicrotask', 'removeEventListener', 'requestAnimationFrame',
+  'requestIdleCallback', 'screen', 'screenX', 'screenY', 'scrollTo', 'scrollX', 'scrollY', 'self', 'sessionStorage', 'setInterval',
+  'setTimeout', 'structuredClone', 'visualViewport', 'window', 'addEventListener',
+  'cocoSsd', 'ort', 'tf', 'tflite',
+]);

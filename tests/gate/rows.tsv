@@ -1,0 +1,98 @@
+# The gate defines what a candidate's run of tests/run_all.sh must show, row by row.
+# The development repository adds its own rows from private_apps_rows.tsv when it holds that file.
+# Named by the baseline on the v106 base (app of 169a297, LEGACY_COMMIT; notes baseline-base.md): 80 rows pass, 11 watched.
+# Columns, separated by tabs: gate, check, browser, rule, and the rule's patterns.
+#   T  the table: the rows that passed in both runs of the baseline, less the watched rows
+#   D  the equivalence checks D1 to D7 and their planted proofs: every one passes, base against candidate
+#   U  the update matrix: every cell passes, each row as today's app gives it
+# Rules: pass; line (the log holds a line each pattern finds, whatever the result); watched (shown, not judged).
+T	welcome_journey_check	chrome	pass
+T	camera_interruption_check	chromium	pass
+T	camera_interruption_check	webkit	pass
+T	recorder_recovery_check	chromium	pass
+T	recorder_recovery_check	webkit	pass
+T	camera_alert_check	chromium	pass
+T	camera_alert_check	webkit	pass
+T	public_entry_check	chrome	pass
+T	style_shell_fit_check	chrome	pass
+T	style_settings_fit_check	chrome	pass
+T	visit_history_check	chrome	pass
+T	style_visits_fit_check	chrome	pass
+T	watch_boot_check	chrome	pass
+T	coco_csp_check	chrome	pass
+T	finder_threads_check	chrome	pass
+T	finder_threads_check	webkit	pass
+T	world_species_offline_check	chrome	pass
+T	country_check	chrome	pass
+T	fit_check	chrome	pass
+T	fit_check	webkit	pass
+T	language_check	chrome	pass
+T	preroll_check	chrome	pass
+T	visit_parts_check	chrome	pass
+T	visit_tail_check	chrome	pass
+T	look_cost_check	chrome	pass
+T	species_check:replay	chrome	pass
+T	species_check:video	chrome	pass
+T	species_check:together	chrome	pass
+T	watch_check	chrome	pass
+T	sound_setting_check	chrome	pass
+T	cover_photo_check	chrome	pass
+T	rotation_repair_check	chrome	pass
+T	delete_saved_check	chrome	pass
+T	iphone_4k_default_check	chrome	pass
+T	iphone_4k_fallback_check	chrome	pass
+T	settings_small_screen_check	chrome	pass
+T	sharp_photos_notices_check	chrome+webkit	pass
+T	identify_two_photos_check	chrome	pass
+T	no_scores_on_screen_check	chrome	pass
+T	no_scores_on_screen_check	webkit	pass
+T	stats_charts_check	chrome	pass
+T	clean_update_check	chrome	pass
+T	update_bytes_check	chrome	pass
+T	photo_links_check	chrome	pass
+T	finders_check	chrome	pass
+T	finders_check	webkit	pass
+T	summary_species_check	chrome	pass
+T	fast_finder_name_check	chrome+firefox	pass
+T	release/toast_check	chrome+webkit	pass
+T	screenshots_check	chrome	pass
+T	pets_setting_check	chrome	pass
+T	webkit_video_memory_check	webkit	pass
+T	public_site_guards_check	chrome	pass
+T	public_site_guards_check	webkit	pass
+T	unit/accepted_differences_rules_check	-	pass
+T	unit/app_source_check	-	pass
+T	unit/carried_profile_rules_check	-	pass
+T	unit/computed_style_rules_check	-	pass
+T	unit/gate_compare_check	-	pass
+T	unit/log_shapes_rules_check	-	pass
+T	unit/multivista_seed_check	-	pass
+T	unit/release_marks_check	-	pass
+T	unit/text_walk_rules_check	-	pass
+T	unit/check_app.test.mjs	node	pass
+T	species_check:photos	chrome	watched
+T	rotation_check:+1	chrome	watched
+T	rotation_check:-1	chrome	watched
+T	rotation_swing_check	chrome	watched
+D	same/load_trace_check	chrome	pass
+D	same/start_state_check	chrome	pass
+D	same/formats_check	chrome	pass
+D	same/text_walk_check	chrome	pass
+D	same/computed_style_check	chrome	pass
+D	same/computed_style_check	webkit	pass
+D	same/computed_style_check	firefox	pass
+D	same/log_shapes_check	chrome	pass
+D	same/carried_profile_check	chrome	pass
+D	same/load_trace_planted_check	chrome	pass
+D	same/start_state_planted_check	chrome	pass
+D	same/formats_planted_check	chrome	pass
+D	same/text_walk_planted_check	chrome	pass
+D	same/computed_style_planted_check	chrome	pass
+D	same/log_shapes_planted_check	chrome	pass
+D	same/carried_profile_planted_check	chrome	pass
+U	release/update_matrix_check:dated	chrome	pass
+U	release/update_matrix_check:dated	firefox	pass
+# Dated WebKit still requires the matrix to pass: gate2 matched all 19 rows; its outer FAIL was an abandoned HTTP
+# response traceback in the test host, not a changed application finding.
+U	release/update_matrix_check:dated	webkit	pass
+U	release/update_matrix_check:dated-no-sw	chrome	pass

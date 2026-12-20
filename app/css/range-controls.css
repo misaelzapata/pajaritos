@@ -1,0 +1,82 @@
+.range-controls {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.range-card {
+  padding: 15px;
+  border-radius: 18px;
+  background: var(--glass-soft, var(--panel-alt));
+}
+.range-label,
+.range-scale,
+.range-reference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  flex-wrap: wrap;
+}
+.range-label label {
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--ink);
+}
+.range-label b {
+  background: var(--panel);
+  padding: 5px 10px;
+  border-radius: 100px;
+  font-size: 15px;
+  color: var(--action);
+  font-variant-numeric: tabular-nums;
+}
+.range-track {
+  position: relative;
+}
+.range-track input {
+  display: block;
+  margin: 0;
+  accent-color: var(--action);
+}
+.range-track::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  inset-inline: 8px;
+  height: 7px;
+  pointer-events: none;
+  background: linear-gradient(var(--action) 0 0) var(--suggested) top / 3px 7px no-repeat;
+}
+.range-scale,
+.range-reference {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.range-scale {
+  margin-top: -5px;
+}
+.range-reference {
+  margin-top: 9px;
+}
+.range-reference b {
+  color: var(--ink);
+}
+.range-hint {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#reset-ranges {
+  padding: 9px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  justify-self: start;
+}
+.range-status {
+  color: var(--ok);
+  font-size: 14px;
+}
+.range-status:empty {
+  display: none;
+}

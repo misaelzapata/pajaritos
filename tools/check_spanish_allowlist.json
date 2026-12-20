@@ -1,0 +1,1169 @@
+{
+  "schemaVersion": 1,
+  "excludedSources": [
+    {
+      "path": "models/bird-species-us.json",
+      "sha256": "5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-uk.json",
+      "sha256": "d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-jp.json",
+      "sha256": "3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "js/country/time-zones.js",
+      "sha256": "9b59bad239040019015dacc57850ba6df1bb2d013857cfa16cc5a99594e22186",
+      "reason": "This table contains IANA zone names and country codes including aliases used by browsers."
+    },
+    {
+      "path": "multivista/_art/album-AR.json",
+      "reason": "Generated from the native Argentina Species catalog. Common names and creator/source/licence attribution are bundled multilingual data, not technical identifiers; the English generator and schema code are checked separately."
+    },
+    {
+      "path": "multivista/index.html",
+      "reason": "tools/build_multivista_page.mjs puts it together from tools/multivista/viewer/, whose files the check reads with their own entries."
+    },
+    {
+      "path": "multivista/_art/species-names-en.json",
+      "reason": "tools/build_multivista_page.mjs copies the viewer's artwork beside its page; this list's keys are the species' Spanish names the phones and the engine store, the data their English names are looked up by."
+    },
+    {
+      "path": "multivista/_art/species-list.json",
+      "reason": "tools/build_multivista_page.mjs copies the viewer's artwork beside its page; this list holds the country's species by the Spanish names the phones and the engine store, the data their drawings and scientific names are looked up by."
+    },
+    {
+      "path": "tools/package-lock.json",
+      "reason": "npm writes the lock file: its keys and package paths are npm's and the packages' own."
+    },
+    {
+      "path": "tools/check_spanish/lexicon.json",
+      "reason": "The lexicon is the list of Spanish words the check looks for: its values are Spanish by design; its file name is checked."
+    },
+    {
+      "path": "lib/msgpack.min.js",
+      "sha256": "b8a17e747e3794b4032d46179cfaa49a61604bd20e0ff92060cea673b5adfbc2",
+      "reason": "The upstream MessagePack codec, minified; its exact SHA-256 pins the dependency's bytes."
+    },
+    {
+      "path": "lib/coco-ssd-async-v2.min.js",
+      "sha256": "ad066b02f4cda903907763eab18fc7f346a694c2ba3982901c9e970616c450c7",
+      "reason": "The current upstream COCO-SSD distribution has the reviewed owned asyncReadback marker; its exact SHA-256 pins both dependency bytes and the English custom marker."
+    },
+    {
+      "path": "lib/coco-ssd-async.min.js",
+      "sha256": "7629da10416c4937ded80e1cbe605873571b65180a5d0fcb61a7e6ccfde8ed81",
+      "reason": "Older installed pages fetch this immutable shared-cache URL, including its original custom asincro marker; the current v2 distribution uses asyncReadback."
+    },
+    {
+      "path": "lib/ort/ort.wasm.min.js",
+      "sha256": "90533a3fd7006df7f897c0d63c468996da5c8e430e39964d92ebe586c4996614",
+      "reason": "Pinned ONNX Runtime Web 1.18.0 distribution with the upstream WebAssembly thread support."
+    },
+    {
+      "path": "lib/ort/ort.wasm-core.min.js",
+      "sha256": "9f26054b7e08ff6e04a4320232c846c7900a93ecd50ada560281b00bfc4d730c",
+      "reason": "This byte-pinned upstream inference distribution retains its original names; owned worker adapters are scanned."
+    },
+    {
+      "path": "lib/tf-tflite-single.min.js",
+      "sha256": "0789464fe2c0e8c5cc6c60622a0daeba936e38113b387491c2f7229ff07e49e8",
+      "reason": "The pinned TFLite distribution disables the thread probe to match the available WASM files. Older pages retain the upstream URL."
+    },
+    {
+      "path": "lib/tf-tflite.min.js",
+      "sha256": "2fb09bf069728bf4b63c51c72a3a6bcf415f3732c28e85624a0fd9bb8edabd2e",
+      "reason": "This byte-pinned upstream inference distribution retains its original names; owned worker adapters are scanned."
+    },
+    {
+      "path": "lib/tf.min.js",
+      "sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831",
+      "reason": "This byte-pinned upstream inference distribution retains its original names; owned worker adapters are scanned."
+    },
+    {
+      "path": "lib/tflite_web_api_cc.js",
+      "sha256": "1669d9540e537fdeeb9926c862b60fcfbd9d3646abfbe3d2b9b291109dffa309",
+      "reason": "The pinned TFLite loader includes static Emscripten bindings for the app script policy."
+    },
+    {
+      "path": "lib/tflite_web_api_cc_simd.js",
+      "sha256": "67cc1d6337601ed539d5b162f3b2d7f213c7c5613a21ef6459c738794ff77696",
+      "reason": "The pinned TFLite loader includes static Emscripten bindings for the app script policy."
+    },
+    {
+      "path": "lib/tflite-v2/tf-tflite-single.min.js",
+      "sha256": "0789464fe2c0e8c5cc6c60622a0daeba936e38113b387491c2f7229ff07e49e8",
+      "reason": "The single-thread TFLite loader starts the static bindings in its own folder."
+    },
+    {
+      "path": "lib/tflite-v2/tflite_web_api_cc.js",
+      "sha256": "8cc604dabf9398c6bd40fff83ea82485c58822af76afe1c374746fc3b8d35a32",
+      "reason": "The pinned TFLite loader includes static Emscripten bindings for the app script policy."
+    },
+    {
+      "path": "lib/tflite-v2/tflite_web_api_cc_simd.js",
+      "sha256": "76b3483a0407bb8904023127190ca2e337023027a03e2525539c611b6a1152a7",
+      "reason": "The pinned TFLite loader includes static Emscripten bindings for the app script policy."
+    },
+    {
+      "path": "models/aves.json",
+      "sha256": "9742a25ab895c12fb65383e8b955619507cc003e3b79234dac3d5d0d205d1924",
+      "reason": "This byte-pinned model catalog or species metadata retains stable model/download fields and display labels for installed phones."
+    },
+    {
+      "path": "models/buscadores.json",
+      "sha256": "a3b497e27dbd0cae058a25316a71a6baf583ae5b198413e356b267cfa32b919f",
+      "reason": "This byte-pinned model catalog or species metadata retains stable model/download fields and display labels for installed phones."
+    },
+    {
+      "path": "models/coco/round34/model.json",
+      "sha256": "3770b2528339b1e3340cb74360e1e40401816b009779aeb8d0cce3a4353ea3a9",
+      "reason": "This byte-pinned model catalog or species metadata retains stable model/download fields and display labels for installed phones."
+    },
+    {
+      "path": "models/tamanos.json",
+      "sha256": "b5649258214951d7a373174050384b899b3ab1efe461e7bbf6fa7620b933ec71",
+      "reason": "This byte-pinned model catalog or species metadata retains stable model/download fields and display labels for installed phones."
+    },
+    {
+      "path": "models/birds_ar.json",
+      "sha256": "b00abb7d645890e62a570be80c36f69e7005d0c3403d12c193e9ddef81c7138f",
+      "reason": "This optional Argentine species metadata has the trusted SHA-256 already listed by sw.js; its Spanish species/display labels remain model data, even when the file is absent locally."
+    },
+    {
+      "path": "img/species/credits.json",
+      "sha256": "1b1ab987819711a028d11e51272871b1d57c9315d718b15c19a0348e8f2b20e1",
+      "reason": "This byte-pinned list of the reference photos' credits holds the photographers' names as data shown on screen."
+    },
+    {
+      "path": "models/checklist-ar-2022.json",
+      "sha256": "742e0d7e202da5a22c7e02bd5bab8e9c8a4554b9ff85e6486ab79353fa42a84a",
+      "reason": "This byte-pinned list of Argentina's birds for the species album holds species names (Spanish, English, scientific) as data shown on screen; tools/build_species_checklist.py writes it."
+    },
+    {
+      "path": "tools/check_spanish.mjs",
+      "reason": "This checker holds the Spanish lexicon it searches for."
+    },
+    {
+      "path": "tools/check_spanish_allowlist.json",
+      "reason": "This list quotes each retained Spanish spelling beside its reason."
+    },
+    {
+      "path": "tools/check_wording_allowlist.json",
+      "reason": "This list quotes the public text each wording exception allows, beside its reason."
+    },
+    {
+      "path": "tools/vendor/acorn/acorn.mjs",
+      "sha256": "76254fc76529713b4dfd2532972d17a991ffd9aafeebb1f977445b5506b9fb0b",
+      "reason": "Upstream acorn 8.19.0, an unchanged copy pinned by tools/vendor/README.md; it keeps its own names."
+    },
+    {
+      "path": "tests/checks/same/accepted_differences.json",
+      "reason": "The equivalence fixtures quote earlier app selectors and gate output as exact comparison data."
+    },
+    {
+      "path": "tests/checks/same/formats_varying_places.json",
+      "reason": "The equivalence fixtures quote earlier request paths and persisted record fields as exact comparison data."
+    },
+    {
+      "path": "tests/fixtures/profiles/carried_profile_faults.json",
+      "reason": "The planted-fault fixtures quote earlier app code and storage paths whose exact bytes locate the mutations."
+    }
+  ],
+  "entries": [
+    {
+      "path": "js/country/detection.js",
+      "kinds": ["string"],
+      "value": "BV",
+      "reason": "The region code of Bouvet Island, a territory without its own time zone."
+    },
+    {
+      "path": "tests/unit/country_detection.test.mjs",
+      "kinds": ["string"],
+      "values": ["America/Buenos_Aires", "ER"],
+      "reason": "A historic time zone spelling and the code of Eritrea in country detection fixtures."
+    },
+    {
+      "path": "**",
+      "words": [
+        "alt",
+        "area",
+        "ask",
+        "auto",
+        "autosave",
+        "badge",
+        "banner",
+        "base",
+        "best",
+        "bg",
+        "bits",
+        "blob",
+        "bmp",
+        "bx",
+        "by",
+        "check",
+        "checks",
+        "chip",
+        "chips",
+        "choice",
+        "cleanupdate",
+        "clear",
+        "clip",
+        "clips",
+        "cm",
+        "color",
+        "conf",
+        "count",
+        "crop",
+        "cs",
+        "current",
+        "cv",
+        "cx",
+        "cy",
+        "day",
+        "db",
+        "dbput",
+        "debug",
+        "detect",
+        "diag",
+        "dist",
+        "dists",
+        "dur",
+        "e2",
+        "en",
+        "err",
+        "error",
+        "es",
+        "event",
+        "extra",
+        "extras",
+        "far",
+        "fill",
+        "finder",
+        "fn",
+        "font",
+        "ftyp",
+        "gb",
+        "gl",
+        "go",
+        "gp",
+        "gpu",
+        "grab",
+        "habits",
+        "hide",
+        "how",
+        "html",
+        "ico",
+        "id",
+        "ids",
+        "img",
+        "info",
+        "ios",
+        "isappbusy",
+        "it",
+        "js",
+        "kind",
+        "len",
+        "li",
+        "listed",
+        "max",
+        "mb",
+        "md",
+        "meta",
+        "meter",
+        "min",
+        "modal",
+        "moov",
+        "moved",
+        "mp4",
+        "ms",
+        "msg",
+        "name",
+        "named",
+        "names",
+        "no",
+        "num",
+        "obs",
+        "ok",
+        "on",
+        "out",
+        "pad",
+        "pc",
+        "percent",
+        "place",
+        "plan",
+        "pos",
+        "post",
+        "pr",
+        "ps",
+        "px",
+        "re",
+        "real",
+        "rec",
+        "reelinfo",
+        "region",
+        "rej",
+        "res",
+        "runs",
+        "saving",
+        "sc",
+        "sci",
+        "sdp",
+        "second",
+        "settled",
+        "sh",
+        "shown",
+        "src",
+        "stream",
+        "sw",
+        "t0",
+        "tab",
+        "thumb",
+        "timer",
+        "toast",
+        "top",
+        "total",
+        "tr",
+        "track",
+        "trex",
+        "tutorial",
+        "txt",
+        "ul",
+        "unconfirmed",
+        "url",
+        "urls",
+        "usual",
+        "val",
+        "value",
+        "vel",
+        "version",
+        "video",
+        "videos",
+        "waits",
+        "wake",
+        "webm",
+        "where",
+        "workerversion",
+        "x1",
+        "xs",
+        "y1"
+      ],
+      "reason": "These legacy-name matches are English words, standard web/media terms, units or conventional mathematical abbreviations; their spelling is also used in English code."
+    },
+    {
+      "path": "**",
+      "words": ["pajaritos"],
+      "reason": "Pajaritos is the application brand and remains part of database, cache and package identities."
+    },
+    {
+      "path": "**",
+      "words": ["revision"],
+      "reason": "A revision is build vN.M of a published release; the English word names it in the version logic, the release tools and their tests."
+    },
+    {
+      "path": "**",
+      "kinds": ["identifier", "property", "selector", "string", "filename"],
+      "values": ["--mut"],
+      "reason": "The credits stylesheet abbreviates the English word muted in its custom color property."
+    },
+    {
+      "path": "js/storage/data-migration.js",
+      "kinds": ["property"],
+      "values": [
+        "actualizar",
+        "afinado",
+        "arg",
+        "aves",
+        "avesFotos",
+        "avesVideo",
+        "basico",
+        "buscador",
+        "caja",
+        "calidad",
+        "camara",
+        "cambio:",
+        "carpeta",
+        "claro",
+        "compartido",
+        "completa",
+        "conDatos",
+        "confirmada",
+        "congelado",
+        "contada",
+        "datosPendientes",
+        "deFotos",
+        "descarga",
+        "distancia",
+        "distanciaAprox",
+        "dudosa",
+        "entregados",
+        "especie",
+        "especies",
+        "fecha",
+        "foto",
+        "fotoAves",
+        "fotoEspecies",
+        "fotoNombre",
+        "fotos",
+        "fuente",
+        "fuera150",
+        "giro",
+        "giroBien",
+        "guardado",
+        "huecos",
+        "idioma",
+        "ignoradas",
+        "ini",
+        "lenta",
+        "limpias",
+        "limpio",
+        "liviano",
+        "llegadaMs",
+        "mascotas",
+        "maxAves",
+        "medio",
+        "modeloEsp",
+        "multivista-tuvo",
+        "nada",
+        "ninguna",
+        "nitida",
+        "noAves",
+        "nuevo",
+        "olvidar",
+        "oscuro",
+        "otras",
+        "pajaritos-4k-iphone",
+        "pajaritos-4k-iphone-no",
+        "pajaritos-aparato",
+        "pajaritos-archivos",
+        "pajaritos-historial",
+        "pajaritos-ordenes",
+        "pajaritos-reanudar",
+        "pajaritos-sin-instalar",
+        "pajaritos-tutorial",
+        "pajaritos-uno-por-hoja",
+        "pajaritos-vel",
+        "pajaritos-vigia",
+        "pajaritos-visto",
+        "posZona",
+        "preciso",
+        "revisada",
+        "revisarFin",
+        "seguro",
+        "sens",
+        "soloZona",
+        "suelto",
+        "tam",
+        "tareaMax",
+        "tareas",
+        "tema",
+        "vivo",
+        "zona",
+        "zonas"
+      ],
+      "reason": "These exact original persisted/catalog field names are compatibility aliases read into English runtime fields; the source identity stays unchanged."
+    },
+    {
+      "path": "js/finder/catalog.js",
+      "kinds": ["property"],
+      "values": [
+        "aciertos",
+        "afinado",
+        "basico",
+        "detalle",
+        "entrada",
+        "licencia",
+        "lista",
+        "liviano",
+        "medio",
+        "modelo",
+        "nombre",
+        "partes",
+        "preciso",
+        "umbralAve"
+      ],
+      "reason": "These exact original persisted/catalog field names are compatibility aliases read into English runtime fields; the source identity stays unchanged."
+    },
+    {
+      "path": "js/storage/data-migration.js",
+      "kinds": ["string"],
+      "values": ["buscador-", "cambio:", "revision:", "tam"],
+      "reason": "These exact earlier command, record-patch and cached-video-check names are read only for storage migration compatibility."
+    },
+    {
+      "path": "js/storage/finder-cache.js",
+      "kinds": ["string"],
+      "values": ["pajaritos-buscadores"],
+      "reason": "The finder cache of v108 and earlier: startup moves its entries and deletes it, and finder lookups read it until then."
+    },
+    {
+      "path": "index.html",
+      "kinds": ["string"],
+      "values": ["Conectado. Abriendo la cámara…", "Abriendo la cámara…"],
+      "reason": "First-paint strings generated from the Spanish locale. The first-watch test compares every translation against its source."
+    },
+    {
+      "path": "index.html",
+      "kinds": ["string"],
+      "values": ["pajaritos-reanudar"],
+      "reason": "The startup watchdog also reads the resume flag under the key the pages before v109 set before an update's reload, since the pre-paint module that renames it may be the one that failed to load."
+    },
+    {
+      "path": "locales/ja-birds.js",
+      "kinds": ["property"],
+      "values": ["Telespiza ultima"],
+      "reason": "The scientific name of the Nihoa Finch is the key to its Japanese common name."
+    },
+    {
+      "path": "licencias.html",
+      "kinds": ["string"],
+      "values": ["claro", "idioma", "oscuro", "tema"],
+      "reason": "The credits page reads these exact earlier setting and theme names through its compatibility alias tables."
+    },
+    {
+      "path": "sw.js",
+      "kinds": ["string"],
+      "values": ["pajaritos-archivos"],
+      "reason": "The shared cache of v108 and earlier: a version's install reuses its verified files until startup has moved them and deleted it."
+    },
+    {
+      "path": "**",
+      "kinds": ["filename", "string"],
+      "values": [
+        "/models/buscador/",
+        "licencias.html",
+        "licencias/Apache-2.0.txt",
+        "licencias/CC-BY-3.0.txt",
+        "licencias/CC-BY-4.0.txt",
+        "licencias/MIT-componentes.txt",
+        "licencias/AGPL-3.0.txt",
+        "licencias/CC-BY-NC-4.0.txt",
+        "licencias/Pajaritos.txt",
+        "licencias/onnxruntime-LICENSE.txt",
+        "licencias/onnxruntime-ThirdPartyNotices.txt",
+        "licencias/tflite-ThirdPartyNotices.txt",
+        "licencias/Literata-OFL.txt",
+        "licencias/msgpack.txt",
+        "licencias/gotext-LICENSE.txt",
+        "models/aves.json",
+        "models/aves.tflite",
+        "models/birds_ar.LICENSE.txt",
+        "models/buscador/",
+        "models/buscador/deim-n-480-afinado-q150.LICENSE.txt",
+        "models/buscador/deim-n-480-afinado-q150.onnx",
+        "models/buscador/deim-n-480-afinado.LICENSE.txt",
+        "models/buscador/deim-n-480-afinado.onnx",
+        "models/buscador/deim-n-480.onnx",
+        "models/buscador/deim-s-480.onnx",
+        "models/buscador/dfine-m-o365-480.onnx.parte-a",
+        "models/buscador/dfine-m-o365-480.onnx.parte-b",
+        "models/buscadores.json",
+        "models/coco/round34/group1-shard1of5",
+        "models/coco/round34/group1-shard2of5",
+        "models/coco/round34/group1-shard3of5",
+        "models/coco/round34/group1-shard4of5",
+        "models/coco/round34/group1-shard5of5",
+        "models/coco/round34/model.json",
+        "models/tamanos.json"
+      ],
+      "reason": "Installed phones and their offline/shared caches fetch these published model/license URLs; model parts and catalog metadata retain their byte identities."
+    },
+    {
+      "path": "js/finder/built-in-finder.js",
+      "kinds": ["string"],
+      "values": ["Rápido"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "js/finder/finder.js",
+      "kinds": ["string"],
+      "values": ["Afinado", "Rápido"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "js/screens/device-check.js",
+      "kinds": ["string"],
+      "values": ["Rápido"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "js/i18n/format.js",
+      "kinds": ["string"],
+      "values": ["Pájaro", "Sin identificar"],
+      "reason": "The species check recognizes the exact names saved in visits by earlier versions."
+    },
+    {
+      "path": "js/multivista/disconnect.js",
+      "kinds": ["identifier"],
+      "values": ["fitName"],
+      "reason": "The resize callback checks whether the computer name fits its button."
+    },
+    {
+      "path": "js/shell/install-hint.js",
+      "kinds": ["string"],
+      "values": ["accepted"],
+      "reason": "The browser returns this exact outcome when the user accepts its installation prompt."
+    },
+    {
+      "path": "js/visits/visit-info.js",
+      "kinds": ["string"],
+      "values": [" aves", "Pájaro", "Sin identificar"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "js/protocol/multivista.js",
+      "kinds": ["string"],
+      "values": ["Aparato"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "licencias.html",
+      "kinds": ["string"],
+      "values": ["Créditos y licencias · Pajaritos"],
+      "reason": "These exact species, finder, device or page-title labels are human display/data identities, including names present in earlier stored visits."
+    },
+    {
+      "path": "js/screens/reel-dialog.js",
+      "kinds": ["string"],
+      "values": ["resumen_", "todo", "visitas"],
+      "reason": "These words form the visible downloaded summary filename; downloaded names stay in the existing Spanish format."
+    },
+    {
+      "path": "tools/*",
+      "kinds": ["identifier"],
+      "words": [
+        "accepted",
+        "arg",
+        "bin",
+        "bt",
+        "buf",
+        "cfg",
+        "ctx",
+        "dest",
+        "ent",
+        "ext",
+        "folded",
+        "im",
+        "ip",
+        "lg",
+        "md",
+        "need",
+        "req",
+        "sp",
+        "st",
+        "sub",
+        "ua",
+        "vals"
+      ],
+      "reason": "English words and abbreviations of the dataset, training and machine scripts: bt BirdTrace, sp species, st state, md metadata, im image, lg logits, ent a Wikidata entity, bin the binomial of a trinomial label, ua user agent, ip an address."
+    },
+    {
+      "path": "tools/check_app/**",
+      "kinds": ["property"],
+      "words": ["loc"],
+      "reason": "acorn's node location property."
+    },
+    {
+      "path": "docs/RELEASES.md",
+      "kinds": ["code"],
+      "values": ["buscador/deim-n-480-afinado-q150.onnx"],
+      "reason": "The release table maps the renamed asset to the exact finder path installed phones request."
+    },
+    {
+      "path": "docs/RELEASES.md",
+      "kinds": ["code"],
+      "words": ["aves", "vars"],
+      "reason": "The release guide quotes the published base model filename and Wrangler's variables filename."
+    },
+    {
+      "path": "tools/check_texts.mjs",
+      "kinds": ["property"],
+      "words": ["loc"],
+      "reason": "acorn's node location property."
+    },
+    {
+      "path": "tools/check_app/rules/models_complete.mjs",
+      "kinds": ["property"],
+      "values": ["lista", "partes"],
+      "reason": "The finder catalog models/buscadores.json keeps the field names installed phones read; it is byte-pinned like the app's other model catalogs."
+    },
+    {
+      "path": "tools/vendor/README.md",
+      "kinds": ["code"],
+      "values": ["oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw=="],
+      "reason": "The acorn package's published SHA-512 in base64: its letters are a digest."
+    },
+    {
+      "path": "docs/**",
+      "kinds": ["code"],
+      "words": ["licencias"],
+      "reason": "The credits page and its folder keep their published URLs (licencias.html, licencias/), which installed phones fetch."
+    },
+    {
+      "path": "docs/*.md",
+      "kinds": ["code"],
+      "values": [
+        "pajaritos-archivos",
+        "pajaritos-buscadores",
+        "pajaritos-reanudar",
+        "models/buscador/afinado-<hash>.onnx"
+      ],
+      "reason": "The names the pages before v109 stored: the shared and finder caches that startup moves and deletes, the resume flag the data migration renames, and a downloaded finder's cache request, which keeps the catalog file's id."
+    },
+    {
+      "path": "**",
+      "kinds": ["filename", "string", "property"],
+      "values": ["img/examples/red-crested-cardinal-445222630.webp", "welcome.redCrestedCardinal", "Sol Quipildor"],
+      "reason": "An English bird name and a photographer's name: «red» is the colour in Red-crested Cardinal and «Sol» is the creator's given name, not the Spanish words."
+    },
+    {
+      "path": "tests/**",
+      "words": [
+        "a1",
+        "accepted",
+        "arg",
+        "b0",
+        "b1",
+        "b64",
+        "bmax",
+        "cam",
+        "ch",
+        "ctx",
+        "dest",
+        "dx",
+        "dy",
+        "el",
+        "ev",
+        "ext",
+        "f1",
+        "f2",
+        "fit",
+        "folded",
+        "geom",
+        "i0",
+        "im",
+        "ip",
+        "ks",
+        "loc",
+        "mx",
+        "my",
+        "need",
+        "nmax",
+        "ns",
+        "pill",
+        "pl",
+        "qs",
+        "r2",
+        "sel",
+        "seq",
+        "share_batch",
+        "share_bytes",
+        "sp",
+        "st",
+        "sub",
+        "sx",
+        "sy",
+        "t1",
+        "t2",
+        "th",
+        "tm",
+        "tol",
+        "tx",
+        "ua",
+        "vals",
+        "vars",
+        "vid",
+        "vw",
+        "x0",
+        "y0"
+      ],
+      "reason": "English words and the short names test scripts use: ctx context, ns namespace, st state, el element, ev event, ua user agent, b64 base64, cam camera, vid video, sel selector, loc locator, qs query string, vals values, vars variables, dest destination, ext extension, im image, ip Internet Protocol, sp species, tol tolerance, geom geometry, seq sequence, and numbered or axis names (t1, f1, x0, dx, mx, nmax) for times, files, coordinates and limits."
+    },
+    {
+      "path": "tests/lib/page_starts.py",
+      "kinds": ["identifier"],
+      "values": ["guardado", "distancia", "especie"],
+      "reason": "These keyword arguments populate the original persisted visit fields that older app versions wrote and storage migration reads."
+    },
+    {
+      "path": "tests/lib/recording_home_server.py",
+      "kinds": ["identifier"],
+      "values": ["SOL_SOCKET"],
+      "reason": "Python's socket module names the socket option level SOL_SOCKET."
+    },
+    {
+      "path": "tests/lib/network_faults.py",
+      "kinds": ["identifier"],
+      "values": ["SOL_SOCKET"],
+      "reason": "Python's socket module names the socket option level SOL_SOCKET."
+    },
+    {
+      "path": "tests/lib/seeded_day_of_visits.js",
+      "kinds": ["property"],
+      "values": [
+        "seguro",
+        "fecha",
+        "especie",
+        "otras",
+        "fotoNombre",
+        "guardado",
+        "distancia",
+        "maxAves",
+        "dudosa",
+        "limpio",
+        "revisada",
+        "contada",
+        "fotos",
+        "especies",
+        "aves"
+      ],
+      "reason": "These original persisted visit and species fields are written as older app versions stored them and storage migration reads them."
+    },
+    {
+      "path": "tests/lib/seeded_day_of_visits.js",
+      "kinds": ["string"],
+      "values": ["carpeta", "descarga", "compartido"],
+      "reason": "These original persisted save-state values exercise the storage format written by earlier app versions."
+    },
+    {
+      "path": "tests/lib/seeded_day_of_visits.js",
+      "kinds": ["string"],
+      "values": ["Calandria grande"],
+      "reason": "The species fixture retains its Spanish display name."
+    },
+    {
+      "path": "tests/lib/seeded_profile.js",
+      "kinds": ["property"],
+      "values": ["foto"],
+      "reason": "The original persisted photo field is populated as earlier app versions stored it."
+    },
+    {
+      "path": "tests/lib/fit_probe.js",
+      "kinds": ["string"],
+      "values": ["header button, header h1, header .marca, #help"],
+      "reason": "The layout probe also addresses the original header brand selector when checking earlier app versions."
+    },
+    {
+      "path": "tests/unit/phone_countdown_check.py",
+      "kinds": ["identifier"],
+      "values": ["anotar_camara"],
+      "reason": "The original Python phone report handler must accept the same optional camera countdown as the Go server."
+    },
+    {
+      "path": "tests/unit/data_migration.test.mjs",
+      "kinds": ["property", "string"],
+      "values": ["fecha", "guardado", "cambio:2", "cambio:1", "descarga", "carpeta", "revision:9", "tam", "multivista-tuvo"],
+      "reason": "These original folder, visit, save state and video check keys are inputs to storage migration."
+    },
+    {
+      "path": "tests/unit/stored_visits_read.test.mjs",
+      "kinds": ["property", "string"],
+      "values": ["fecha", "carpeta"],
+      "reason": "An original visit field and folder key that the visit reader must report as values still to migrate."
+    },
+    {
+      "path": "tests/unit/check_app.test.mjs",
+      "kinds": ["property"],
+      "values": ["lista", "partes"],
+      "reason": "The gate fixture uses the finder catalog fields that installed phones read."
+    },
+    {
+      "path": "tests/unit/check_app.test.mjs",
+      "kinds": ["property", "string"],
+      "values": [
+        "models/buscador/small.onnx.parte-a",
+        "models/buscador/small.onnx.parte-b",
+        "models/aves.json",
+        "models/aves.tflite",
+        "models/buscadores.json",
+        "[\"models/buscadores.json\", ",
+        "[\"models/tamanos.json\", "
+      ],
+      "reason": "The gate fixtures retain the published model URL structure and exact service-worker entries for those URLs."
+    },
+    {
+      "path": "tests/unit/finder_cache_update.test.mjs",
+      "kinds": ["property", "string"],
+      "values": ["lista", "../../app/models/buscadores.json", "afinado"],
+      "reason": "The finder cache test reads the published catalog's original list field and finder id to preserve installed cache request identities."
+    },
+    {
+      "path": "tests/unit/finder_threshold.test.mjs",
+      "kinds": ["property", "string"],
+      "values": ["lista", "umbralAve", "../../app/models/buscadores.json", "afinado"],
+      "reason": "The finder threshold test reads the existing catalog fields and finder id used by the app."
+    },
+    {
+      "path": "tests/unit/screen_wording.test.mjs",
+      "kinds": ["property"],
+      "values": ["lista", "nombre", "detalle"],
+      "reason": "The wording test reads the finder catalog's original fields for its displayed names and descriptions."
+    },
+    {
+      "path": "tests/unit/joining.test.mjs",
+      "kinds": ["string"],
+      "values": [
+        "k3xbq2m7c4v5.pajaritos.casa",
+        "pajaritos.casa",
+        "www.pajaritos.casa",
+        "k3xbq2m7c4v51.pajaritos.casa",
+        "k3xbq2m7c4v8.pajaritos.casa"
+      ],
+      "reason": "The join-link fixtures exercise valid and invalid subdomains of the home name the web client accepts."
+    },
+    {
+      "path": "tests/unit/public_site.test.mjs",
+      "kinds": ["string"],
+      "words": ["casa"],
+      "reason": "Synthetic origins exercise the domain used by home servers."
+    },
+    {
+      "path": "tests/unit/joining.test.mjs",
+      "kinds": ["string"],
+      "values": [
+        "#h=k3xbq2m7c4v5&i=inv1.s3cret&k=pin&a=192.168.1.37&w=Casa%20P%C3%A9rez",
+        "Casa Pérez",
+        "#a=192.168.1.37&w=Casa",
+        "#i=inv1.s3cret&w=Casa",
+        "Casa",
+        "<html>Solo para la red de la casa</html>"
+      ],
+      "reason": "The join-link fixtures retain Spanish display names and the home-network page text that the test asserts."
+    },
+    {
+      "path": "tests/fixtures/profiles/README.md",
+      "kinds": ["code"],
+      "values": ["models/buscador/buscadores.json", "afinado", "liviano"],
+      "reason": "The profile fixture guide quotes the catalog path and finder ids used by earlier app versions."
+    },
+    {
+      "path": "tests/unit/check_spanish.test.mjs",
+      "kinds": ["string"],
+      "values": ["parar", "const parar = true;", "`parar`"],
+      "reason": "The checker regression fixtures deliberately contain a Spanish identifier to prove that repository scanning reports it."
+    },
+    {
+      "path": "tests/unit/bird_marker.test.mjs",
+      "kinds": ["string"],
+      "values": ["persona", "Persona"],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "tests/unit/migration_progress.test.mjs",
+      "kinds": ["string"],
+      "values": ["Preparando tus visitas para esta versión… 0 de 3", "Preparando tus visitas para esta versión… 3 de 3"],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "tests/unit/screen_wording.test.mjs",
+      "kinds": ["string"],
+      "values": [
+        "¿Qué pájaro es?",
+        "Un Pájaro campana en el patio",
+        "Pájaro campana",
+        "the Spanish messages never say «pájaro»",
+        "the credits page, the manifest and the finder catalog never say «pájaro»"
+      ],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "**",
+      "kinds": ["string", "property"],
+      "values": ["app/licencias/Apache-2.0.txt", "app/licencias/CC-BY-NC-4.0.txt", "app/licencias/Pajaritos.txt"],
+      "reason": "Release tools and tests refer to the licence files by their published paths."
+    },
+    {
+      "path": "tools/check_wording.mjs",
+      "kinds": ["string"],
+      "values": ["app/licencias.html"],
+      "reason": "The wording check reads the credits page by its published file name."
+    },
+    {
+      "path": "tests/unit/check_wording.test.mjs",
+      "kinds": ["string"],
+      "values": [
+        "Según el desarrollador, anda bien.",
+        "Llegó un pájaro al comedero.",
+        "Reconoce más de mil aves de Argentina.",
+        "Lo hago para mi comedero.",
+        "Afinado (prueba)",
+        "Nuevo buscador, ronda 3."
+      ],
+      "reason": "The wording test plants these exact Spanish lines of public text as display data."
+    },
+    {
+      "path": "tests/unit/screen_word.mjs",
+      "kinds": ["string"],
+      "values": ["}pájaro.{0,"],
+      "reason": "The shared wording guard searches for the Spanish word it forbids on screen."
+    },
+    {
+      "path": "tests/unit/shot_marks.test.mjs",
+      "kinds": ["string"],
+      "values": ["mirando", "persona 80 %", "persona"],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "tests/unit/species_checklist.test.mjs",
+      "kinds": ["string"],
+      "values": ["Remolinera chica", "Sin identificar", "  Ñacurutú  Grande ", "nacurutu grande"],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "tests/unit/visit_track.test.mjs",
+      "kinds": ["string"],
+      "values": ["Sin identificar", "Llegó"],
+      "reason": "These exact Spanish screen labels, species names and wording samples are asserted as display data."
+    },
+    {
+      "path": "tests/unit/screen_wording.test.mjs",
+      "kinds": ["string"],
+      "values": ["licencias.html: ", "buscadores.json: "],
+      "reason": "The wording test reports the published license-page and finder-catalog filenames beside its findings."
+    },
+    {
+      "path": "tests/fixtures/cover/still_speck_visit.json",
+      "kinds": ["string"],
+      "values": [
+        "The looks of one recorded visit, from the phone's own log lines: a speck on the floor, scored 33-47 % by the «Rápido» finder, started the visit and kept the look region on itself for 27 s, until the phone learned it as a still spot. A sparrow walked by at the left of the picture, outside every look. The visit's photo showed the speck."
+      ],
+      "reason": "The fixture description quotes the original Spanish finder label from the recorded log data."
+    },
+    {
+      "path": "tests/unit/offline_worker.test.mjs",
+      "kinds": ["string"],
+      "values": ["models/buscador/synthetic.onnx"],
+      "reason": "The synthetic finder uses the stored model folder that installed phones read from the shared cache."
+    },
+    {
+      "path": "docs/TESTING.md",
+      "kinds": ["code"],
+      "values": ["e2e/fit_check.py"],
+      "reason": "Fit is the English word in the layout check filename."
+    },
+    {
+      "path": "js/multivista/connection-modes.js",
+      "kinds": ["property", "string"],
+      "words": ["casa"],
+      "reason": "casa names the paid build's connection mode after its domain, pajaritos.casa, as the engine's build tag casa does; the file holds that domain's join page."
+    },
+    {
+      "path": "js/multivista/join-code.js",
+      "kinds": ["property"],
+      "words": ["casa"],
+      "reason": "It reads the join page of the paid build's casa connection mode, named after its domain pajaritos.casa."
+    },
+    {
+      "path": "js/core/env.js",
+      "kinds": ["property"],
+      "words": ["casa"],
+      "reason": "It reads the host of the paid build's casa connection mode, named after its domain pajaritos.casa."
+    },
+    {
+      "path": "tests/unit/connection_modes.test.mjs",
+      "kinds": ["identifier", "string"],
+      "words": ["casa"],
+      "reason": "The connection modes test names the paid build's casa mode and its pajaritos.casa host names."
+    },
+    {
+      "path": "tests/fixtures/direct_join_links.json",
+      "kinds": ["string"],
+      "words": ["bv", "eh", "casa"],
+      "reason": "The join-link fixtures hold base64url digests, whose letters form chance words, a Spanish Wi-Fi name and the casa link."
+    },
+    {
+      "path": "tests/fixtures/qr_codes.json",
+      "kinds": ["string"],
+      "words": ["bv", "eh", "casa", "ñandú"],
+      "reason": "The QR fixture holds join links, whose base64url digests form chance words, one of them the casa link, and a text of accented letters."
+    },
+    {
+      "path": "tests/unit/join_code.test.mjs",
+      "kinds": ["identifier", "string"],
+      "words": ["casa"],
+      "reason": "The scanned codes' test names the casa connection mode's join page and the pajaritos.casa addresses."
+    },
+    {
+      "path": "tests/unit/qr_reader.test.mjs",
+      "kinds": ["property"],
+      "values": ["sin"],
+      "reason": "Math.sin, which turns the test's pictures."
+    },
+    {
+      "path": "js/ui/qr-svg.js",
+      "kinds": ["property"],
+      "values": ["createElementNS"],
+      "reason": "The DOM's own method that makes the QR code's SVG elements."
+    },
+    {
+      "path": "tools/build_multivista_page.mjs",
+      "kinds": ["string"],
+      "values": ["__VER_ID__", "\"/licencias.html\"", "\"../licencias.html\""],
+      "reason": "The viewer's page marks its version with __VER_ID__, as the engine reads it, and links the app's credits page, licencias.html."
+    },
+    {
+      "path": "tests/unit/multivista_page.test.mjs",
+      "kinds": ["string"],
+      "values": ["__VER_ID__", "_art/arco-cordoba.webp", "Solo para la red de la casa"],
+      "reason": "The test names the viewer's version mark, one of its artwork files, and the engine's own refusal for addresses outside the home network."
+    },
+    {
+      "path": "multivista/_art/**",
+      "kinds": ["filename"],
+      "words": ["alto", "arco", "cerca", "dia", "estrella", "icono", "lejos", "luna", "medio", "noche", "nube", "piedra", "poste", "sierra", "visitas"],
+      "reason": "Multivista's artwork on the public site keeps the file names the viewer's page asks for, as tools/multivista/viewer/art names them."
+    },
+    {
+      "path": "multivista/js/paired-phones-panel.js",
+      "kinds": [
+        "identifier"
+      ],
+      "values": [
+        "revision"
+      ],
+      "reason": "English revision is the request revision that rejects stale replies; pill is the existing capsule CSS class. Both happen to match the Spanish lexicon."
+    },
+    {
+      "path": "multivista/js/paired-phones-panel.js",
+      "kinds": [
+        "string"
+      ],
+      "values": [
+        "pill"
+      ],
+      "reason": "English revision is the request revision that rejects stale replies; pill is the existing capsule CSS class. Both happen to match the Spanish lexicon."
+    },
+    {
+      "path": "tests/unit/computer_access_controls.test.mjs",
+      "kinds": [
+        "string"
+      ],
+      "values": [
+        "Permitir siempre"
+      ],
+      "reason": "This exact Spanish expectation verifies the real translated permanent-approval button."
+    },
+    {
+      "path": "tests/unit/device_key.test.mjs",
+      "kinds": [
+        "string"
+      ],
+      "values": [
+        "k3xbq2m7c4v5.pajaritos.casa"
+      ],
+      "reason": "This private-host fixture uses the existing pajaritos.casa DNS boundary; the local test variable and description remain English."
+    },
+    {
+      "path": "tests/unit/confirmation_finder_idle.test.mjs",
+      "words": [
+        "afinado"
+      ],
+      "reason": "The fixtures name the fine-tuned finder by its catalog name and match its log line."
+    }
+  ]
+}

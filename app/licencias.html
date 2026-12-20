@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff8ec" />
+    <title>Créditos y licencias · Pajaritos</title>
+    <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+    <script id="initial-theme">
+      {
+        const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+        // Installed pages keep these original settings fields and theme values.
+        const legacySettingFields = { theme: "tema" };
+        const legacyThemeValues = new Map([
+          ["claro", "light"],
+          ["oscuro", "dark"],
+        ]);
+        function applyTheme() {
+          let theme = "auto";
+          try {
+            const settings = JSON.parse(localStorage.getItem("pajaritos") || "{}");
+            const savedTheme = settings && settings[legacySettingFields.theme];
+            if (legacyThemeValues.has(savedTheme)) theme = legacyThemeValues.get(savedTheme);
+          } catch (error) {}
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === "dark" || (theme === "auto" && systemTheme.matches) ? "#0d0d0d" : "#fff8ec";
+        }
+        applyTheme();
+        systemTheme.addEventListener("change", applyTheme);
+        window.addEventListener("storage", (event) => {
+          if (event.key === "pajaritos" || event.key === null) {
+            applyTheme();
+          }
+        });
+      }
+    </script>
+    <script type="module">
+      import { localeTag, preferredLanguage } from "./js/i18n/locale.js";
+      import credits from "./locales/ja-credits.js";
+
+      for (const node of document.querySelectorAll("[data-credit]")) node.textContent = credits[node.dataset.credit];
+      // Keep the full third-party notices in one place, including the component names as published.
+      const original = document.getElementById("original-notices");
+      for (const section of document.querySelectorAll("main.en > h2, main.en > ul")) {
+        original.append(section.cloneNode(true));
+      }
+      function applyLanguage() {
+        let saved;
+        try {
+          const current = JSON.parse(localStorage.getItem("pajaritos-settings") || "{}");
+          saved = current.language ?? JSON.parse(localStorage.getItem("pajaritos") || "{}")["idioma"];
+        } catch (error) {}
+        const language = preferredLanguage(saved, navigator.language);
+        document.documentElement.lang = localeTag(language);
+        document.title = document.querySelector("main." + language + " h1").textContent + " · Pajaritos";
+      }
+      applyLanguage();
+      addEventListener("storage", (event) => {
+        if (event.key === "pajaritos-settings" || event.key === "pajaritos" || event.key === null) applyLanguage();
+      });
+    </script>
+    <style>
+      :root {
+        --bg: #fff8ec;
+        --panel: #fff;
+        --ink: #23402f;
+        --mut: #556358;
+        --line: #eadfc8;
+        --ok: #237a46;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0d0d0d;
+        --panel: #1b1b1b;
+        --ink: #f3f2ee;
+        --mut: #c0c0c0;
+        --line: #3a3a3a;
+        --ok: #8fd19e;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0d0d0d;
+          --panel: #1b1b1b;
+          --ink: #f3f2ee;
+          --mut: #c0c0c0;
+          --line: #3a3a3a;
+          --ok: #8fd19e;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 8px 0 4px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 28px 0 8px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      a {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--ok);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-decoration: none;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      li {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 14px;
+      }
+      #original-notices,
+      main.ja summary {
+        margin-top: 16px;
+      }
+      main.ja summary {
+        min-height: 44px;
+        cursor: pointer;
+      }
+      html:not([lang^="en"]) main.en,
+      html:not([lang^="ja"]) main.ja,
+      html:not([lang^="es"]) main.es {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="es">
+      <a class="back-link" href="./">← Volver a Pajaritos</a>
+      <h1>Créditos y licencias</h1>
+      <p>
+        © 2026 Misael Zapata. El código de la app usa la licencia
+        <a href="licencias/AGPL-3.0.txt">AGPL-3.0</a> y sus modelos propios,
+        <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a>. El nombre, el logo y los dibujos no son libres
+        (<a href="licencias/Pajaritos.txt">más</a>).
+      </p>
+
+      <h2>Bibliotecas</h2>
+      <ul>
+        <li>@msgpack/msgpack 3.1.3 · The MessagePack Community · <a href="licencias/msgpack.txt">ISC</a></li>
+        <li>TensorFlow.js 4.22.0 · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          core-js, regenerator-runtime y seedrandom, dentro de TensorFlow.js · Denis Pushkarev, Facebook, Inc. y David
+          Bau · <a href="licencias/MIT-componentes.txt">MIT</a>
+        </li>
+        <li>COCO-SSD 2.2.3, modificado · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          TensorFlow.js TFLite 0.0.1-alpha.10, modificado · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a> ·
+          <a href="licencias/tflite-ThirdPartyNotices.txt">avisos de terceros</a>
+        </li>
+        <li>
+          ONNX Runtime Web 1.18.0 · Microsoft Corporation · <a href="licencias/onnxruntime-LICENSE.txt">MIT</a> ·
+          <a href="licencias/onnxruntime-ThirdPartyNotices.txt">avisos de terceros</a>
+        </li>
+        <li>
+          gotext 1.7.2 (en Multivista) · Leonel Quinteros, Jonas Obrist, DeineAgentur UG ·
+          <a href="licencias/gotext-LICENSE.txt">MIT · BSD-3-Clause</a>
+        </li>
+      </ul>
+
+      <h2>Modelos y datos</h2>
+      <ul>
+        <li>
+          COCO-SSD lite_mobilenet_v2, base de «Rápido» · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a>
+        </li>
+        <li>
+          DEIM-D-FINE-N y DEIM-D-FINE-S · Shihua Huang y colaboradores, Intellindust ·
+          <a href="licencias/Apache-2.0.txt">Apache 2.0</a>
+        </li>
+        <li>D-FINE-M · Yansong Peng y colaboradores · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>Google AIY Birds V1 · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>EfficientNet-B0 de timm · Ross Wightman · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          AVONET, adaptado para los tamaños de las especies · Tobias, J. A. et al. (2022) ·
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.6084/m9.figshare.16586228">datos</a>
+        </li>
+        <li>Nombres comunes y observaciones por región · iNaturalist</li>
+        <li>
+          <span data-credit="sourceEs"></span> · Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer"
+            >IOC World Bird List 15.2</a
+          >
+          ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
+        <li>Zonas horarias por país · IANA tzdb · dominio público</li>
+        <li>
+          Fotos de referencia de las especies muy comunes · colaboradores de iNaturalist · CC0 1.0 o
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a>, cada una con su crédito debajo de la foto, achicadas y
+          convertidas a WebP
+        </li>
+        <li>
+          Aves de Argentina, Estados Unidos, Reino Unido e Irlanda y Japón, el buscador DEIM-N 480 ajustado y los pesos de «Rápido» · Pajaritos ·
+          <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a>
+        </li>
+      </ul>
+
+      <h2>Letras</h2>
+      <ul>
+        <li>
+          Literata 3.103, reducida a los caracteres que usa Multivista, para su estilo Diario · The Literata Project
+          Authors (TypeTogether) · <a href="licencias/Literata-OFL.txt">SIL Open Font License 1.1</a>
+        </li>
+      </ul>
+    </main>
+    <main class="en" lang="en">
+      <a class="back-link" href="./">← Back to Pajaritos</a>
+      <h1>Credits and licenses</h1>
+      <p>
+        © 2026 Misael Zapata. The app’s code is licensed under
+        <a href="licencias/AGPL-3.0.txt">AGPL-3.0</a> and its own models under
+        <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a>. The name, logo and drawings are not free
+        (<a href="licencias/Pajaritos.txt">more</a>).
+      </p>
+
+      <h2>Libraries</h2>
+      <ul>
+        <li>@msgpack/msgpack 3.1.3 · The MessagePack Community · <a href="licencias/msgpack.txt">ISC</a></li>
+        <li>TensorFlow.js 4.22.0 · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          core-js, regenerator-runtime and seedrandom, inside TensorFlow.js · Denis Pushkarev, Facebook, Inc. and David
+          Bau · <a href="licencias/MIT-componentes.txt">MIT</a>
+        </li>
+        <li>COCO-SSD 2.2.3, modified · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          TensorFlow.js TFLite 0.0.1-alpha.10, modified · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a> ·
+          <a href="licencias/tflite-ThirdPartyNotices.txt">third-party notices</a>
+        </li>
+        <li>
+          ONNX Runtime Web 1.18.0 · Microsoft Corporation · <a href="licencias/onnxruntime-LICENSE.txt">MIT</a> ·
+          <a href="licencias/onnxruntime-ThirdPartyNotices.txt">third-party notices</a>
+        </li>
+        <li>
+          gotext 1.7.2 (in Multivista) · Leonel Quinteros, Jonas Obrist, DeineAgentur UG ·
+          <a href="licencias/gotext-LICENSE.txt">MIT · BSD-3-Clause</a>
+        </li>
+      </ul>
+
+      <h2>Models and data</h2>
+      <ul>
+        <li>
+          COCO-SSD lite_mobilenet_v2, the base of the Fast bird finder · Google LLC ·
+          <a href="licencias/Apache-2.0.txt">Apache 2.0</a>
+        </li>
+        <li>
+          DEIM-D-FINE-N and DEIM-D-FINE-S · Shihua Huang and collaborators, Intellindust ·
+          <a href="licencias/Apache-2.0.txt">Apache 2.0</a>
+        </li>
+        <li>D-FINE-M · Yansong Peng and collaborators · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>Google AIY Birds V1 · Google LLC · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>EfficientNet-B0 from timm · Ross Wightman · <a href="licencias/Apache-2.0.txt">Apache 2.0</a></li>
+        <li>
+          AVONET, adapted for the species' sizes · Tobias, J. A. et al. (2022) ·
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.6084/m9.figshare.16586228">data</a>
+        </li>
+        <li>Common names and regional observations · iNaturalist</li>
+        <li>
+          <span data-credit="sourceEn"></span> · Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer"
+            >IOC World Bird List 15.2</a
+          >
+          ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
+        <li>Time zones by country · IANA tzdb · public domain</li>
+        <li>
+          Reference photos of the very common species · iNaturalist contributors · CC0 1.0 or
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a>, each credited under its photo, resized and converted to WebP
+        </li>
+        <li>
+          Birds of Argentina, the United States, the United Kingdom and Ireland, and Japan, the fine-tuned DEIM-N 480 finder and the Fast finder’s weights · Pajaritos ·
+          <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a>
+        </li>
+      </ul>
+
+      <h2>Fonts</h2>
+      <ul>
+        <li>
+          Literata 3.103, cut down to the characters Multivista uses, for its Diario style · The Literata Project
+          Authors (TypeTogether) · <a href="licencias/Literata-OFL.txt">SIL Open Font License 1.1</a>
+        </li>
+      </ul>
+    </main>
+    <main class="ja" lang="ja">
+      <a class="back-link" href="./" data-credit="back"></a>
+      <h1 data-credit="title"></h1>
+      <p>© 2026 Misael Zapata</p>
+      <h2 data-credit="terms"></h2>
+      <ul>
+        <li><span data-credit="program"></span> · <a href="licencias/AGPL-3.0.txt">AGPL-3.0</a></li>
+        <li><span data-credit="birds"></span> <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a></li>
+        <li><span data-credit="brand"></span> <a href="licencias/Pajaritos.txt" data-credit="readMore"></a></li>
+      </ul>
+      <h2 data-credit="sources"></h2>
+      <ul>
+        <li>
+          <span data-credit="names"></span> Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer">IOC World Bird List</a> ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
+        <li>
+          <a href="https://ornithology.jp/checklist.html" rel="noreferrer" data-credit="checklist"></a> ·
+          <a href="https://doi.org/10.3838/jjo.73.253" rel="noreferrer" data-credit="houseMartins"></a> ·
+          <a href="https://doi.org/10.3312/jyio.55.137" rel="noreferrer" data-credit="geese"></a>
+        </li>
+        <li><a href="https://www.wikidata.org/wiki/Wikidata:Licensing" rel="noreferrer">Wikidata</a> · CC0 1.0</li>
+        <li><span data-credit="observations"></span> · iNaturalist</li>
+        <li><span data-credit="photos"></span> CC0 1.0 · <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a></li>
+        <li>
+          <span data-credit="lengths"></span> Tobias, J. A. et al. (2022) ·
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.6084/m9.figshare.16586228" rel="noreferrer" data-credit="original"></a>
+        </li>
+      </ul>
+      <details>
+        <summary data-credit="all"></summary>
+        <div id="original-notices" lang="en"></div>
+      </details>
+    </main>
+  </body>
+</html>

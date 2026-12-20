@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit that would record private material: tools/check_private.mjs says what it looks for.
+# Turn it on once per clone: git config core.hooksPath .githooks
+exec node "$(git rev-parse --show-toplevel)/tools/check_private.mjs" --staged
