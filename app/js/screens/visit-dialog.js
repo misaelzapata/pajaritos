@@ -10,6 +10,7 @@ import { formatTime, wireClockTime } from "../i18n/format.js";
 import { closeDialog, openDialog } from "../ui/dialogs.js";
 import { storedBlobs, visits } from "../storage/visit-store.js";
 import { visitLabel, visitSpeciesNames } from "../visits/visit-info.js";
+import { nameLengthClass } from "../ui/name-line.js";
 import { visitRunHeading } from "../visits/visit-run.js";
 import {
   fetchVideoFromMultivista,
@@ -47,7 +48,9 @@ export function openVisitDialog(visit, history = []) {
   $("visit-video").load();
   updateVisitSound();
   const label = visitLabel(visit);
-  $("visit-title").textContent = label + (visit.maxBirds > 1 ? t("visits.birds", { n: visit.maxBirds }) : "");
+  const title = $("visit-title");
+  title.textContent = label + (visit.maxBirds > 1 ? t("visits.birds", { n: visit.maxBirds }) : "");
+  title.className = nameLengthClass(title.textContent);
   const named = visit.personSpecies || (visit.species?.sure && visit.species);
   $("visit-latin").textContent = named?.sci || "";
   $("visit-time-caption").textContent = formatTime(visit.recordedAt);

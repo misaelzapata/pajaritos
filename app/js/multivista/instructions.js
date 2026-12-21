@@ -26,6 +26,7 @@ import { setVisitConfirmation } from "../photos/photo-recheck.js";
 import { renderLiveNotice } from "./live-view.js";
 import { renderIgnoredSpots } from "../screens/settings-panel.js";
 import { updateOnCommand } from "../shell/update.js";
+import { applyTuning } from "../watch/watch-numbers.js";
 function runCommands(commands) {
   let completedCommands = {};
   try {
@@ -84,6 +85,8 @@ async function applyInstructions() {
     if (!IS_MULTIVISTA) return;
     let hasChanges = false;
     runCommands(instructions.commands || {});
+    // The engines pass the phone's own entry through whole, so a debug tuning rides along with the commands.
+    applyTuning(instructions.commands?.tuning);
     const instructionsGuardOffUntil = +instructions.guardOffUntil || 0;
     if (instructionsGuardOffUntil !== guardOffUntil) {
       setGuardOffUntil(instructionsGuardOffUntil);

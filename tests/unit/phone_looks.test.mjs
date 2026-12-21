@@ -226,14 +226,14 @@ test("an active guard never enters the dark pause and never slows a movement che
   for (const ms of [21250, 22250, 23250, 24250]) assert.equal(await step(ms, moving), ms);
 });
 
-test("recording keeps the normal two-look interval even in sustained darkness", async (t) => {
+test("recording keeps its two-second iPhone interval even in sustained darkness", async (t) => {
   const start = night + 2 * 3600000;
   const step = await watch(t, "iPhone", start, { ratio: 0, dark: true });
   document.getElementById("setting-postroll-seconds").value = "60";
   track.noteLastSeenAt();
   activity.setRecording(true);
   t.after(() => activity.setRecording(false));
-  for (let ms = 0; ms <= 21000; ms += 250) assert.equal(await step(ms), Math.floor(ms / 1750) * 1750);
+  for (let ms = 0; ms <= 21000; ms += 250) assert.equal(await step(ms), Math.floor(ms / 2250) * 2250);
   assert.equal(globalThis.standbyAt - start, 21000);
 });
 
@@ -346,7 +346,7 @@ test("a pending privacy check owns the first local opportunity", async (t) => {
 });
 
 test("new local motion during recording still waits for the finder budget", async (t) => {
-  const step = await watch(t, "iPhone", night + 17 * 3600000, { ratio: 0 });
+  const step = await watch(t, "Android", night + 17 * 3600000, { ratio: 0 });
   document.getElementById("setting-postroll-seconds").value = "60";
   track.noteLastSeenAt();
   activity.setRecording(true);
@@ -357,6 +357,21 @@ test("new local motion during recording still waits for the finder budget", asyn
   finish();
   assert.equal(await step(1750, moving), 0);
   assert.equal(await step(1900, moving), 1900);
+});
+
+test("new local motion during an iPhone recording waits for the two-second pace", async (t) => {
+  const step = await watch(t, "iPhone", night + 17 * 3600000, { ratio: 0 });
+  document.getElementById("setting-postroll-seconds").value = "60";
+  track.noteLastSeenAt();
+  activity.setRecording(true);
+  t.after(() => activity.setRecording(false));
+  await step(0);
+  const finish = currentFinderDuty().start();
+  await step(950);
+  finish();
+  assert.equal(await step(1750, moving), 0);
+  assert.equal(await step(1900, moving), 0);
+  assert.equal(await step(2250, moving), 2250);
 });
 
 test("an advanced crop covers motion across a block boundary without changing its scale", async (t) => {

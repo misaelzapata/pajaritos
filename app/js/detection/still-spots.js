@@ -1,9 +1,9 @@
 // Stationary detections and background checks.
 import { overlap } from "../core/geometry.js";
 import { log } from "../core/log.js";
-import { motionInBox } from "../motion/motion.js";
+import { changedShareIn, motionInBox } from "../motion/motion.js";
 import { frameHeight, frameWidth } from "../camera/frame.js";
-import { hasQuickBoxMovement, isWithinStillBox } from "./never-moved.js";
+import { aroundBox, hasQuickBoxMovement, isQuietLook, isWithinStillBox } from "./never-moved.js";
 const STILL_AFTER_MS = 30000;
 // Retain timed boxes long enough to recognize intermittent faint detections. Their scores can cross the finder
 // threshold between looks; forgetting them too soon restarts the timer indefinitely. Motion in their cells resets
@@ -63,8 +63,16 @@ export function checkStillBird(candidateBox) {
 export function addStillSpot(box, sinceAt = Date.now(), { geometric = false } = {}) {
   stillSpots = [
     ...stillSpots.slice(1 - STILL_SPOTS_KEPT),
-    { x: box.x, y: box.y, w: box.w, h: box.h, sinceAt, geometric },
+    { x: box.x, y: box.y, w: box.w, h: box.h, sinceAt, checkedAt: sinceAt, geometric },
   ];
+}
+// A quiet spot is looked at again only when its surroundings change the way a bird changes them, with the measure
+// that judges a visit still: a few flickering cells of plants showing through a still twig must not release the spot
+// and let the twig start the same visit again. Each check measures the change since the previous one.
+function hasBirdSizedMotion(spot) {
+  const changedShare = changedShareIn(aroundBox(spot), spot.checkedAt);
+  spot.checkedAt = Date.now();
+  return !isQuietLook(changedShare);
 }
 // Geometric spots follow slow weak drift, such as a shadow, without letting changed pixels re-enable them. Only
 // current raw detections can release them: a strong bird immediately, or two independent moved/posture looks.
@@ -102,11 +110,10 @@ function keepGeometricSpot(spot, boxes) {
   Object.assign(spot, { x: box.x, y: box.y, w: box.w, h: box.h });
   return true;
 }
-// Quiet-picture spots retain their pixel-motion release. Learned geometric spots need current bird evidence.
+// Quiet spots yield to bird-sized motion around them. Learned geometric spots need current bird evidence.
 export function checkStillSpots(boxes = []) {
   stillSpots = stillSpots.filter((stillSpot) => {
-    if (stillSpot.geometric ? keepGeometricSpot(stillSpot, boxes) : !motionInBox(stillSpot, stillSpot.sinceAt, 2))
-      return true;
+    if (stillSpot.geometric ? keepGeometricSpot(stillSpot, boxes) : !hasBirdSizedMotion(stillSpot)) return true;
     log(
       `something moved where a still "bird" was (${Math.round(stillSpot.x)},${Math.round(
         stillSpot.y,

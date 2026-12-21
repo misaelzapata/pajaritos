@@ -465,9 +465,8 @@ class Walk:
                 phoneTaps.lastPath = address.origin === location.origin ? address.pathname : null;
             }, true);
         }""")
-        # Only v149 used the earlier address, which the site redirects to the viewer.
-        self.tap("#more-multivista", """phoneTaps.lastPath === '/app/multivista/' ||
-            (document.documentElement.dataset.version === 'v149' && phoneTaps.lastPath === '/multivista/')""")
+        # Multivista's own address, beside the app's page at the site's root.
+        self.tap("#more-multivista", "phoneTaps.lastPath === '/multivista/'")
 
     def paired_update(self):
         self.connected()
@@ -702,6 +701,7 @@ class Walk:
             ("camera", "sharp-photos", "sharpPhotos", False),
             ("camera", "slow-motion", "slowMotion", False),
             ("advanced", "full-screen-while-watching", "fullScreenWhileWatching", True),
+            ("advanced", "near-miss-check", "nearMissCheck", True),
             ("privacy", "skip-pets", "skipPets", False),
             ("privacy", "check-at-end", "checkAtEnd", True),
             ("species", "argentina-only", "argentinaOnly", False),

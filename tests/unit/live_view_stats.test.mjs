@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../app/js/multivista/live-view.js', import.meta.url), 'utf8');
 
-async function fixture(t, id = 'viewer', { ios = false } = {}) {
+async function fixture(t, id = 'viewer') {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const messages = [], peers = [], limits = [];
   let samples = 0;
@@ -39,7 +39,7 @@ async function fixture(t, id = 'viewer', { ios = false } = {}) {
     }
   }
   const scope = vm.createContext({
-    IS_MULTIVISTA: true, IS_IOS: ios, window: { RTCPeerConnection: Peer }, RTCPeerConnection: Peer, deviceName: 'Test',
+    IS_MULTIVISTA: true, window: { RTCPeerConnection: Peer }, RTCPeerConnection: Peer, deviceName: 'Test',
     document: { visibilityState: 'visible' }, $: () => null, cameraIssue: false, cameraTrack: () => ({}),
     cameraStream: {}, frameWidth: () => 1280, frameHeight: () => 720, AbortController, setTimeout, clearTimeout,
     multivistaFetch: async () => ({ status: 200 }), readEngineReply: async () => ({ id, sdp: '' }),
@@ -141,13 +141,3 @@ for (const [id, maxBitrate, maxFramerate, shortSide] of [['ordinary', 1500000, 1
     assert.equal(f.limits.at(-1).scaleResolutionDownBy, 1);
   });
 }
-
-test('an iPhone sends a single viewer 360p, the same size as a split tile', async t => {
-  const f = await fixture(t, 'ordinary', { ios: true });
-  assert.deepEqual(f.limits.at(-1), {maxBitrate:1500000, maxFramerate:15, scaleResolutionDownBy:2});
-  const track = {getSettings: () => ({width:1920, height:1080})};
-  f.scope.cameraTrack = () => track;
-  f.scope.replaceLiveTrack();
-  await f.tick(0);
-  assert.equal(f.limits.at(-1).scaleResolutionDownBy, 3);
-});

@@ -106,7 +106,8 @@ test('the page shows the code it was given, a new one once a phone used it, and 
 test("the phones' code opens the public app beside Multivista, never Multivista itself or the protected copy",
   async (t) => {
     const fragment = COMPUTER.link.slice(links.app.length);
-    for (const page of ['/app/multivista/', '/app/multivista/index.html', '/_/dev/multivista/']) {
+    for (const [page, app] of [['/multivista/', '/'], ['/multivista/index.html', '/'], ['/_/dev/multivista/', '/'],
+      ['/app/multivista/', '/app/']]) {
       openPage('pajaritos.app', fragment);
       location.pathname = page;
       const link = { ...env.COMPUTER_LINK, expires: Math.floor(Date.now() / 1000) + 300 };
@@ -120,8 +121,8 @@ test("the phones' code opens the public app beside Multivista, never Multivista 
       await until(() => codes.length >= 2);
       stop.abort();
       await running;
-      assert.deepEqual(codes.slice(0, 2), [writeDirectLink('https://pajaritos.app/app/', link),
-        'https://pajaritos.app/app/#i=fresh.code'], page);
+      assert.deepEqual(codes.slice(0, 2), [writeDirectLink('https://pajaritos.app' + app, link),
+        'https://pajaritos.app' + app + '#i=fresh.code'], page);
     }
   });
 

@@ -78,3 +78,18 @@ for (const outcome of ['reply', 'timeout', 'closed tab']) {
     assert.equal(closed, 1);
   });
 }
+
+// The page names the computer's paths relative to itself, so its worker, registered beside it, relays the same names
+// at the page's clean address as at its address in the app's folder.
+test('the worker relays the same computer paths at /multivista/ as at /app/multivista/', () => {
+  for (const page of ['https://pajaritos.app/multivista/', 'https://pajaritos.app/app/multivista/']) {
+    const context = vm.createContext({ self: { registration: { scope: page }, addEventListener() {} }, URL });
+    vm.runInContext(worker, context);
+    for (const name of ['_app/species?country=AR', '_status', '_videos/visit.mp4', '_app/delete?f=synthetic']) {
+      assert.equal(context.enginePath(new URL(name, page)), name, page + name);
+    }
+    for (const name of ['', 'sw.js', '_art/wordmark.webp', '../app/v1/js/main.js']) {
+      assert.equal(context.enginePath(new URL(name, page)), null, page + name);
+    }
+  }
+});

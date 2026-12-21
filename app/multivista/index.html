@@ -778,6 +778,7 @@ background 0.15s;}
 .best-visit-meta{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 .best-visit-name{font:600 14px/17px var(--font-text);}
 .is-large .best-visit-name{font-size:15px;line-height:18px;}
+.best-visit:not(.is-large) .best-visit-name.is-long{font-size:13px;letter-spacing:-0.1px;}
 .best-visit-meta{font:400 11px/13px var(--font-text);}
 .is-large .best-visit-meta{font-size:12px;line-height:15px;}
 .best-visit-new{font-weight:600;}
@@ -1181,6 +1182,7 @@ var(--photo-shadow);}
 .visit-tile-caption .species-drawing{flex:0 0 20px;width:20px;height:20px;}
 .visit-caption-words{display:grid;flex:1;min-width:0;gap:3px;}
 .visit-tile-name{display:block;overflow:hidden;font:700 13px/16px var(--font-text);white-space:nowrap;text-overflow:ellipsis;}
+.visit-tile-name.is-long{letter-spacing:-0.2px;}
 .visit-tile-meta{display:flex;align-items:center;color:var(--ink-muted);font:400 9px/12px var(--font-text);white-space:nowrap;}
 .visit-tile-clock,
 .visit-bird-count,
@@ -3846,6 +3848,9 @@ function displaySpecies(name){
   return String(name || '').split(/( y |, )/)
     .map((part, index) => index % 2 === 0 ? shown(part) : part === ' y ' ? text('species.and') : part).join('');
 }
+// ' is-long' for a shown name of `longFrom` letters or more: where a name keeps one line, such a one no longer fits at
+// its size and steps down a size or a tracking.
+const speciesNameLengthClass = (name, longFrom) => [...name].length >= longFrom ? ' is-long' : '';
 // A report can carry a short picture caption or the corresponding line from the log.
 function friendlyState(caption) {
   const decisions = String(caption ?? '').split(' · ');
@@ -4671,6 +4676,11 @@ let visitGridStep = (() => {
   } catch (error) { return VISIT_TILE_STANDARD; }
 })();
 const visitTileSize = () => visitGridStep;
+// The width a tile asks for so that its name keeps one line at the tiles' 13 px: a letter takes about 7.2 px and the
+// caption's drawing, gap and padding 42 px. A name too long even for the widest such tile is cut, its title whole.
+const VISIT_TILE_NARROWEST = 170, VISIT_TILE_NAME_LETTER = 7.2, VISIT_TILE_NAME_ROOM = 42, VISIT_TILE_WIDEST_FOR_NAME = 260;
+const visitTileMinimumWidth = name => Math.min(VISIT_TILE_WIDEST_FOR_NAME,
+  Math.max(VISIT_TILE_NARROWEST, Math.ceil(VISIT_TILE_NAME_ROOM + [...name].length * VISIT_TILE_NAME_LETTER)));
 function setVisitTileSize(step){
   const next = Math.min(VISIT_TILE_SIDES.length - 1, Math.max(0, Math.round(Number(step))));
   if (!Number.isFinite(next) || next === visitGridStep) return;
@@ -4779,7 +4789,7 @@ function layoutVisitGrid(){
   let pending = [], rowIndex = 0;
   const flush = () => {
     const aspects = pending.map(tile => favourites ? 1.6 : tile._photoAspect ?? 4 / 3);
-    const minimums = pending.map(tile => (tile.querySelector('.visit-tile-name')?.textContent.length ?? 0) >= 25 ? 215 : 170);
+    const minimums = pending.map(tile => visitTileMinimumWidth(tile.querySelector('.visit-tile-name')?.textContent ?? ''));
     const rows = justifiedVisitRows(aspects, width, target, gap, minimums);
     for (const data of rows) {
       const key = String(rowIndex++), row = existing.get(key) || document.createElement('div');
@@ -5354,6 +5364,8 @@ async function setFavorite(x, on){
   if (pendingFavorites.get(x.f) === on) { pendingFavorites.delete(x.f); if (!ok) { x.fav = !on; renderFavorite(x); } }
   pollStatus(); }
 
+// From this many letters a name no longer fits the narrowest tile at 13 px (visit-tile.css tightens it).
+const LONG_TILE_NAME = 18;
 // A visit by its name only: the other likely species a phone sent (multivista/docs/VISIT_DETAILS.md) stay in its data
 // and are never shown, and people never see a model's probability.
 function visitTitleMarkup(visit){
@@ -5365,7 +5377,8 @@ function visitTitleMarkup(visit){
     if (Array.from({length: length / size}, (_, index) => words.slice(index * size, (index + 1) * size).join(' '))
       .every(part => plainName(part) === plainName(first))) { name = first; break; }
   }
-  return `<b class="visit-tile-name">${escapeHtml(name)}</b>`;
+  // A name too long for its tile is cut; the tile's own title holds it whole.
+  return `<b class="visit-tile-name${speciesNameLengthClass(name, LONG_TILE_NAME)}">${escapeHtml(name)}</b>`;
 }
 // The native photo-size control shares its saved density with the existing visit and favourite rows.
 function renderVisitDensity(){
@@ -11509,6 +11522,8 @@ function renderTodaysBest(listed, total, day, cameraCount, highlights, useArchiv
   if (!speciesList) loadSpeciesList().then(list => { if (list) section.querySelectorAll('.best-visit').forEach((tile, index) => tile.querySelectorAll('.species-drawing').forEach(drawing => drawSpecies(drawing, best[index].nombre))); });
   markReturnedOrigin();
 }
+// From this many letters a name no longer fits a compact visit's fixed width at 14 px (home.css steps it down).
+const LONG_COMPACT_NAME = 28;
 // The featured visit identifies the full-scene hero; compact visits remain at its right.
 function bestVisitTile(visit, index, firstOfDay, withCamera){
   const large = index === 0, id = 'bestVisit' + index, file = escapeHtml(visit.f);
@@ -11519,6 +11534,7 @@ function bestVisitTile(visit, index, firstOfDay, withCamera){
   const title = visit.f === firstOfDay ? text('home.firstVisit') : text('home.bestCaption');
   const heading = large ? `<span class="best-visit-eyebrow">${escapeHtml(text('home.best'))}</span>`
     + `<span class="best-visit-title">${escapeHtml(title)}</span>` : '';
+  const name = displaySpecies(visit.nombre);
   const favorite = `<button id="${id}Favorite" class="best-visit-favorite${visit.fav ? ' is-favorite' : ''}" type="button"`
     + ` aria-pressed="${!!visit.fav}" aria-label="${escapeHtml(text(visit.fav ? 'favorites.remove' : 'favorites.add'))}">`
     + `<span class="best-visit-star" aria-hidden="true">${visit.fav ? '★' : '☆'}</span>`
@@ -11527,7 +11543,8 @@ function bestVisitTile(visit, index, firstOfDay, withCamera){
     + `<button class="best-visit-open" data-focus="best|${file}" aria-labelledby="${id}Name ${id}Meta">`
     + (large ? '' : `<img decoding="async" data-photo="${escapeHtml(visitThumbnail(visit))}" alt="">`) + '</button>'
     + `<div class="best-visit-caption">${heading}<div class="best-visit-details"><span class="species-drawing" aria-hidden="true"></span>`
-    + `<span class="best-visit-words"><b id="${id}Name" class="best-visit-name">${escapeHtml(displaySpecies(visit.nombre))}</b>`
+    + `<span class="best-visit-words"><b id="${id}Name" class="best-visit-name${large ? '' : speciesNameLengthClass(name, LONG_COMPACT_NAME)}"`
+    + ` title="${escapeHtml(name)}">${escapeHtml(name)}</b>`
     + `<span id="${id}Meta" class="best-visit-meta">${fresh}${escapeHtml(wholeFacts(facts))}</span></span>`
     + (large ? favorite : '') + '</div></div>' + (large ? '' : favorite) + '</article>';
 }

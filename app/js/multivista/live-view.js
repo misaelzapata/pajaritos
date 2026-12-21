@@ -2,7 +2,6 @@
 import { readEngineReply } from "../protocol/engine-wire.js";
 import { $ } from "../core/dom.js";
 import { IS_MULTIVISTA } from "../core/env.js";
-import { IS_IOS } from "../core/device.js";
 import { cameraIssue } from "../state/activity.js";
 import { log } from "../core/log.js";
 import { t } from "../i18n/i18n.js";
@@ -109,12 +108,10 @@ async function reportLiveStats(id, peerConnection, seconds) {
 }
 // The relay passes the opaque offer id unchanged, including on older engines. A split viewer
 // requests a smaller encoding before the first frame, without changing the recording track.
-// An iPhone sends 360p to a single viewer too: its live encoder shares a small memory budget with the camera, the
-// standby recorders and the finders, and its live picture is usually limited by bandwidth below 720p anyway.
 const expandedSenders = new WeakSet();
 async function limitLiveSender(sender, id) {
   const split = id.startsWith("split-") && !expandedSenders.has(sender);
-  const shortSide = split || IS_IOS ? 360 : 720;
+  const shortSide = split ? 360 : 720;
   try {
     const parameters = sender.getParameters();
     if (!parameters.encodings?.length) parameters.encodings = [{}];
@@ -246,7 +243,7 @@ export function replaceLiveTrack() {
   }
 }
 // Multivista relays a WebRTC offer and answer; camera media then goes directly to the viewer on the home network.
-// No viewer means no live stream. multivista.liveTheHomeComputerIsWatching indicates streaming, bounded to roughly 720p at 15 fps (360p on iPhones).
+// No viewer means no live stream. multivista.liveTheHomeComputerIsWatching indicates streaming, bounded to roughly 720p at 15 fps.
 export function initLiveViewPolling() {
   if (IS_MULTIVISTA) setInterval(pollLiveOffer, 1000);
 }

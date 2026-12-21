@@ -176,6 +176,16 @@ def check(site):
                 assert png_size(site / "app" / icon["src"]) == tuple(map(int, icon["sizes"].split("x")))
         check_app_head(site, Head(html), "es")
         print("PASS /app/")
+    # Multivista's page, shown at /multivista/: one address and no search results, its release files named from the
+    # app's folder so they load the same there (worker/scripts/viewer-page.mjs).
+    viewer = site / "app/multivista/index.html"
+    if viewer.is_file() and "data-version=" in page.read_text():
+        text = viewer.read_text()
+        head = Head(text)
+        assert [link["href"] for link in head.links if link["rel"] == "canonical"] == [ORIGIN + "/multivista/"]
+        assert head.meta.get("robots") == ["noindex"]
+        assert not re.search(r"[\"']\.\./", text), "Multivista's page must name the app's files from the app's folder"
+        print("PASS /multivista/")
 
 
 if __name__ == "__main__":

@@ -40,6 +40,17 @@ const boundaries = {
     "./recording-status.js": "export const watchStatusFor = () => null;",
     "../visits/free-space.js": "export const makeSpaceForRecording = () => {};",
   },
+  // The beta near-miss check asks a fake tuned finder. Its load never ends, as a slow first load on a phone.
+  "near-miss-check.js": {
+    "../finder/finder.js": `
+      export const IS_TWO_STEP_ENABLED = true, noteConfirmationLook = () => {}, retireConfirmationFinder = () => {};
+      export const currentConfirmationFinder = () => globalThis.arrival.tuned;
+      export const loadConfirmationFinder = () => {
+        globalThis.arrival.tunedLoads++;
+        return new Promise(() => {});
+      };
+    `,
+  },
 };
 
 // Override only at the listed callers. The detector and recorder share the real live guard and tracking state.
@@ -367,4 +378,83 @@ test("a 57% box alone cannot refresh motion or start a stationary visit", async 
   assert.equal(f.looks.length, 2);
   assert.equal(activity.recording, false);
   assert.ok(!f.standby.isVisit);
+});
+
+// The beta near-miss check (near-miss-check.js): a box COCO-SSD scores too low to record gets one tuned-finder look.
+const tunedLooksAt = (rawScore) => ({
+  inputSize: 480,
+  birdThreshold: 0.85,
+  async detect() {
+    globalThis.arrival.tunedLooks.push(Date.now());
+    return [{ class: "bird", score: rawScore, bbox: [0, 0, 120, 120] }];
+  },
+});
+
+async function watchNearMiss(t, { on, rawScore, platform }) {
+  const f = await watch(t, (pass) => (pass.whole ? [] : [bird(0.27)]), platform);
+  Object.assign(globalThis.arrival, {
+    tuned: rawScore == null ? null : tunedLooksAt(rawScore),
+    tunedLooks: [],
+    tunedLoads: 0,
+  });
+  get("setting-near-miss-check").checked = on;
+  t.after(() => (get("setting-near-miss-check").checked = false));
+  // Keep the box moving a little, as a perched bird does, so the still-picture rule never applies.
+  f.walk = async (untilMs, motion = small) => {
+    for (let ms = Date.now() - f.start + 250; ms <= untilMs; ms += 250)
+      await f.step(Math.max(ms, Date.now() - f.start), motion);
+  };
+  return f;
+}
+
+test("with the beta check off, a near miss never reaches the tuned finder", async (t) => {
+  const f = await watchNearMiss(t, { on: false, rawScore: 0.95 });
+  await f.primeMotion();
+  await f.step(0, small);
+  await f.walk(9000);
+  assert.equal(activity.recording, false);
+  assert.deepEqual([globalThis.arrival.tunedLooks.length, globalThis.arrival.tunedLoads], [0, 0]);
+});
+
+for (const platform of ["Android", "iPhone"]) {
+  test(platform + ": a 27% near miss that the tuned finder sees as a bird starts the visit at once", async (t) => {
+    const f = await watchNearMiss(t, { on: true, rawScore: 0.95, platform });
+    await f.primeMotion();
+    await f.step(0, small);
+    f.assertAdopted();
+    assert.equal(globalThis.arrival.tunedLooks.length, 1);
+    // No check while the visit records.
+    await f.walk(6000);
+    assert.equal(globalThis.arrival.tunedLooks.length, 1);
+  });
+}
+
+test("a near miss the tuned finder rejects records nothing and is looked at once every 3 s at most", async (t) => {
+  const f = await watchNearMiss(t, { on: true, rawScore: 0.3 });
+  await f.primeMotion();
+  await f.step(0, small);
+  await f.walk(9000);
+  assert.equal(activity.recording, false);
+  assert.ok(!f.standby.isVisit);
+  const looks = globalThis.arrival.tunedLooks;
+  assert.ok(looks.length >= 2, JSON.stringify(looks));
+  for (let i = 1; i < looks.length; i++) assert.ok(looks[i] - looks[i - 1] >= 3000, JSON.stringify(looks));
+});
+
+test("while the tuned finder loads, the near miss is not checked and COCO-SSD keeps looking", async (t) => {
+  const f = await watchNearMiss(t, { on: true, rawScore: null });
+  await f.primeMotion();
+  await f.step(0, small);
+  await f.walk(6000);
+  assert.equal(activity.recording, false);
+  assert.ok(globalThis.arrival.tunedLoads >= 1);
+  assert.ok(f.looks.filter((p) => !p.whole && p.at > 3000).length >= 2, JSON.stringify(f.looks));
+});
+
+test("a near miss in a still picture gets no tuned look, as a COCO-SSD box there would not record", async (t) => {
+  const f = await watchNearMiss(t, { on: true, rawScore: 0.95 });
+  await f.step(0);
+  await f.step(1250);
+  assert.equal(activity.recording, false);
+  assert.equal(globalThis.arrival.tunedLooks.length, 0);
 });

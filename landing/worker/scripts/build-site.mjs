@@ -1,7 +1,7 @@
 // Assembles what the Worker serves into landing/dist: the presentation from landing/site at the origin, with the pole
 // icons from app/icons (the one place every site takes them from), and the release app under /app/ when --app names its
-// folder, its page prepared to be shown at the root as well (root-page.mjs). The app and the icons are copied at build
-// time, so the landing never carries a second copy of them.
+// folder, its page prepared to be shown at the root (root-page.mjs) and Multivista's at /multivista/ (viewer-page.mjs).
+// The app and the icons are copied at build time, so the landing never carries a second copy of them.
 // It needs this folder's dependencies (npm ci) for the start-up bundle of a versioned release (startup-bundle.mjs).
 // Usage: node scripts/build-site.mjs [--app <app folder>] [--previous-app <previous dist/app> ...]
 //                                    [--published-worker <copy of the published /app/sw.js>]
@@ -15,6 +15,7 @@ import { parseArgs } from "node:util";
 import { publishCode } from "./release-assets.mjs";
 import { bundleStartup } from "./startup-bundle.mjs";
 import { serveAtRoot } from "./root-page.mjs";
+import { serveViewerPage } from "./viewer-page.mjs";
 import { checkPublishedName } from "./published-name.mjs";
 import { appHeaders } from "./app-headers.mjs";
 import { writePages } from "./render-pages.mjs";
@@ -26,8 +27,8 @@ const landing = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const site = join(landing, "site");
 const icons = join(landing, "..", "app", "icons");
 const dist = join(landing, "dist");
-// The app's folder on the site, which the Worker shows at the root; it sends Multivista's old address there too
-// (src/moved-addresses.js).
+// The app's folder on the site. The Worker shows its page at the root and Multivista's at /multivista/, and sends both
+// pages' addresses in this folder to those (src/moved-addresses.js).
 const APP_PATH = "/app/";
 
 const { values } = parseArgs({
@@ -76,6 +77,7 @@ try {
   // A versioned release opens from a few bundled files; the retained previous release keeps the files it shipped.
   if (app && prefixes[0]) await bundleStartup(built, prefixes[0]);
   if (app) serveAtRoot(built, APP_PATH);
+  if (app) serveViewerPage(built, APP_PATH);
   if (published) checkPublishedName(readFileSync(join(built, "sw.js"), "utf8"), readFileSync(published, "utf8"));
 } catch (error) {
   // A refused build leaves no site behind that could still be deployed.

@@ -5,6 +5,7 @@ import { displayLocale, t } from "../i18n/i18n.js";
 import { formatDistance, formatDuration, formatTime } from "../i18n/format.js";
 import { createVisitWindow } from "./visit-window.js";
 import { displayName, speciesName } from "../i18n/species-names.js";
+import { fillNameLine } from "../ui/name-line.js";
 import {
   changeVisit,
   deleteStoredVisit,
@@ -229,7 +230,7 @@ function visitCard(visit, history) {
   informationElement.className = "visit-info";
   const speciesElement = document.createElement("div");
   speciesElement.className = "species-name";
-  speciesElement.textContent = visitLabel(visit);
+  speciesElement.append(fillNameLine(document.createElement("span"), visitLabel(visit)));
   // Under the name: who named it, and for a name the models gave, its scientific name (never another likely species,
   // never the model's probability).
   const classificationLines =
@@ -370,7 +371,7 @@ function photoCard(photo) {
     speciesElement = document.createElement("div"),
     timeElement = document.createElement("small");
   speciesElement.className = "species-name";
-  speciesElement.textContent = displayName(photo.name, photo.scientific);
+  speciesElement.append(fillNameLine(document.createElement("span"), displayName(photo.name, photo.scientific)));
   timeElement.textContent = formatTime(photo.recordedAt);
   captionElement.append(speciesElement, timeElement);
   cardElement.append(thumbnailButton, captionElement);

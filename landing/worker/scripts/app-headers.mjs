@@ -4,6 +4,11 @@
 // still gives Referrer-Policy and X-Content-Type-Options; this rule detaches its policies and sets the app's. The page
 // names its folder as its base address (root-page.mjs), and its worker may control the whole origin, where the site
 // shows the page at its root.
+// Search engines index none of the files below the folder: the pages people reach are at the root and at /multivista/
+// (src/moved-addresses.js), and Multivista's page keeps the rule there, as it shows nothing without a home computer.
+// The placeholder needs a character after the folder, which leaves out the folder's own address, the app's page that
+// the root shows. Detaching the header there would not work: Workers Static Assets applies rules in byte order of their
+// paths, and "/app/" comes before "/app/*". Crawlers still load the files a page needs to be rendered.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -37,6 +42,8 @@ export function appHeaders(app, mount, prefixes = [""]) {
     "  Cross-Origin-Embedder-Policy: require-corp",
     "  Permissions-Policy: camera=(self), microphone=(self), geolocation=()",
     "  Cache-Control: public, max-age=0, must-revalidate, no-transform",
+    `${mount}:file*`,
+    "  X-Robots-Tag: noindex",
     `${mount}sw.js`,
     "  Service-Worker-Allowed: /",
     // ORT starts pthreads from local Blobs which import their bootstrap script from another Blob.

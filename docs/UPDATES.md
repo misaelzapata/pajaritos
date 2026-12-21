@@ -77,6 +77,11 @@ unregisters that older registration: both run the same script with the same cach
 again, and an installed copy that opens `/app/` is served by the one remaining worker. Until a page of this release
 runs, the older registration keeps updating and serving `/app/` as before.
 
+The site answers `/app/` and `/app/index.html` with a permanent redirect to `/`, keeping the query; the browser keeps
+the fragment. The worker fetches its page as `./` and `index.html` in its folder, follows that redirect and gets the
+same bytes the root shows, which match the hash it lists. A page the worker controls can still open `/app/` from its
+cache without asking the site.
+
 ## What the service worker guarantees
 
 1. **Whole, by content.** The install saves every required file into the version's cache (`pajaritos-vN`). A copy the

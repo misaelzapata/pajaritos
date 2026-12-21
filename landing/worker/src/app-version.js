@@ -1,5 +1,6 @@
 // The name of a build of the app: vN for a release, vN.M for revision M of release N. A revision ships changes to a
-// published release under a name every phone sees as newer; its installers and visible number stay the release's.
+// published release under a name every phone sees as newer; its installers may be rebuilt at the revision
+// (download-catalog.js).
 // Both parts order as numbers, a release before its revisions: v149.10 > v149.9 > v149 > v148.
 const WORKER_VERSION = /const VERSION = 'pajaritos-(v\d+(?:\.\d+)?)'/;
 const PAGE_VERSION = /<html\b[^>]*\bdata-version="(v\d+(?:\.\d+)?)"/;

@@ -81,9 +81,11 @@ function replay(scene, ms = 220, platform = "iPhone", overrides = {}) {
   return JSON.parse(result.stdout);
 }
 
+// An iPhone or iPad recording looks only every 2.25 s, past the two-second window a reused crop must fall in, so the
+// crop reuse is measured on Android.
 test("the watch loop saves identical crops without changing arrival or any whole-picture check", () => {
-  const original = replay("noise");
-  const tracked = replay("perched");
+  const original = replay("noise", 220, "Android");
+  const tracked = replay("perched", 220, "Android");
   assert.equal(original.calls, 53);
   assert.equal(tracked.firstBird, 470);
   assert.deepEqual(tracked.decisions, [["start", 690]]);
@@ -95,6 +97,23 @@ test("the watch loop saves identical crops without changing arrival or any whole
   assert.equal(tracked.birds, 1);
   assert(tracked.predictions > 120);
   assert(tracked.calls < 35 && tracked.busy < original.busy);
+});
+
+test("an iPhone recording looks every 2.25 s with its whole-picture check and keeps the same arrival", () => {
+  const light = replay("noise");
+  assert.equal(light.firstBird, 470);
+  assert.deepEqual(light.decisions, [["start", 690]]);
+  // Each look is a crop followed by the whole-picture check that is due every two seconds while recording.
+  const looksAt = light.callsAt.filter((at) => !light.wholeAt.includes(at));
+  assert.deepEqual(
+    looksAt,
+    Array.from({ length: 26 }, (_, i) => 1810 + i * 2250),
+  );
+  assert.deepEqual(
+    light.wholeAt,
+    looksAt.map((at) => at + 220),
+  );
+  assert.equal(light.calls, 52);
 });
 
 for (const scene of ["crop-person", "crop-dog"]) {
@@ -118,13 +137,25 @@ test("a full-only slow visit keeps every required look and detects a person", ()
 
 test("a second bird, a departure and a still object keep their detection and recording decisions", () => {
   assert.equal(replay("second", 220, "Desktop").birds, 2);
-  assert.deepEqual(replay("departure").decisions, [
+  assert.deepEqual(replay("departure", 220, "Android").decisions, [
     ["start", 690],
     ["finish", 21190],
   ]);
-  assert.deepEqual(replay("quiet-object").decisions, [
+  // Both end after the first look that starts past the post-roll. The iPhone's looks fall on a 2.25 s grid, where
+  // that look starts at 20500 instead of 20750, so the visit ends one tick sooner.
+  assert.deepEqual(replay("departure").decisions, [
+    ["start", 690],
+    ["finish", 20940],
+  ]);
+  assert.deepEqual(replay("quiet-object", 220, "Android").decisions, [
     ["start", 440],
     ["still", 6970],
+  ]);
+  // The six-second still rule fires on the same look, the one that starts at 6750; on an iPhone that look also
+  // carries the whole-picture check, so its verdict comes one inference (220 ms) later.
+  assert.deepEqual(replay("quiet-object").decisions, [
+    ["start", 440],
+    ["still", 7190],
   ]);
 });
 

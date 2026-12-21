@@ -26,7 +26,8 @@ PANES = {
                   "logo-classic logo-pixel logo-pole-1 logo-pole-2 logo-pole-3 logo-pole-4 setting-tall-pole footer-hills footer-plateau footer-auto footer-simple",
     "connection": "scan-computer-code phone-tools phone-computer-name disconnect-phone disconnect-error",
     "advanced": "setting-min-score setting-motion-sensitivity setting-start-delay-seconds setting-postroll-seconds "
-                "setting-full-screen-while-watching setting-show-boxes setting-zone-only clean-update delete-saved delete-all",
+                "setting-full-screen-while-watching setting-show-boxes setting-zone-only setting-near-miss-check "
+                "clean-update delete-saved delete-all",
 }
 # Some controls only appear on supported phones, after choosing a folder, or after marking an area.
 ALWAYS = {
@@ -36,7 +37,7 @@ ALWAYS = {
     "privacy": "setting-skip-pets setting-check-at-end setting-keep-metadata",
     "connection": "scan-computer-code",
     "advanced": "setting-min-score setting-motion-sensitivity setting-postroll-seconds setting-start-delay-seconds "
-                "setting-show-boxes setting-zone-only clean-update delete-all",
+                "setting-show-boxes setting-zone-only setting-near-miss-check clean-update delete-all",
 }
 SIZES = [(320, 568), (390, 844), (820, 1180), (1024, 768), (1376, 950)]
 

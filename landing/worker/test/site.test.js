@@ -161,7 +161,7 @@ describe("the site", () => {
     for (const [path, downloads] of [["/info/", "/downloads/"], ["/en/info/", "/en/downloads/"]]) {
       const { html } = await page(path);
       const desktop = html.slice(html.indexOf('<section id="escritorio"'), html.indexOf('<section id="multivista"'));
-      expect(desktop).toContain('href="/app/multivista/"');
+      expect(desktop).toContain('href="/multivista/"');
       expect(desktop.includes('href="' + downloads + '"')).toBe(release.downloads);
       expect(html.slice(0, html.indexOf("<main>")).includes('href="' + downloads + '"')).toBe(release.downloads);
       if (!release.downloads) expect(html).not.toContain("/downloads/");

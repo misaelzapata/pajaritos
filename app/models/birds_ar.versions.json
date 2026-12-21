@@ -90,7 +90,7 @@
       "input_px": 256,
       "date": "2026-12-16",
       "replaces": 4,
-      "metadata_sha256": "b00abb7d645890e62a570be80c36f69e7005d0c3403d12c193e9ddef81c7138f",
+      "metadata_sha256": "3421d54222583c70a04a5ec79e5b5579a5d62a8bd3687de742632ade036489e2",
       "test": {
         "set": "matched",
         "clean_top1": 0.8928,

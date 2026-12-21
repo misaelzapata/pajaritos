@@ -14,7 +14,7 @@ import { showScreenLockRefusal } from "./screen-lock.js";
 import { textIdOf } from "../i18n/text-bindings.js";
 import { watchStatusFor } from "./recording-status.js";
 import { cameraIssue, isRecorderRunning, recording, watching } from "../state/activity.js";
-import { minScore, motionThreshold } from "../state/settings.js";
+import { isNearMissCheckOn, minScore, motionThreshold, twoInARowScore } from "../state/settings.js";
 import {
   cameraReopenPending,
   cameraStream,
@@ -28,7 +28,13 @@ import {
 import { frameHeight, frameWidth, rotation, squareAround } from "../camera/frame.js";
 import { syncZoneWithOrientation, zone } from "../camera/zone.js";
 import { motionFrameReader, readMotionFrame, reportMotionReaderTiming } from "../motion/frame-reader.js";
-import { includeLocalMotion, measureMotion, motionCentroid, resetMotionBackground } from "../motion/motion.js";
+import {
+  changedShareIn,
+  includeLocalMotion,
+  measureMotion,
+  motionCentroid,
+  resetMotionBackground,
+} from "../motion/motion.js";
 import { speciesLabels, speciesModel } from "../species/species-model.js";
 import { classifyBox } from "../species/classify.js";
 import {
@@ -104,7 +110,6 @@ import { addStillSpot, checkStillBird } from "../detection/still-spots.js";
 import {
   hasVisitNeverMoved,
   hasVisitStayedPut,
-  isQuietLook,
   NEVER_MOVED_AFTER_MS,
   STILL_BOX_AFTER_MS,
 } from "../detection/never-moved.js";
@@ -114,6 +119,12 @@ import { noteActivity } from "../photos/photo-recheck.js";
 import { needsSoundPrivacyLook, updateRecordingSound } from "../recording/sound-stream.js";
 import { watchFrames } from "../recording/freeze-monitor.js";
 import { isThrottled, throttledLookInterval } from "../recording/look-throttle.js";
+import {
+  isEndLookDue,
+  isLightRecording,
+  lightLookInterval,
+  looksForSpeciesWhileRecording,
+} from "../recording/light-recording.js";
 import { continueRecording } from "../recording/segment-policy.js";
 import { endChecksWaiting } from "../recording/end-check.js";
 import {
@@ -149,6 +160,8 @@ import { drawOverlay } from "../screens/watch-overlay.js";
 import { chooseLookRegion, nextTrackingRegion } from "./look-region.js";
 import { currentFinderDuty, dutyLine, resetFinderDuty, trackingInterval } from "./finder-duty.js";
 import { createPhoneLooks } from "./phone-looks.js";
+import { checkNearMiss, nearMissLine } from "./near-miss-check.js";
+import { stillBirdScore } from "./watch-numbers.js";
 let phoneLooks = null;
 let emptyPatch = null;
 let visitTrack = null;
@@ -283,7 +296,8 @@ export async function tick() {
   // Use the recovery look after a miss instead of increasing the normal pace. After updateThrottle enables backoff,
   // recording uses fewer looks and one region at a time; full-frame privacy checks retain their pace.
   const shouldThrottle = recording && isThrottled();
-  const lookIntervalMs = recording
+  const lightRecording = isLightRecording(recording);
+  const paceIntervalMs = recording
     ? shouldThrottle
       ? throttledLookInterval(lookMs)
       : isFinderSlow
@@ -294,6 +308,7 @@ export async function tick() {
       : zone
         ? 1000
         : 2000;
+  const lookIntervalMs = lightLookInterval(paceIntervalMs, lightRecording);
   // Only lengthen a completely still search. Keep the live preview, motion grid,
   // standby encoder and privacy checks at their normal pace. A first sign can
   // use the normal interval on this very tick, even before the next sweep.
@@ -307,7 +322,14 @@ export async function tick() {
     !motion.outsideChangedCells;
   const elapsed = nowAt - lastLookAt;
   const trackingGap = quietOnBattery ? 2500 : trackingInterval(lookIntervalMs, lookMs, recording && birdPresent);
-  const ordinaryLookDue = elapsed > trackingGap && finderDuty.ready();
+  const endLookDue = isEndLookDue(
+    lightRecording,
+    nowAt,
+    lastLookAt,
+    Math.max(lastSeenAt, lastRecordingSignAt),
+    $("setting-postroll-seconds").value * 1000,
+  );
+  const ordinaryLookDue = (elapsed > trackingGap || endLookDue) && finderDuty.ready();
   // The budget cannot delay a required check. When tracking can wait, use a single whole picture
   // for both privacy and detection instead of taking a crop before the check.
   const outsidePending = (recording || prerollRecorders.length) && outsideMotionTimes.at(-1) > lastFullLookAt;
@@ -463,7 +485,7 @@ export async function tick() {
         !shouldThrottle &&
         outcome.completed &&
         !outcome.blocked &&
-        !(birdBox && birdBox.score >= minScore() - 0.15);
+        !(birdBox && birdBox.score >= twoInARowScore());
       if (recoverBird && (!isFinderSlow || (privacyFirst && lastBox))) {
         const retryRegion =
           privacyFirst && lastBox ? chooseLookRegion({}) : nextTrackingRegion(selectedLookRegion, motion);
@@ -481,9 +503,9 @@ export async function tick() {
       }
       // checkStillBird stops counting a stationary box after STILL_AFTER_MS without local motion, both during and
       // before recording.
-      if (birdBox && (!recording || birdBox.score >= minScore() - 0.15) && checkStillBird(birdBox)) birdBox = null;
-      const isBirdSure = birdBox && birdBox.score >= minScore(),
-        isBirdAboveWeakThreshold = birdBox && birdBox.score >= minScore() - 0.15;
+      if (birdBox && (!recording || birdBox.score >= twoInARowScore()) && checkStillBird(birdBox)) birdBox = null;
+      let isBirdSure = birdBox && birdBox.score >= minScore(),
+        isBirdAboveWeakThreshold = birdBox && birdBox.score >= twoInARowScore();
       // (the look that starts a clip is a sure one: it starts at 0)
       recordingLookMisses = recording && !isBirdAboveWeakThreshold ? recordingLookMisses + 1 : 0;
       // A clean, empty privacy check is neither a vote for the bird nor a
@@ -501,18 +523,38 @@ export async function tick() {
         const recentHits = recording || nowAt < lastBoxUntil + BOX_LIFETIME_MS ? weakHits : 0;
         replaceWeakHits(isBirdAboveWeakThreshold ? recentHits + 1 : 0);
       }
-      // Without motion for four seconds, require a clear bird box (at least 70%) covering no more than 35% of the
-      // frame to start a visit. lastMotionAt records motion, so faint detections cannot refresh themselves. During
+      // Without motion for four seconds, require a clear bird box (stillBirdScore, 70 %) covering no more than 35 % of
+      // the frame to start a visit. lastMotionAt records motion, so faint detections cannot refresh themselves. During
       // recording, checkStillBird ignores stationary boxes after STILL_AFTER_MS until motion resumes.
       const isSceneStill = Date.now() - lastMotionAt > 4000;
       const isStillBirdDoubtful =
         !recording &&
         birdBox &&
         isSceneStill &&
-        (birdBox.score < 0.7 || Math.max(birdBox.w / frameWidth(), birdBox.h / frameHeight()) > 0.35);
+        (birdBox.score < stillBirdScore() || Math.max(birdBox.w / frameWidth(), birdBox.h / frameHeight()) > 0.35);
       noteBirdPresence(
         (isBirdSure || weakHits >= 2 || (recording && isBirdAboveWeakThreshold)) && !isStillBirdDoubtful,
       );
+      // A box COCO-SSD's own rule does not record: with the beta check on, a bird in the tuned finder's look at it
+      // makes it a sure box, so the visit starts through the same checks below.
+      let nearMiss = null;
+      if (
+        isNearMissCheckOn() &&
+        birdBox &&
+        !birdPresent &&
+        !recording &&
+        !isStillBirdDoubtful &&
+        !isGuardActive() &&
+        outcome.completed &&
+        !outcome.blocked
+      ) {
+        nearMiss = await checkNearMiss(birdBox, finder?.id);
+        if (shouldStopLook()) return;
+        if (nearMiss?.confirmed) {
+          isBirdSure = isBirdAboveWeakThreshold = true;
+          noteBirdPresence(true);
+        }
+      }
       const wasRecording = recording,
         shouldStartVisit = birdPresent && !recording,
         prerollCoverageMs = privacyCoverageWindowMs();
@@ -642,9 +684,11 @@ export async function tick() {
           { width: frameWidth(), height: frameHeight() },
         )
       );
+      // Stillness is measured around the box since the previous look, so plants swaying elsewhere cannot keep a
+      // still thing recording.
       const isVisitNeverMoved = !!(
         firstVisitPart &&
-        hasVisitNeverMoved(visitRecorder.clip.started, birdBox, isQuietLook(motion.ratio, hasSmallMotion))
+        hasVisitNeverMoved(visitRecorder.clip.started, birdBox, (region) => changedShareIn(region, previousLookAt))
       );
       if (isVisitNeverMoved || isVisitStillBox) {
         addStillSpot(birdBox, Date.now(), { geometric: isVisitStillBox });
@@ -655,7 +699,7 @@ export async function tick() {
         log(
           `"bird" ${Math.round(birdBox.score * 100)} % at ${Math.round(birdBox.x)},${Math.round(birdBox.y)} (${Math.round(
             birdBox.w,
-          )}x${Math.round(birdBox.h)}) ${isVisitStillBox ? "stayed weak and geometrically still" : "never moved in a still picture"} for ${
+          )}x${Math.round(birdBox.h)}) ${isVisitStillBox ? "stayed weak and geometrically still" : "never moved in a still box"} for ${
             (isVisitStillBox ? STILL_BOX_AFTER_MS : NEVER_MOVED_AFTER_MS) / 1000
           } s: video discarded, spot ignored until bird evidence changes`,
         );
@@ -790,9 +834,10 @@ export async function tick() {
                     : "STARTS recording"
                 : (birdBox
                     ? `below threshold (records from ${formatScorePercent(minScore())}, or 2 in a row from ${formatScorePercent(
-                        minScore() - 0.15,
+                        twoInARowScore(),
                       )})`
                     : "no bird") + (birdSign ? ` · keeps recording: ${birdSign} where it was` : "");
+        if (nearMiss) log(nearMissLine(nearMiss, decision));
         if (
           birdBox ||
           birdSign ||
@@ -858,6 +903,7 @@ export async function tick() {
         isClassificationInWorker = !!speciesModel && !!speciesModel.inWorker;
       if (
         recording &&
+        looksForSpeciesWhileRecording() &&
         birdBox &&
         isBirdAboveWeakThreshold &&
         speciesModel &&

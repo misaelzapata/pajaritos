@@ -1,6 +1,6 @@
-// The app at the site's root: / shows the app itself with no redirect, its other entries come back to /, and /app/,
-// where its files and installed copies are, keeps serving the same page and the worker that controls both addresses.
-import { exports } from "cloudflare:workers";
+// The app at the site's root: / shows the app itself with no redirect, the page's file in the app's folder, /app/,
+// where the release's files and the worker that controls the whole origin stay. Its other entries come back to /.
+import { env, exports } from "cloudflare:workers";
 import { describe, expect, it, vi } from "vitest";
 import { release } from "../../site/js/release-config.js";
 import worker from "../src/index.js";
@@ -10,9 +10,9 @@ const request = (path, init = {}) => exports.default.fetch(ORIGIN + path, { redi
 const SEARCH = "?diag&from=one%2Btwo&x=1&x=2";
 
 describe("the app at the root", () => {
-  it("shows the app's page at / with no redirect, the same page as at /app/", async () => {
+  it("shows the app's page at / with no redirect: the page's file in the app's folder", async () => {
     const root = await request("/" + SEARCH);
-    const folder = await request("/app/");
+    const folder = await env.ASSETS.fetch(ORIGIN + "/app/");
     expect(root.status).toBe(200);
     expect(root.headers.get("Location")).toBeNull();
     const html = await root.text();
@@ -23,7 +23,7 @@ describe("the app at the root", () => {
 
   it("gives / the app's own policy, isolation and permissions, with no analytics", async () => {
     const root = await request("/");
-    const folder = await request("/app/");
+    const folder = await env.ASSETS.fetch(ORIGIN + "/app/");
     for (const name of [
       "Content-Security-Policy",
       "Cross-Origin-Opener-Policy",
@@ -72,11 +72,17 @@ describe("the app at the root", () => {
     }
   });
 
-  it("keeps /app/ for installed copies and old links, without a redirect", async () => {
-    for (const path of ["/app/", "/app/" + SEARCH]) {
-      const response = await request(path);
-      expect(response.status, path).toBe(200);
-      expect(response.headers.get("Permissions-Policy")).toContain("camera=(self)");
+  it("sends the page's addresses in the app's folder to the root for good, with the query", async () => {
+    for (const method of ["GET", "HEAD"]) {
+      for (const path of ["/app", "/app/", "/app/index.html"]) {
+        for (const search of ["", "?r=1", SEARCH]) {
+          const response = await request(path + search, { method });
+          expect(response.status, path + search).toBe(301);
+          expect(response.headers.get("Location")).toBe(ORIGIN + "/" + search);
+          expect(response.headers.get("Cache-Control")).toContain("no-store");
+          expect(await response.text()).toBe("");
+        }
+      }
     }
   });
 

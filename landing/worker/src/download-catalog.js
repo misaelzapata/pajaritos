@@ -40,10 +40,13 @@ export function checksumList(catalog) {
   return Array.from(catalog.values(), ({ name, sha256 }) => sha256 + "  " + name + "\n").join("");
 }
 
-// The packages belong to a release and stay valid for its revisions: 149.0.0 serves v149 and v149.1.
+// Packages carry the release and revision they were built at, as N.M.0, and stay valid for the later revisions of
+// that release: 149.0.0 serves v149 and v149.1, 149.10.0 serves v149.10 and v149.11 but not v149.9 or v150.
 export function checkDownloadVersion(worker, version) {
   const name = workerVersion(worker);
-  if (!name || version !== versionParts(name)[0] + ".0.0") {
+  const match = /^([1-9]\d*)\.(\d+)\.0$/.exec(version);
+  const [release, revision] = name ? versionParts(name) : [];
+  if (!match || Number(match[1]) !== release || Number(match[2]) > revision) {
     throw new Error("The package release " + version + " does not match the application version");
   }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="is-untranslated" lang="es-AR" data-version="v149.4">
+<html class="is-untranslated" lang="es-AR" data-version="v149.10">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1315,6 +1315,13 @@
                   </div>
                   <input type="checkbox" id="setting-zone-only" aria-describedby="zone-only-notice" checked />
                 </div>
+                <div class="setting-row">
+                  <div>
+                    <label for="setting-near-miss-check">{{settings.checkDoubtfulBirdsWithOurAiTest}}</label
+                    ><span class="notice" id="near-miss-check-notice">{{settings.whenTheAppIsnTSureItSABird}}</span>
+                  </div>
+                  <input type="checkbox" id="setting-near-miss-check" aria-describedby="near-miss-check-notice" />
+                </div>
               </div>
             </details>
           </div>
@@ -1640,7 +1647,7 @@
               <button id="more-install" type="button" aria-haspopup="dialog" hidden>{{install.title}}</button>
             </section>
             <section>
-              <h3><a id="more-multivista" class="about-link" href="/app/multivista/">{{more.multivista}}</a></h3>
+              <h3><a id="more-multivista" class="about-link" href="/multivista/">{{more.multivista}}</a></h3>
               <p>{{more.multivistaDescription}}</p>
               <button type="button" id="more-scan">{{more.scanCode}}</button>
             </section>
@@ -2272,6 +2279,7 @@
     <link rel="modulepreload" href="js/recording/finish-recording.js" />
     <link rel="modulepreload" href="js/recording/freeze-monitor.js" />
     <link rel="modulepreload" href="js/recording/frozen-visit.js" />
+    <link rel="modulepreload" href="js/recording/light-recording.js" />
     <link rel="modulepreload" href="js/recording/look-throttle.js" />
     <link rel="modulepreload" href="js/recording/privacy-review.js" />
     <link rel="modulepreload" href="js/recording/recorder.js" />
@@ -2332,6 +2340,8 @@
     <link rel="modulepreload" href="js/species/worker-retry.js" />
     <link rel="modulepreload" href="js/state/activity.js" />
     <link rel="modulepreload" href="js/state/settings.js" />
+    <link rel="modulepreload" href="js/state/tuning-numbers.js" />
+    <link rel="modulepreload" href="js/state/tuning.js" />
     <link rel="modulepreload" href="js/storage/database.js" />
     <link rel="modulepreload" href="js/storage/finder-cache.js" />
     <link rel="modulepreload" href="js/storage/local-storage.js" />
@@ -2344,6 +2354,7 @@
     <link rel="modulepreload" href="js/ui/feature-loader.js" />
     <link rel="modulepreload" href="js/ui/full-screen.js" />
     <link rel="modulepreload" href="js/ui/migration-progress.js" />
+    <link rel="modulepreload" href="js/ui/name-line.js" />
     <link rel="modulepreload" href="js/ui/status.js" />
     <link rel="modulepreload" href="js/ui/screen-failure.js" />
     <link rel="modulepreload" href="js/ui/tabs.js" />
@@ -2362,10 +2373,12 @@
     <link rel="modulepreload" href="js/watch/camera-recovery.js" />
     <link rel="modulepreload" href="js/watch/finder-duty.js" />
     <link rel="modulepreload" href="js/watch/look-region.js" />
+    <link rel="modulepreload" href="js/watch/near-miss-check.js" />
     <link rel="modulepreload" href="js/watch/phone-looks.js" />
     <link rel="modulepreload" href="js/watch/recording-status.js" />
     <link rel="modulepreload" href="js/watch/sharp-photos-off.js" />
     <link rel="modulepreload" href="js/watch/watch-loop.js" />
+    <link rel="modulepreload" href="js/watch/watch-numbers.js" />
     <link rel="modulepreload" href="js/watch/screen-lock.js" />
     <link rel="modulepreload" href="js/watch/watch-session.js" />
     <link rel="modulepreload" href="js/watch/watch-species.js" />

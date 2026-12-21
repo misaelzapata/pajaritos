@@ -6,7 +6,7 @@ import { overlap } from "../core/geometry.js";
 import { noteStep, noteStepIfSlow } from "../core/steps.js";
 import { log } from "../core/log.js";
 import { isRecorderRunning, recording } from "../state/activity.js";
-import { minScore } from "../state/settings.js";
+import { minScore, twoInARowScore } from "../state/settings.js";
 import { frameHeight, frameSource, frameWidth, squareAround } from "../camera/frame.js";
 import { inZone } from "../camera/zone.js";
 import {
@@ -320,7 +320,7 @@ export async function detectIn(region, allowAnotherLook = false, keepLookFrame =
     const birdBoxes = eligibleBirdBoxes(boxes);
     noteGuardedDetections(boxes, birdBoxes, sightings);
     const threshold = minScore();
-    const sureBirds = birdBoxes.filter((birdBox) => birdBox.score >= threshold - 0.15);
+    const sureBirds = birdBoxes.filter((birdBox) => birdBox.score >= twoInARowScore());
     birdsInLastLook = sureBirds.length;
     // Every bird of the last looks, not only the best one. Keep the original order for classification.
     const birdsSeenAt = Date.now();
@@ -330,7 +330,7 @@ export async function detectIn(region, allowAnotherLook = false, keepLookFrame =
     let bestBirdBox = null;
     for (const birdBox of birdBoxes) if (!bestBirdBox || birdBox.score > bestBirdBox.score) bestBirdBox = birdBox;
     // (while recording, a box that already keeps the visit going needs no more looks: three detections instead of one)
-    const requiredScore = recording ? threshold - 0.15 : threshold;
+    const requiredScore = recording ? twoInARowScore() : threshold;
     const needsAnotherLook =
       allowAnotherLook &&
       bestBirdBox &&

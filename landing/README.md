@@ -1,10 +1,11 @@
 # Pajaritos web app and presentation
 
 `/` shows the web app itself, with no redirect; `/en/` and `/index.html` redirect there. The app uses the saved
-language or the device language. Its files stay in `/app/`, which also shows the app, for installed copies and kept
-links: the built page names that folder as its base address (`worker/scripts/root-page.mjs`), so both addresses load
-the same files, and one service worker, registered for the whole origin, keeps both offline. Multivista's browser
-viewer lives at `/app/multivista/`.
+language or the device language. Its files stay in `/app/`: the built page names that folder as its base address
+(`worker/scripts/root-page.mjs`), and one service worker, registered for the whole origin, keeps the app offline.
+Multivista's browser viewer is at `/multivista/`; its page is a file of the same folder
+(`worker/scripts/viewer-page.mjs`). No page people reach has `/app/` in its address: `/app/` and `/app/multivista/`
+move permanently to `/` and `/multivista/`.
 
 The presentation pages at `/info/` and `/en/info/` offer beta and program sign-up. A Cloudflare Worker saves
 sign-ups in Workers KV and sends a notice through Email Routing.
@@ -22,10 +23,18 @@ remains the same across updates.
 
 ## Links, installations and updates
 
-- **App links** keep the query. The Worker sends a 302 without a fragment so the browser preserves the QR
-  fragment. The redirect has no body and logs no view. If a previous presentation document still loads
-  `site/js/app-links.js` at the root, that script stops the presentation and opens the app. The computer's
-  link at `/multivista/…` opens `/app/multivista/…`.
+- **App links** keep the query. Every redirect has no fragment of its own, so the browser keeps the link's fragment
+  (a QR's invitation, Multivista's state), no body, no view log and `no-store`, so no browser keeps it. If a previous
+  presentation document still loads `site/js/app-links.js` at the root, that script stops the presentation and opens
+  the app.
+- **The pages' addresses in `/app/`.** `/app/`, `/app/index.html`, `/app/multivista/` and `/app/multivista/index.html`
+  answer with a 301 to `/` and `/multivista/`, which search engines need to keep only the clean addresses. A page the
+  app's service worker controls may still open `/app/` from its cache; it is the same app. Never send `/` or
+  `/multivista/` back into `/app/`.
+- **Multivista at `/multivista/`.** The Worker answers `/multivista/<file>` with `/app/multivista/<file>`, so the
+  page's own names (its service worker, its artwork, the home computer's paths) stay beside it, and its service worker,
+  registered at `/multivista/sw.js`, relays the computer's paths within its scope. The build names the release's
+  files on that page from `/app/`, so they load the same from both addresses.
 - **Package availability** comes from the same validated catalog that renders both downloads pages. The
   static response at `/downloads/available.json` lists the version and files, each with its name, platform
   and optional architecture. An empty list means there are no available installers.
@@ -39,8 +48,8 @@ remains the same across updates.
 - **The presentation's v129 addresses.** `/info/` and `/en/info/` keep showing the pages (a browser that saw v129 holds
   a permanent redirect from `/en/` to `/en/info/`), and `/info/<file>` redirects to `/<file>`.
 - **The retired test copy.** The app had a password-protected copy at `/_/dev/` until v130. The Worker sends every
-  address under it to the same file under `/app/`, so an installed copy, a kept link or an older engine's QR opens the
-  public app.
+  address under it to the same page or file of the public app, so an installed copy, a kept link or an older engine's
+  QR opens the public app.
 
 | Path | Purpose |
 | --- | --- |
@@ -54,8 +63,9 @@ remains the same across updates.
 | `site/img/` | Brand assets, the footer mark and the web app's Visits screen in both languages |
 | `site/sw.js` | The service worker that retires v129's copy of the app at the root |
 | `site/_headers` | The presentation's policies, for every file outside the app |
-| `worker/scripts/app-headers.mjs` | The app's policy under `/app/`, the hashes of its inline scripts and styles, and its worker's scope |
+| `worker/scripts/app-headers.mjs` | The app's policy under `/app/`, the hashes of its inline scripts and styles, its worker's scope and `noindex` for its files |
 | `worker/scripts/root-page.mjs` | The built page's base address and the manifests that open the root |
+| `worker/scripts/viewer-page.mjs` | Multivista's built page shown at `/multivista/`: the release's files named from `/app/`, its address and `noindex` |
 | `worker/src/` | The presentation's routes, the addresses that moved and sign-up handling |
 | `worker/test/` | Offline tests in the Workers runtime |
 
@@ -68,6 +78,13 @@ and English. Download information follows the same release switch as the links.
 The app's address is the root, `/`. Its first response includes the Spanish preview for readers without scripts.
 Its title, description, social cards and install manifest follow the app language, including offline. Each manifest
 keeps the same installation identity, start address, scope and icons. Each build gives its code a release directory.
+The app has one address for every language, so its page names `/` as its canonical address and no language
+alternates; the presentation and download pages are each language's own address, each naming itself as canonical
+and the others with `hreflang` (Spanish is `x-default`). The sitemap lists those pages and `/`.
+
+Search engines index none of the files under `/app/` (`X-Robots-Tag: noindex`); `robots.txt` still lets them load
+every file a page needs. Multivista's page names `/multivista/` as its address and asks not to be indexed: without a
+home computer it shows nothing of its own, and the presentation and download pages describe it.
 
 Render the wide and square PNGs in `landing/site/img/share/` with Node, Playwright and Chrome on a hardware GPU.
 The landing locales supply the question and second line. `landing/artwork/locales/` adds regional captions and
@@ -101,8 +118,8 @@ Give `--app` the checked source folder. The build uses its release number, keeps
 the web app under `landing/dist/app/`. Its page, service worker and install scope keep their public URLs.
 The entry module, its dependencies, styles and four camera workers use a directory such as `/app/v150/`.
 The site serves those files directly. An old module URL must never redirect to a newer file.
-Multivista keeps its address, artwork and service worker under `/app/multivista/`. Its entry module
-and preloads resolve inside the same release directory as the phone modules that it imports. The phone
+Multivista's page, artwork and service worker stay files of `/app/multivista/`, shown at `/multivista/`. Its entry
+module and preloads resolve inside the same release directory as the phone modules that it imports. The phone
 does not install the viewer's modules in its offline cache.
 
 For the first build with versioned paths, the ordinary `--app` command is sufficient. On subsequent releases,
@@ -153,7 +170,8 @@ node landing/worker/scripts/prepare-downloads.mjs /path/to/multivista-vN
 ```
 
 This checks every listed file against its digest, rejects mixed versions and writes the single manifest used by
-the pages and the Worker. The package version must match the app in `app/sw.js`, for example `142.0.0` for `v142`.
+the pages and the Worker. The package version names the app in `app/sw.js` it was built at, `142.0.0` for `v142`
+and `142.10.0` for `v142.10`; it stays valid for the later revisions of that release.
 The site build checks the version again against the release passed to `--app` before replacing the output folder.
 A missing platform displays a localized “Coming soon” label. Keep private builds and model archives out of this folder.
 

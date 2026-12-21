@@ -76,6 +76,24 @@ test('the gate checks the page, inline imports, worker dependencies, images and 
   }
 });
 
+// The site's build names the release's files from Multivista's page under the app's public address, the base address of
+// the page it shows at the root, so the page loads them from /multivista/ as well.
+test("the viewer may name the release's files under the base address of the page shown at the root", () => {
+  const viewer = '<link rel="modulepreload" href="/app/v8/js/screen.js"><script type="module">import("/app/v8/multivista/js/start.js");</script>';
+  const app = releases();
+  app.set('index.html', '<base href="/app/" /><script type="module" src="v8/js/main.js"></script>');
+  app.set('multivista/index.html', viewer);
+  assert.equal(releasePaths.check(app)[0].level, 'note');
+  for (const page of [viewer.replaceAll('/app/v8/', '/other/v8/'), viewer.replace('/app/v8/js/screen.js', '/app/v7/js/main.js'),
+    viewer.replace('/app/v8/js/screen.js', '/app/v8/js/missing.js')]) {
+    app.set('multivista/index.html', page);
+    assert.equal(releasePaths.check(app)[0].level, 'fault', page);
+  }
+  const unbased = releases();
+  unbased.set('multivista/index.html', viewer);
+  assert.equal(releasePaths.check(unbased)[0].level, 'fault');
+});
+
 // The same tree with other build names: every path, address and checksum entry follows its folder. Each of `older`
 // is one more retained release with its own entry module.
 function renamed(current, retained, older = []) {

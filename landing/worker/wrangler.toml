@@ -1,5 +1,5 @@
-# pajaritos.app shows the web app at its root, with its files under /app/. The presentation and its form live under
-# /info/.
+# pajaritos.app shows the web app at its root and Multivista at /multivista/, with their files under /app/. The
+# presentation and its form live under /info/.
 name = "pajaritos-landing"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -12,11 +12,13 @@ workers_dev = false
 directory = "../dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
-# The Worker answers the root with the app's page and answers first for the presentation pages (a log line per view), the sign-up and the addresses that moved
-# (src/moved-addresses.js), the retired test copy's /_/dev/ among them. Every other file, the app's included, is served
-# directly.
+# The Worker answers the root with the app's page and /multivista/ with Multivista's, and answers first for the
+# presentation pages (a log line per view), the sign-up and the addresses that moved (src/moved-addresses.js): the two
+# pages' addresses in /app/ and the retired test copy's /_/dev/ among them. Every other file, the app's included, is
+# served directly.
 run_worker_first = [
   "/", "/index.html", "/en", "/en/", "/en/index.html",
+  "/app", "/app/", "/app/index.html", "/app/multivista", "/app/multivista/", "/app/multivista/index.html",
   "/info", "/info/*", "/en/info", "/en/info/*", "/multivista", "/multivista/*",
   "/api/signup", "/_/dev", "/_/dev/*",
   "/downloads/files/*",

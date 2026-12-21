@@ -115,6 +115,13 @@ test("private, unrecognized, duplicate and mixed releases are rejected", () => {
   assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v143.1';", version));
   assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v14.2';", version));
   assert.throws(() => checkDownloadVersion("", version));
+  // Packages built at a revision serve that revision and the later ones, never an earlier build.
+  checkDownloadVersion("const VERSION = 'pajaritos-v142.10';", "142.10.0");
+  checkDownloadVersion("const VERSION = 'pajaritos-v142.11';", "142.10.0");
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v142.9';", "142.10.0"));
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v142';", "142.10.0"));
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v143.10';", "142.10.0"));
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v142.10';", "142.10.1"));
   for (const files of [
     [mac, mac], [{ ...mac, bytes: 0 }], [{ ...mac, sha256: "00" }], [entry("mac-native.dmg")],
     [entry("darwin-universal.dmg?private")], [entry("android.apk")], [entry("models.tar.gz")],

@@ -1,15 +1,31 @@
 // Still things mistaken for birds.
-// A visit whose box stays at the same place, in a picture where nothing moves, for six seconds from the look that
-// started it is a still thing the finder takes for a bird (a leaf, a speck, a crumb). A bird that just arrived changes
-// the picture or its box within that time; one sitting perfectly still for six seconds is the rare cost. The numbers
-// come from replaying stored visits' look lines through createNeverMovedWatch: 4 s lost several sitting birds, 8 s
-// missed short visits of still things.
+// A visit whose box stays at the same place, with nothing changing in and around that box, for six seconds from the
+// look that started it is a still thing the finder takes for a bird (a leaf, a twig, a speck, a crumb). A bird that
+// just arrived changes its spot or its box within that time; one sitting perfectly still for six seconds is the rare
+// cost. The numbers come from replaying stored visits' look lines through createNeverMovedWatch: 4 s lost several
+// sitting birds, 8 s missed short visits of still things.
 export const NEVER_MOVED_AFTER_MS = 6000;
 export const NEVER_MOVED_MIN_LOOKS = 3;
-export const QUIET_MOTION_RATIO = 0.0015;
+// Stillness is judged at the box, not over the whole picture: plants swaying elsewhere keep the whole-picture motion
+// above zero for hours, and a whole-picture rule then never discards a still twig in front of them. The box grows by
+// a quarter of its size on each side so a head or tail moving just past a tight box still counts. Replaying the
+// motion grid over stored visits, a feeding bird changes well over a tenth of those cells between two looks, while
+// leaf flicker showing through a still twig stays under it.
+export const QUIET_BOX_MARGIN = 0.25;
+export const QUIET_BOX_SHARE = 0.1;
 
-export function isQuietLook(motionRatio, hasSmallMotion) {
-  return motionRatio < QUIET_MOTION_RATIO && !hasSmallMotion;
+export function aroundBox({ x, y, w, h }) {
+  return {
+    x: x - QUIET_BOX_MARGIN * w,
+    y: y - QUIET_BOX_MARGIN * h,
+    w: w * (1 + 2 * QUIET_BOX_MARGIN),
+    h: h * (1 + 2 * QUIET_BOX_MARGIN),
+  };
+}
+
+// changedShare is the share of motion grid cells around the box that changed since the previous look.
+export function isQuietLook(changedShare) {
+  return changedShare < QUIET_BOX_SHARE;
 }
 
 export function isSamePlace(anchorBox, box) {
@@ -22,6 +38,8 @@ export function isSamePlace(anchorBox, box) {
   );
 }
 
+// measureChangedShare(region) gives the share of motion grid cells in a frame-pixel region that changed since the
+// previous look. A look without a box is measured at the anchor, where the still thing was last seen.
 export function createNeverMovedWatch({ afterMs = NEVER_MOVED_AFTER_MS, minLooks = NEVER_MOVED_MIN_LOOKS } = {}) {
   let anchorBox = null,
     anchorAt = 0,
@@ -29,7 +47,7 @@ export function createNeverMovedWatch({ afterMs = NEVER_MOVED_AFTER_MS, minLooks
     hasMoved = false,
     hasFired = false;
   return {
-    noteLook(box, isQuiet, at) {
+    noteLook(box, measureChangedShare, at) {
       if (hasMoved) return "moved";
       // The verdict is emitted only once, even if more looks arrive after the discard.
       if (hasFired) return "watching";
@@ -41,7 +59,7 @@ export function createNeverMovedWatch({ afterMs = NEVER_MOVED_AFTER_MS, minLooks
         }
         return "watching";
       }
-      if (!isQuiet || (box && !isSamePlace(anchorBox, box))) {
+      if ((box && !isSamePlace(anchorBox, box)) || !isQuietLook(measureChangedShare(aroundBox(box || anchorBox)))) {
         hasMoved = true;
         return "moved";
       }
@@ -58,7 +76,7 @@ export function createNeverMovedWatch({ afterMs = NEVER_MOVED_AFTER_MS, minLooks
 }
 
 // Weak detections can follow a slowly changing shadow while the pixels keep moving. Time their geometry separately
-// from the short quiet-picture rule. A strong sighting or a quick change of position or posture protects the entire
+// from the short quiet-box rule. A strong sighting or a quick change of position or posture protects the entire
 // visit, including real bird footage recorded before a later stationary guess.
 export const STILL_BOX_AFTER_MS = 60000;
 const STILL_BOX_MAX_GAP_MS = 10000;
@@ -158,12 +176,12 @@ let currentVisitKey = null,
 let currentStillVisitKey = null,
   stillVisitWatch = null;
 
-export function hasVisitNeverMoved(visitKey, box, isQuiet, at = Date.now()) {
+export function hasVisitNeverMoved(visitKey, box, measureChangedShare, at = Date.now()) {
   if (!visitWatch || visitKey !== currentVisitKey) {
     currentVisitKey = visitKey;
     visitWatch = createNeverMovedWatch();
   }
-  return visitWatch.noteLook(box, isQuiet, at) === "never-moved";
+  return visitWatch.noteLook(box, measureChangedShare, at) === "never-moved";
 }
 
 export function hasVisitStayedPut(visitKey, box, frame, at = Date.now()) {

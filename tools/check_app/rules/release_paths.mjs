@@ -11,6 +11,17 @@ const RELEASE_FOLDER = new RegExp(`^${VERSION_NAME}/`);
 const directoryOf = file => file.match(RELEASE_FOLDER)?.[0];
 const code = /^(?:(?:js|locales|multivista\/js)\/[\w/-]+\.js|css\/[\w/-]+\.css|lib\/(?:engine-wire|msgpack\.min)\.js|[\w-]+-worker\.js)$/;
 
+// The file of the folder each address of Multivista's page names. The page names them relative to its own folder; the
+// site's build names them under the folder's public address instead, the base address of the page the site shows at its
+// root (landing/worker/scripts/viewer-page.mjs), so they load the same from the page's own address.
+function viewerFiles(app) {
+  const page = app.isFile('index.html') ? app.text('index.html') : '';
+  const publicFolder = page.match(/<base href="(\/(?:[\w-]+\/)*)"/)?.[1];
+  return url => (publicFolder && url.startsWith(publicFolder)
+    ? url.slice(publicFolder.length)
+    : path.posix.join('multivista', url));
+}
+
 export function previousFiles(app, files) {
   const prefix = codePrefix(app);
   return files.filter(file => directoryOf(file) && directoryOf(file) !== prefix);
@@ -61,11 +72,14 @@ export const releasePaths = {
     }
     const viewer = 'multivista/index.html';
     if (app.isFile(viewer)) {
-      const addresses = /["']((?:\.\.?\/)?(?:v\d+(?:\.\d+)?\/)?(?:multivista\/)?(?:js|lib|locales)\/[^"']+\.js)["']/g;
+      const addresses =
+        /["']((?:\/(?:[\w-]+\/)+|\.\.?\/)?(?:v\d+(?:\.\d+)?\/)?(?:multivista\/)?(?:js|lib|locales)\/[^"']+\.js)["']/g;
       const urls = [...app.text(viewer).matchAll(addresses)].map(match => match[1]);
-      if (!urls.includes('../' + prefix + 'multivista/js/start.js')) faults.push(fault('missing versioned viewer entry'));
+      const fileOf = viewerFiles(app);
+      const entry = prefix + 'multivista/js/start.js';
+      if (!urls.some(url => fileOf(url) === entry)) faults.push(fault('missing versioned viewer entry'));
       for (const url of urls) {
-        const file = path.posix.join('multivista', url);
+        const file = fileOf(url);
         if (!file.startsWith(prefix) || !app.isFile(file)) faults.push(fault('broken viewer address: ' + url));
       }
     }

@@ -352,6 +352,27 @@
     padding-inline: 8px;
   }
 }
+/* A name keeps one line where it can (ui/name-line.js): a long one steps down in size and tracking, never under 13px.
+   A name too long even then takes a second line rather than being cut, since a phone shows no title; only a third
+   line is cut. */
+.visit-card .name-line,
+.photo-card .name-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.visit-card .name-line.is-long,
+.photo-card .name-line.is-long {
+  font-size: max(13px, 0.92em);
+  letter-spacing: -0.01em;
+}
+.visit-card .name-line.is-very-long,
+.photo-card .name-line.is-very-long {
+  font-size: max(13px, 0.86em);
+  letter-spacing: -0.025em;
+}
 .visit-card .species-name i {
   display: block;
   font-weight: 400;

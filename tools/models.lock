@@ -3,7 +3,7 @@
 # <app path> <bytes> <sha256> <release tag> [release asset name]
 # Without an asset name, fetch the basename of the app path (models-1 through models-3).
 # Example asset name: bird-species-ar-v5.onnx. Published releases are immutable.
-models/birds_ar.json 101612 b00abb7d645890e62a570be80c36f69e7005d0c3403d12c193e9ddef81c7138f models-4 bird-species-ar-v5.json
+models/birds_ar.json 101612 3421d54222583c70a04a5ec79e5b5579a5d62a8bd3687de742632ade036489e2 models-5 bird-species-ar-v5.json
 models/birds_ar_v5.onnx 21273886 7423beff54b9993d7bc7e85fad03272821dde36751ef4c57c0c9fed3b7e4ae12 models-4 bird-species-ar-v5.onnx
 models/buscador/deim-n-480.onnx 7908810 6dc2b0e71a96d1060ae9779e24901da05680baa13e12fae56ae8899c183c1849 models-4 deim-n-480.onnx
 models/buscador/deim-n-480-afinado-q150.onnx 7908809 7fb01f37fa1772815aedbd5a0b611f5872dfd254a784a0ebf4674e55855e1656 models-4 bird-finder-deim-n-480-v1.onnx

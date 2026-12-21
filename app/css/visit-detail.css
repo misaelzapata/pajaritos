@@ -37,6 +37,12 @@
   font-size: clamp(18px, 4vw, 24px);
   line-height: 1.18;
 }
+/* A very long name (ui/name-line.js) steps down to keep one line where the dialog is wide enough. It still wraps rather
+   than being cut: the dialog is where the whole name is read. */
+#visit-title.is-very-long {
+  font-size: clamp(16px, 5vw, 20px);
+  letter-spacing: -0.01em;
+}
 #visit-latin {
   display: block;
   font-size: 15px;

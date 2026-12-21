@@ -6,12 +6,12 @@ import { IS_COMPUTER_PAGE } from "../core/env.js";
 import { msg } from "../i18n/i18n.js";
 import { writeDirectLink } from "./direct-link.js";
 
-// Multivista's page on the public site: «multivista/» in the app's own folder.
+// Multivista's page on the public site: «multivista/» beside the app's page.
 const MULTIVISTA_FOLDER = "multivista/";
 // The site's password-protected test copies of the app live under this folder: a phone that scans a code cannot open
-// them, so the phones' links go to the public app instead.
+// them, so the phones' links go to the public app, at the site's root, instead.
 const PROTECTED_AREA = "/_/";
-const PUBLIC_APP = "/app/";
+const PUBLIC_APP = "/";
 // Multivista holds an ask for new join requests for at most this long.
 const ANSWER_WAIT_SECONDS = 25;
 // After the computer could not be reached, the page asks again this much later.
@@ -42,8 +42,8 @@ async function askComputer(transport, path, init = {}) {
   return readEngineReply(response);
 }
 
-// The app the phones' codes open, for the page at `page` (a location): the app's folder, the one that holds
-// «multivista/», never Multivista's own page; the public app when that folder is a protected test copy.
+// The app the phones' codes open, for the page at `page` (a location): the app's page beside «multivista/», never
+// Multivista's own page; the public app when that page is a protected test copy.
 export function phonesApp(page = location) {
   const folder = page.pathname.replace(/[^/]*$/, "");
   const app = folder.endsWith("/" + MULTIVISTA_FOLDER) ? folder.slice(0, -MULTIVISTA_FOLDER.length) : folder;

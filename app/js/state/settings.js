@@ -4,6 +4,7 @@ import { IS_IOS, USER_AGENT } from "../core/device.js";
 import { chooseCamera, storedCameraId } from "../camera/camera.js";
 import { noteZoneOrientation, restoreZones, setZone, zoneOrientation, zones } from "../camera/zone.js";
 import { ignoredSpots, notBirdSpots, restoreIgnoredSpots, restoreNotBirdSpots } from "../privacy/marked-spots.js";
+import { tunedFraction } from "./tuning.js";
 const STORED_SETTING_KEYS = {
   "setting-argentina-only": "argentinaOnly",
   "setting-auto-save": "autoSave",
@@ -25,6 +26,7 @@ const STORED_SETTING_KEYS = {
   "setting-sharp-photos": "sharpPhotos",
   "setting-postroll-seconds": "postrollSeconds",
   "setting-check-at-end": "checkAtEnd",
+  "setting-near-miss-check": "nearMissCheck",
   "setting-motion-sensitivity": "motionSensitivity",
   "setting-zone-only": "zoneOnly",
   "setting-theme": "theme",
@@ -64,6 +66,7 @@ export const VALUE_SETTINGS = [
     "setting-zone-only",
     "setting-sharp-photos",
     "setting-check-at-end",
+    "setting-near-miss-check",
   ];
 // Before the roles were separated, a saved tuned value could simply be the default.
 // Store the role and its marker together. Never overwrite a subsequent manual choice.
@@ -169,8 +172,20 @@ export function storeSettings() {
 export function motionThreshold() {
   return 0.003 + ((100 - $("setting-motion-sensitivity").value) / 99) * 0.247;
 }
+// The bar a COCO-SSD box must reach to record: the owner's setting, or a debug tuning while testing (state/tuning.js).
 export function minScore() {
-  return $("setting-min-score").value / 100;
+  return tunedFraction("recordPercent") ?? $("setting-min-score").value / 100;
+}
+// Two looks in a row this far under the recording bar also record, and a recording goes on at it.
+const TWO_IN_A_ROW_GAP = 0.15;
+// The bar for two looks in a row, never above the recording bar even when a tuning sets both.
+export function twoInARowScore() {
+  const recordScore = minScore();
+  return Math.min(recordScore, tunedFraction("twoInARowPercent") ?? recordScore - TWO_IN_A_ROW_GAP);
+}
+// The beta near-miss check (watch/near-miss-check.js), off by default.
+export function isNearMissCheckOn() {
+  return $("setting-near-miss-check").checked;
 }
 // Even without a selected duration limit, split long visits to bound video memory use.
 export const PART_SECONDS = 600,

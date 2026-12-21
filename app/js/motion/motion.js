@@ -4,19 +4,30 @@ import { frameHeight, frameWidth } from "../camera/frame.js";
 import { zone } from "../camera/zone.js";
 import { readMotionFrameOnPage } from "./frame-reader.js";
 let motionBackground = null;
-// Check whether enough motion cells in targetBox changed since sinceAt. minimumCells requires that many cells,
-// capped at the box size.
-export function motionInBox(targetBox, sinceAt, minimumCells) {
-  const firstColumn = Math.max(0, Math.floor((targetBox.x / frameWidth()) * 64)),
-    lastColumn = Math.min(63, Math.floor(((targetBox.x + targetBox.w) / frameWidth()) * 64));
-  const firstRow = Math.max(0, Math.floor((targetBox.y / frameHeight()) * 48)),
-    lastRow = Math.min(47, Math.floor(((targetBox.y + targetBox.h) / frameHeight()) * 48));
+// Count the cells of the 64x48 motion grid under a frame-pixel region and those of them that changed after sinceAt.
+function countChangedCells(region, sinceAt) {
+  const firstColumn = Math.max(0, Math.floor((region.x / frameWidth()) * 64)),
+    lastColumn = Math.min(63, Math.floor(((region.x + region.w) / frameWidth()) * 64));
+  const firstRow = Math.max(0, Math.floor((region.y / frameHeight()) * 48)),
+    lastRow = Math.min(47, Math.floor(((region.y + region.h) / frameHeight()) * 48));
   let changedCellCount = 0;
   for (let row = firstRow; row <= lastRow; row++)
     for (let column = firstColumn; column <= lastColumn; column++)
       if (cellChangedAt[row * 64 + column] > sinceAt) changedCellCount++;
-  const cellCount = (lastColumn - firstColumn + 1) * (lastRow - firstRow + 1);
+  const cellCount = Math.max(0, lastColumn - firstColumn + 1) * Math.max(0, lastRow - firstRow + 1);
+  return { changedCellCount, cellCount };
+}
+// Check whether enough motion cells in targetBox changed since sinceAt. minimumCells requires that many cells,
+// capped at the box size.
+export function motionInBox(targetBox, sinceAt, minimumCells) {
+  const { changedCellCount, cellCount } = countChangedCells(targetBox, sinceAt);
   return changedCellCount >= (minimumCells ? Math.min(minimumCells, cellCount) : Math.max(3, 0.05 * cellCount));
+}
+// The share of the grid cells under region that changed after sinceAt: motion where a thing is, whatever moves
+// elsewhere in the picture. A region outside the frame has no cells and no motion.
+export function changedShareIn(region, sinceAt) {
+  const { changedCellCount, cellCount } = countChangedCells(region, sinceAt);
+  return cellCount ? changedCellCount / cellCount : 0;
 }
 
 // Record the last change time of each cell in the 64x48 motion grid.

@@ -1,5 +1,6 @@
-// app/js/detection/never-moved.js: a visit whose box stays at the same place in a still picture for six seconds and
-// three looks is a still thing; motion, a moved box, fewer looks or less time keep the visit.
+// app/js/detection/never-moved.js: a visit whose box stays at the same place, with nothing changing around it, for six
+// seconds and three looks is a still thing; motion around the box, a moved box, fewer looks or less time keep the
+// visit. tests/unit/never_moved_local_motion.test.mjs replays the rule on the real motion grid.
 //
 //   node --test tests/unit/*.test.mjs
 import "./app_modules.mjs";
@@ -9,8 +10,10 @@ import { test } from "node:test";
 const {
   NEVER_MOVED_AFTER_MS,
   NEVER_MOVED_MIN_LOOKS,
-  QUIET_MOTION_RATIO,
+  QUIET_BOX_MARGIN,
+  QUIET_BOX_SHARE,
   STILL_BOX_AFTER_MS,
+  aroundBox,
   createNeverMovedWatch,
   createStillBoxWatch,
   hasQuickBoxMovement,
@@ -24,22 +27,25 @@ const {
 
 const leaf = { x: 1365, y: 947, w: 107, h: 53 };
 const shifted = (x, y = 0) => ({ ...leaf, x: leaf.x + x, y: leaf.y + y });
+// Measurements of the motion around the box since the previous look.
+const still = () => 0;
+const moving = () => 0.5;
 
 test("a still leaf fires after three box looks and six seconds despite motion on arrival", () => {
   assert.equal(NEVER_MOVED_AFTER_MS, 6000);
   assert.equal(NEVER_MOVED_MIN_LOOKS, 3);
   const watch = createNeverMovedWatch();
-  assert.equal(watch.noteLook(leaf, false, 1000), "watching");
-  assert.equal(watch.noteLook(shifted(4, -4), true, 4000), "watching");
-  assert.equal(watch.noteLook(shifted(-4, 4), true, 7000), "never-moved");
+  assert.equal(watch.noteLook(leaf, moving, 1000), "watching");
+  assert.equal(watch.noteLook(shifted(4, -4), still, 4000), "watching");
+  assert.equal(watch.noteLook(shifted(-4, 4), still, 7000), "never-moved");
 });
 
 test("a box that moves beyond tolerance ends the watch without re-anchoring", () => {
   const watch = createNeverMovedWatch();
-  watch.noteLook(leaf, true, 0);
-  assert.equal(watch.noteLook(shifted(8), true, 1000), "moved");
+  watch.noteLook(leaf, still, 0);
+  assert.equal(watch.noteLook(shifted(8), still, 1000), "moved");
   for (const at of [4000, 6000, 12000]) {
-    assert.equal(watch.noteLook(leaf, true, at), "moved");
+    assert.equal(watch.noteLook(leaf, still, at), "moved");
   }
 });
 
@@ -57,101 +63,121 @@ test("position and size tolerances are measured against the anchor", () => {
 
 test("gradual drift cannot replace the original anchor", () => {
   const watch = createNeverMovedWatch();
-  watch.noteLook(leaf, true, 0);
-  assert.equal(watch.noteLook(shifted(4), true, 3000), "watching");
-  assert.equal(watch.noteLook(shifted(8), true, 6000), "moved");
+  watch.noteLook(leaf, still, 0);
+  assert.equal(watch.noteLook(shifted(4), still, 3000), "watching");
+  assert.equal(watch.noteLook(shifted(8), still, 6000), "moved");
 });
 
 test("the anchor geometry is copied instead of retaining a mutable box", () => {
   const watch = createNeverMovedWatch();
   const box = { ...leaf };
-  watch.noteLook(box, true, 0);
+  watch.noteLook(box, still, 0);
   box.x += 100;
-  assert.equal(watch.noteLook(box, true, 3000), "moved");
+  assert.equal(watch.noteLook(box, still, 3000), "moved");
 });
 
-test("quiet looks exclude the ratio boundary and any small motion", () => {
-  assert.equal(QUIET_MOTION_RATIO, 0.0015);
-  assert.equal(isQuietLook(0, false), true);
-  assert.equal(isQuietLook(0.00149, false), true);
-  assert.equal(isQuietLook(0.0015, false), false);
-  assert.equal(isQuietLook(0.002, false), false);
-  assert.equal(isQuietLook(0, true), false);
+test("a quiet look changes less than a tenth of the cells around the box", () => {
+  assert.equal(QUIET_BOX_SHARE, 0.1);
+  assert.equal(isQuietLook(0), true);
+  assert.equal(isQuietLook(0.0999), true);
+  assert.equal(isQuietLook(0.1), false);
+  assert.equal(isQuietLook(1), false);
 });
 
-test("motion after the anchor ends the watch with or without a box", () => {
+test("the measured region is the box grown by a quarter of its size on each side", () => {
+  assert.equal(QUIET_BOX_MARGIN, 0.25);
+  assert.deepEqual(aroundBox({ x: 100, y: 200, w: 40, h: 20 }), { x: 90, y: 195, w: 60, h: 30 });
+  const regions = [];
+  const watch = createNeverMovedWatch();
+  watch.noteLook(leaf, still, 0);
+  watch.noteLook(shifted(2), (region) => regions.push(region) && 0, 1000);
+  watch.noteLook(null, (region) => regions.push(region) && 0, 2000);
+  assert.deepEqual(regions, [aroundBox(shifted(2)), aroundBox(leaf)], "a look without a box is measured at the anchor");
+});
+
+test("the anchor look is not measured: an arrival's own motion cannot protect a still thing", () => {
+  const watch = createNeverMovedWatch();
+  let measured = 0;
+  watch.noteLook(leaf, () => ++measured, 0);
+  assert.equal(measured, 0);
+});
+
+test("motion around the box after the anchor ends the watch with or without a box", () => {
   for (const box of [leaf, null]) {
-    for (const quiet of [isQuietLook(0.002, false), isQuietLook(0, true)]) {
+    for (const share of [0.1, 0.5]) {
       const watch = createNeverMovedWatch();
-      watch.noteLook(leaf, true, 0);
-      assert.equal(watch.noteLook(box, quiet, 1000), "moved");
-      assert.equal(watch.noteLook(leaf, true, 4000), "moved");
-      assert.equal(watch.noteLook(leaf, true, 9000), "moved");
+      watch.noteLook(leaf, still, 0);
+      assert.equal(
+        watch.noteLook(box, () => share, 1000),
+        "moved",
+      );
+      assert.equal(watch.noteLook(leaf, still, 4000), "moved");
+      assert.equal(watch.noteLook(leaf, still, 9000), "moved");
     }
   }
 });
 
 test("fewer than three box looks cannot fire even after six seconds", () => {
   const watch = createNeverMovedWatch();
-  watch.noteLook(leaf, true, 0);
-  watch.noteLook(null, true, 3000);
-  assert.equal(watch.noteLook(leaf, true, 7000), "watching");
+  watch.noteLook(leaf, still, 0);
+  watch.noteLook(null, still, 3000);
+  assert.equal(watch.noteLook(leaf, still, 7000), "watching");
 });
 
 test("three box looks at 5.9 seconds cannot fire", () => {
   const watch = createNeverMovedWatch();
-  watch.noteLook(leaf, true, 0);
-  watch.noteLook(leaf, true, 3000);
-  assert.equal(watch.noteLook(leaf, true, 5900), "watching");
+  watch.noteLook(leaf, still, 0);
+  watch.noteLook(leaf, still, 3000);
+  assert.equal(watch.noteLook(leaf, still, 5900), "watching");
 });
 
 test("a watch fires only once", () => {
   const watch = createNeverMovedWatch();
-  watch.noteLook(leaf, true, 0);
-  watch.noteLook(leaf, true, 3000);
-  assert.equal(watch.noteLook(leaf, true, 6000), "never-moved");
-  assert.equal(watch.noteLook(leaf, true, 7000), "watching");
-  assert.equal(watch.noteLook(leaf, true, 14000), "watching");
+  watch.noteLook(leaf, still, 0);
+  watch.noteLook(leaf, still, 3000);
+  assert.equal(watch.noteLook(leaf, still, 6000), "never-moved");
+  assert.equal(watch.noteLook(leaf, still, 7000), "watching");
+  assert.equal(watch.noteLook(leaf, still, 14000), "watching");
 });
 
 test("quiet box-less looks preserve the watch but cannot fire it", () => {
   const watch = createNeverMovedWatch();
-  assert.equal(watch.noteLook(null, false, 0), "watching");
-  watch.noteLook(leaf, false, 1000);
-  watch.noteLook(leaf, true, 2000);
-  watch.noteLook(leaf, true, 3000);
-  assert.equal(watch.noteLook(null, true, 7000), "watching");
-  assert.equal(watch.noteLook(leaf, true, 8000), "never-moved");
+  assert.equal(watch.noteLook(null, moving, 0), "watching");
+  watch.noteLook(leaf, moving, 1000);
+  watch.noteLook(leaf, still, 2000);
+  watch.noteLook(leaf, still, 3000);
+  assert.equal(watch.noteLook(null, still, 7000), "watching");
+  assert.equal(watch.noteLook(leaf, still, 8000), "never-moved");
 });
 
 test("measurement can use a different interval and minimum box count", () => {
   const watch = createNeverMovedWatch({ afterMs: 4000, minLooks: 2 });
-  watch.noteLook(leaf, false, 1000);
-  assert.equal(watch.noteLook(leaf, true, 5000), "never-moved");
+  watch.noteLook(leaf, moving, 1000);
+  assert.equal(watch.noteLook(leaf, still, 5000), "never-moved");
 });
 
 test("a new visit key starts over after movement or a fired watch", () => {
   resetNeverMoved();
-  assert.equal(hasVisitNeverMoved(11, leaf, true, 0), false);
-  assert.equal(hasVisitNeverMoved(11, shifted(50), true, 1000), false);
-  assert.equal(hasVisitNeverMoved(12, leaf, false, 2000), false);
-  assert.equal(hasVisitNeverMoved(12, leaf, true, 5000), false);
-  assert.equal(hasVisitNeverMoved(12, leaf, true, 8000), true);
-  assert.equal(hasVisitNeverMoved(12, leaf, true, 9000), false);
-  assert.equal(hasVisitNeverMoved(13, leaf, false, 10000), false);
-  assert.equal(hasVisitNeverMoved(13, leaf, true, 13000), false);
-  assert.equal(hasVisitNeverMoved(13, leaf, true, 16000), true);
+  assert.equal(hasVisitNeverMoved(11, leaf, still, 0), false);
+  assert.equal(hasVisitNeverMoved(11, shifted(50), still, 1000), false);
+  assert.equal(hasVisitNeverMoved(12, leaf, moving, 2000), false);
+  assert.equal(hasVisitNeverMoved(12, leaf, still, 5000), false);
+  assert.equal(hasVisitNeverMoved(12, leaf, still, 8000), true);
+  assert.equal(hasVisitNeverMoved(12, leaf, still, 9000), false);
+  assert.equal(hasVisitNeverMoved(13, leaf, moving, 10000), false);
+  assert.equal(hasVisitNeverMoved(13, leaf, still, 13000), false);
+  assert.equal(hasVisitNeverMoved(13, leaf, still, 16000), true);
   resetNeverMoved();
 });
 
 test("reset clears the watch even when the visit key is unchanged", () => {
   resetNeverMoved();
-  hasVisitNeverMoved(21, leaf, true, 0);
-  hasVisitNeverMoved(21, shifted(50), true, 1000);
+  hasVisitNeverMoved(21, leaf, still, 0);
+  hasVisitNeverMoved(21, shifted(50), still, 1000);
   resetNeverMoved();
-  hasVisitNeverMoved(21, leaf, true, 2000);
-  hasVisitNeverMoved(21, leaf, true, 5000);
-  assert.equal(hasVisitNeverMoved(21, leaf, true, 8000), true);
+  hasVisitNeverMoved(21, leaf, still, 2000);
+  hasVisitNeverMoved(21, leaf, still, 5000);
+  assert.equal(hasVisitNeverMoved(21, leaf, still, 8000), true);
   resetNeverMoved();
 });
 
@@ -300,10 +326,10 @@ test("the geometric watch copies boxes so later mutation cannot move its anchor"
 
 test("visit identity and reset isolate both independent watches without changing the six-second rule", () => {
   resetNeverMoved();
-  assert.equal(hasVisitNeverMoved("shared", leaf, true, 0), false);
+  assert.equal(hasVisitNeverMoved("shared", leaf, still, 0), false);
   assert.equal(hasVisitStayedPut("shared", { ...weakBox, score: 0.9 }, frame, 0), false);
-  assert.equal(hasVisitNeverMoved("shared", leaf, true, 3000), false);
-  assert.equal(hasVisitNeverMoved("shared", leaf, true, 6000), true);
+  assert.equal(hasVisitNeverMoved("shared", leaf, still, 3000), false);
+  assert.equal(hasVisitNeverMoved("shared", leaf, still, 6000), true);
   for (let at = 5000; at <= 70000; at += 5000) assert.equal(hasVisitStayedPut("shared", weakBox, frame, at), false);
   for (let at = 0; at <= 60000; at += 5000) {
     assert.equal(hasVisitStayedPut("new", weakBox, frame, at), at === 60000);
