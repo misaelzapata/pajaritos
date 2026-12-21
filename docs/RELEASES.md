@@ -84,10 +84,12 @@ cannot be listed in a published file). It runs as the pre-commit hook (`git conf
 
 ## The public history
 
-The public repository starts from one commit with no parent, «Pajaritos: first public release», made from the
-private development repository: its tree without what is never published, checked by the private-material guard, a
-strict scan for addresses, home folders and secrets, and a check that the top-level documents' links resolve. The
-history before that commit stays in the private development repository.
+The public repository's history has one commit per release, dated when its release was made. The first is
+«Pajaritos: first public release»; each later one is named for its version, with its Novedades in English in the
+message. Each commit is made from the private development repository: its tree without what is never published,
+checked by the private-material guard, a strict scan for addresses, home folders and secrets, and a check that the
+top-level documents' links resolve. Each release's commit builds on the one before, so the public history is never
+rewritten. The history before the first commit stays in the private development repository.
 
 ## Making a release
 

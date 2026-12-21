@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="app/img/brand/word-alone-dark-3x.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/logo-dark-theme.png">
     <img src="app/img/brand/wordmark-a-2x.webp" alt="Pajaritos" width="400">
   </picture>
 </p>
@@ -8,6 +8,14 @@
 <p align="center">
   <b>The camera for your bird feeder is already in your drawer.</b><br>
   Free · no hardware to buy · no subscription · everything stays at home
+</p>
+
+<p align="center">
+  <a href="https://github.com/misaelzapata/pajaritos/releases/download/presentation/pajaritos-presentation-ar.mp4"><img src="docs/readme/presentation-poster.jpg" alt="Pajaritos in one minute: when a bird lands, the phone starts recording" width="720"></a><br>
+  <a href="https://github.com/misaelzapata/pajaritos/releases/download/presentation/pajaritos-presentation-ar.mp4"><b>Watch the presentation (1 min, in Spanish)</b></a> ·
+  <a href="https://github.com/misaelzapata/pajaritos/releases/download/presentation/pajaritos-presentation-ar.mp4"><b>Mira la presentación (1 min)</b></a><br>
+  <sub>Música: "Carefree", Kevin MacLeod (incompetech.com), CC BY 4.0 · Fotos de aves de iNaturalist, CC BY 4.0 y CC0 1.0:
+  <a href="https://github.com/misaelzapata/pajaritos/releases/tag/presentation">autores</a></sub>
 </p>
 
 <p align="center"><a href="#español">Leelo en español</a></p>
@@ -74,7 +82,7 @@ from training. Each model's card on Hugging Face, listed in [`models/`](models),
 | [`landing/`](landing) | The landing page at `pajaritos.app` and its Worker |
 | [`tools/`](tools) | Version bumps, gate S, the repository's checks and the model fetcher |
 | [`tests/`](tests) | The checks: without a browser (`tests/run_checks.sh`) and in browsers (`tests/run_all.sh`) |
-| [`docs/`](docs) | The web app's [architecture](docs/ARCHITECTURE.md) and [update rule](docs/UPDATES.md), [how releases are made](docs/RELEASES.md), and the screenshots above (`docs/screenshots/`) |
+| [`docs/`](docs) | The web app's [architecture](docs/ARCHITECTURE.md) and [update rule](docs/UPDATES.md), [how releases are made](docs/RELEASES.md), the screenshots above (`docs/screenshots/`), and the film's poster and the logo for dark themes (`docs/readme/`) |
 | [`models/`](models) | The models' public names and links to their cards on Hugging Face; the model files themselves are release assets |
 
 ## Quick start for developers
@@ -116,8 +124,7 @@ Google Analytics; [landing/README.md](landing/README.md) says exactly what it lo
 - **Code:** free software under the [GNU Affero General Public License, version 3](LICENSE).
 - **Models:** Pajaritos’ species models and fine-tuned bird finders are licensed under [CC BY-NC 4.0](LICENSE-MODELS).
   The [model registry](tools/models.lock) lists the release files.
-- **Name and logo:** «Pajaritos», its logo and its drawings are not licensed under the AGPL. A modified version you
-  share needs a name and a logo of its own: see [TRADEMARKS.md](TRADEMARKS.md).
+- **Name and logo:** the Pajaritos name and logo are not covered by the code licence.
 
 ## Credits
 
@@ -200,7 +207,7 @@ comederos, y fotos apartadas del entrenamiento. La ficha de cada modelo en Huggi
 | [`landing/`](landing) | La página de presentación en `pajaritos.app` y su Worker |
 | [`tools/`](tools) | Cambio de versión, la compuerta S, las comprobaciones del repositorio y la descarga de modelos |
 | [`tests/`](tests) | Las pruebas: sin navegador (`tests/run_checks.sh`) y en navegadores (`tests/run_all.sh`) |
-| [`docs/`](docs) | La [arquitectura](docs/ARCHITECTURE.md) y la [regla de actualización](docs/UPDATES.md) de la app web, [cómo se publican las versiones](docs/RELEASES.md) y las capturas de arriba (`docs/screenshots/`) |
+| [`docs/`](docs) | La [arquitectura](docs/ARCHITECTURE.md) y la [regla de actualización](docs/UPDATES.md) de la app web, [cómo se publican las versiones](docs/RELEASES.md), las capturas de arriba (`docs/screenshots/`), y el póster de la película y el logo para el tema oscuro (`docs/readme/`) |
 | [`models/`](models) | Los nombres públicos de los modelos y los enlaces a sus fichas en Hugging Face; los archivos de los modelos van en las versiones publicadas |
 
 ### Para empezar a programar
@@ -242,8 +249,7 @@ Analytics; [landing/README.md](landing/README.md) dice exactamente qué carga. P
 - **Código:** software libre bajo la [GNU Affero General Public License, versión 3](LICENSE).
 - **Modelos:** los modelos de especies y los buscadores que entrena Pajaritos usan la licencia
   [CC BY-NC 4.0](LICENSE-MODELS).
-- **Nombre y logo:** «Pajaritos», su logo y sus dibujos no tienen la licencia AGPL. Una versión modificada que
-  compartas necesita nombre y logo propios: mirá [TRADEMARKS.md](TRADEMARKS.md).
+- **Nombre y logo:** el nombre Pajaritos y su logo no están incluidos en la licencia del código.
 
 ### Créditos
 

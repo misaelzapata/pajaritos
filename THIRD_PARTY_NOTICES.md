@@ -1,7 +1,7 @@
 # Third-party notices
 
-Pajaritos' own code is under the AGPL-3.0 ([LICENSE](LICENSE)), its own models under
-[CC BY-NC 4.0](LICENSE-MODELS), and its name, logo and drawings are described in [TRADEMARKS.md](TRADEMARKS.md).
+Pajaritos' own code is under the AGPL-3.0 ([LICENSE](LICENSE)) and its own models under
+[CC BY-NC 4.0](LICENSE-MODELS); the Pajaritos name and logo are not covered by the code licence.
 Everything below is other people's work, used under its own licence. The web app also lists these credits on a
 screen of its own, `app/licencias.html`, with the licence texts in `app/licencias/`.
 
