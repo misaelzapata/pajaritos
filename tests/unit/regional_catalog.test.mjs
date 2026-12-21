@@ -24,9 +24,10 @@ for (const line of read("../tools/models.lock").toString().trim().split("\n")) {
 
 test("local and neighbouring lists share the right package and all other countries use the world list", () => {
   const codes = regions.flatMap(({ countries }) => countries);
-  assert.deepEqual(codes.slice().sort(), ["AR", "GB", "IE", "JP", "US"]);
+  assert.deepEqual(codes.slice().sort(), ["AR", "AT", "AU", "BE", "DE", "DK", "GB", "IE", "JP", "NL", "SE", "US"]);
   assert.equal(new Set(codes).size, codes.length);
   assert.equal(regionForCountry("IE"), regionForCountry("GB"));
+  for (const code of ["NL", "BE", "AT", "DK", "SE"]) assert.equal(regionForCountry(code), regionForCountry("DE"));
   for (const [country, source] of [
     ["UY", "AR"],
     ["PY", "AR"],
@@ -39,10 +40,10 @@ test("local and neighbouring lists share the right package and all other countri
   for (const code of [...codes, "UY", "PY", "CL", "CA", "BR"])
     assert.equal(speciesModelChoice("aiy", true, code), "world");
   for (const preference of ["auto", "ar"]) {
-    for (const code of ["US", "GB", "IE", "JP"]) {
+    for (const code of ["US", "GB", "IE", "JP", "AU", "DE", "NL"]) {
       assert.equal(speciesModelChoice(preference, false, code), regionForCountry(code).id);
     }
-    for (const code of ["AU", "NL", "DE", "BR", "MX", "BO", "FR", "KR"]) {
+    for (const code of ["NZ", "FR", "NO", "BR", "MX", "BO", "KR"]) {
       assert.equal(speciesModelChoice(preference, true, code), "world");
     }
   }

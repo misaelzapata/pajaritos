@@ -1,0 +1,14 @@
+{
+  "current": 3,
+  "versions": [
+    {
+      "version": 3,
+      "name": "birds_au_v3",
+      "file": "bird-species-au-v3.onnx",
+      "bytes": 20126108,
+      "sha256": "5bfa6aa8030c7583e9e8538c7880f0ad2843416c32f593fcca39f4336cf2dfb2",
+      "input_px": 320,
+      "metadata_sha256": "8684194cd35dc35856e57f20e2b7da99126d7e37380c33772cb93f10c8abff4d"
+    }
+  ]
+}

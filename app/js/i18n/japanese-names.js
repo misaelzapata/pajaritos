@@ -1,9 +1,8 @@
 // Scientific names distinguish birds that share a common name, including visits saved in another country.
-import names from "../../locales/ja-birds.js";
+import { ownBirdName } from "./bird-names.js";
 
 export function japaneseName(scientific) {
-  if (!scientific) return "";
-  return Object.hasOwn(names, scientific) ? names[scientific] : "";
+  return ownBirdName("ja", scientific);
 }
 
 // Guide and visit searches accept hiragana, katakana and half-width kana. Stored names stay untouched.

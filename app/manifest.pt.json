@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Pajaritos",
+  "short_name": "Pajaritos",
+  "description": "Aponte o celular para o comedouro: quando chega um passarinho, o app tira uma foto, grava um vídeo e diz quem é. Grátis, e tudo fica em casa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#fff8ec",
+  "lang": "pt-BR",
+  "categories": [
+    "photo",
+    "education",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

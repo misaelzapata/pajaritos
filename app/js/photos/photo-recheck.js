@@ -5,10 +5,14 @@ import { withTimeout, yieldToPage } from "../core/timing.js";
 import { overlap } from "../core/geometry.js";
 import { log } from "../core/log.js";
 import { IS_MULTIVISTA } from "../core/env.js";
+import { IS_MOBILE } from "../core/device.js";
 import { formatPercent, wireClockTime } from "../i18n/format.js";
 import { HISTORY_KEY } from "../storage/local-storage.js";
 import { changeVisit, changeVisitFields, storeVisit, visits } from "../storage/visit-store.js";
-import { isRecorderRunning, recording, watching } from "../state/activity.js";
+import { isRecorderRunning, recording, recordingEndedAt, watching } from "../state/activity.js";
+import { checksPausedForBattery } from "../watch/battery-pause.js";
+import { noteConfirmationLookMs, noteWatchLookMs, recheckPausedForHeat } from "../watch/heat-guard.js";
+import { notePhoneRecheckDone, oldestRecheckedVisit, phoneRecheckWait } from "./recheck-pacing.js";
 import { minScore } from "../state/settings.js";
 import { squareAround } from "../camera/frame.js";
 import { speciesLabels, speciesModel } from "../species/species-model.js";
@@ -25,6 +29,7 @@ import {
   lookMs,
   lookWithTimeout,
   noteConfirmationLook,
+  releaseConfirmationFinderAfterBatch,
   rescaleBirdScore,
   retireConfirmationFinder,
 } from "../finder/finder.js";
@@ -660,15 +665,22 @@ async function recheckVisit(visit, shouldContinue = () => true) {
 // After 45 seconds without motion, or while not watching, recheck one recent visit at a time. Choose the sharpest
 // eligible bird for the cover and recenter it; no bird or confident species uses visits.wasItABird. Count and name
 // birds in each photo, add confidently detected species, and retain per-photo and peak bird counts. Stop on motion
-// and retry later; countedAt marks completed visits so they are counted once.
+// and retry later; countedAt marks completed visits so they are counted once. While the battery runs down it waits,
+// and so does a phone that works too hard; a re-check under way then stops at its next step (battery-pause.js,
+// heat-guard.js). A phone takes visits in small batches with rests between them (recheck-pacing.js).
 async function recheckPhotosWhenIdle() {
+  if (!recording) noteWatchLookMs(lookMs);
   if (recheckRunning || !finder || recording || document.visibilityState !== "visible") return;
-  if (watching && Date.now() - Math.max(lastActivityAt, lastSeenAt || 0) < 45000) return;
-  if (Date.now() - lastRecheckDoneAt < nextVisitMs()) return;
+  if (checksPausedForBattery() || recheckPausedForHeat()) return;
+  const now = Date.now();
+  if (IS_MOBILE && phoneRecheckWait({ now, watching, recordingEndedAt })) return;
+  if (watching && now - Math.max(lastActivityAt, lastSeenAt || 0) < 45000) return;
+  if (now - lastRecheckDoneAt < nextVisitMs()) return;
+  const oldestVisitAt = oldestRecheckedVisit({ now, isPhone: IS_MOBILE, watching });
   const visit = visits.find(
     (candidateVisit) =>
       !candidateVisit.countedAt &&
-      candidateVisit.recordedAt > Date.now() - 3 * 86400e3 &&
+      candidateVisit.recordedAt > oldestVisitAt &&
       (candidateVisit.photo || candidateVisit.thumb),
   );
   if (!visit) return;
@@ -683,7 +695,9 @@ async function recheckPhotosWhenIdle() {
     finder === selectedFinder &&
     document.visibilityState === "visible" &&
     lastActivityAt <= startedAt &&
-    (lastSeenAt || 0) <= startedAt;
+    (lastSeenAt || 0) <= startedAt &&
+    !checksPausedForBattery() &&
+    !recheckPausedForHeat();
   recheckRunning = true;
   const doneWithModel = holdSpeciesModel();
   let completed = false;
@@ -699,6 +713,12 @@ async function recheckPhotosWhenIdle() {
   }
   if (!completed) return;
   lastRecheckDoneAt = Date.now();
+  const restMs = IS_MOBILE ? notePhoneRecheckDone({ now: lastRecheckDoneAt, watching }) : 0;
+  if (restMs) {
+    releaseConfirmationFinderAfterBatch();
+    log(`photo re-check: a batch of visits done, resting ${Math.round(restMs / 60e3)} min`);
+    return;
+  }
   // the next visit waiting gets its turn after the pause, not at the next 20 s check
   setTimeout(recheckPhotosWhenIdle, nextVisitMs());
 }
@@ -711,8 +731,10 @@ async function confirmationLookScore(selectedFinder, frameCanvas) {
   if (recording || selectedFinder !== currentConfirmationFinder()) return null;
   let detections;
   noteConfirmationLook();
+  const lookStartedAt = performance.now();
   try {
     detections = await withTimeout(selectedFinder.detect(frameCanvas, 10, 0.2), 20000);
+    noteConfirmationLookMs(performance.now() - lookStartedAt);
   } catch (error) {
     // A stopped or silent worker is not asked again. The visits behind this one stay listed.
     retireConfirmationFinder(selectedFinder);

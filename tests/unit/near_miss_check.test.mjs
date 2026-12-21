@@ -10,6 +10,7 @@ document.createElement = () => ({ getContext: () => ({ drawImage() {} }) });
 const near = (globalThis.nearMiss = {
   on: true,
   recording: false,
+  batteryPaused: false,
   inZone: true,
   tuned: null,
   loads: 0,
@@ -24,6 +25,7 @@ const mocks = {
   "../camera/look-frames.js": "export const frameOf = () => ({});",
   "../camera/zone.js": "export const inZone = () => globalThis.nearMiss.inZone;",
   "../state/activity.js": "export const recording = false;",
+  "./battery-pause.js": "export const checksPausedForBattery = () => globalThis.nearMiss.batteryPaused;",
   "../state/settings.js": `export const isNearMissCheckOn = () => globalThis.nearMiss.on, minScore = () => 0.5;`,
   "../state/tuning.js": `export const tunedFraction = (key) => globalThis.nearMiss.tuning[key] ?? null,
     tunedMs = (key) => globalThis.nearMiss.tuning[key] ?? null;`,
@@ -107,6 +109,22 @@ test("a box outside the zone is not checked", () => {
 
 test("nothing is checked while a visit records", () => {
   assert.equal(check.nearMissSkip({ ...due, isRecording: true }), "recording");
+});
+
+test("while the battery runs down, no box gets a look and the tuned finder is not loaded", async (t) => {
+  assert.equal(check.nearMissSkip({ ...due, batteryPaused: true }), "battery falling");
+  assert.equal(check.nearMissSkip({ ...due, batteryPaused: true, ready: false }), "battery falling");
+  Object.assign(near, { batteryPaused: true, tuned: null, loads: 0, looks: 0 });
+  at(t, 60000);
+  assert.equal(await check.checkNearMiss(box(0.29), "basic"), null);
+  near.tuned = tunedFinder(0.95);
+  at(t, 60000);
+  assert.equal(await check.checkNearMiss(box(0.29), "basic"), null);
+  assert.deepEqual([near.loads, near.looks], [0, 0]);
+  near.batteryPaused = false;
+  at(t, 60000);
+  assert.equal((await check.checkNearMiss(box(0.29), "basic")).confirmed, true, "it looks again once resumed");
+  assert.equal(near.looks, 1);
 });
 
 test("at most one check every 3 s", async (t) => {

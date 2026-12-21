@@ -1,6 +1,6 @@
 // The family's species album and suggestions from the national checklist.
 import { escapeHtml } from "../core/dom.js";
-import { japaneseName } from "../i18n/japanese-names.js";
+import { hasOwnBirdNames, ownBirdName } from "../i18n/bird-names.js";
 import { displayLocale, language, t } from "../i18n/i18n.js";
 
 function shareOfAlbum(count, total) {
@@ -26,7 +26,7 @@ export function speciesAlbumProgressHtml({ seenCount, total }) {
 export function speciesAlbumMissingHtml(list, { missing }) {
   if (!missing.length) return "";
   const name = (entry) => {
-    if (language === "ja") return japaneseName(entry.scientific) || entry.en;
+    if (hasOwnBirdNames(language)) return ownBirdName(language, entry.scientific) || entry.en;
     return language === "en" ? entry.en : entry.es;
   };
   return `<details class="album-missing"><summary>${t("stats.stillToSee", {

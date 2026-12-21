@@ -1,5 +1,5 @@
 // The species card of an identified bird: its likeliest species, its photo, the other likely species and its facts.
-import { japaneseName } from "../i18n/japanese-names.js";
+import { hasOwnBirdNames, ownBirdName } from "../i18n/bird-names.js";
 import { displayLocale, language, t } from "../i18n/i18n.js";
 import { speciesLabels, speciesModel } from "../species/species-model.js";
 import { birdLengthsCm } from "../species/distance.js";
@@ -13,7 +13,7 @@ const CONFIDENCE_LEVELS = [
 ];
 export function speciesNameAt(speciesIndex) {
   const [scientific, en, es] = speciesLabels[speciesIndex];
-  if (language === "ja") return japaneseName(scientific) || en || es;
+  if (hasOwnBirdNames(language)) return ownBirdName(language, scientific) || en || es;
   return (language === "en" ? en : es) || en;
 }
 // Offline species details use AVONET body lengths and Argentine iNaturalist research-grade observation counts: the

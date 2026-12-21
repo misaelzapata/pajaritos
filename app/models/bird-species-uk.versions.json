@@ -1,5 +1,5 @@
 {
-  "current": 5,
+  "current": 6,
   "versions": [
     {
       "version": 5,
@@ -9,6 +9,15 @@
       "sha256": "60fc5c05854631b74cde576310ab4fbec2f050f88077e4f6c7e151ce2d55bc19",
       "input_px": 320,
       "metadata_sha256": "d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974"
+    },
+    {
+      "version": 6,
+      "name": "birds_uk_v6",
+      "file": "bird-species-uk-v6.onnx",
+      "bytes": 19229408,
+      "sha256": "e7f05f6da34e3af886dd022c4222d49be283d7d3a5f6e2772e07339a6a278f43",
+      "input_px": 320,
+      "metadata_sha256": "18867a69ebe72c55b56dd3a32c1279255e6549d8413d3b2d10656d06bdfef0ef"
     }
   ]
 }

@@ -35,6 +35,10 @@ const flags = {
     '<rect width="30" height="20" fill="#d9222a"/><path fill="#fff" d="M7.5 0h15v20h-15z"/>' +
     '<path fill="#d9222a" d="M15 2l1.4 3 1.5-.8-.7 4 2-2 .4 1.8 2-.2-.7 2.4 1 .4-4 3.2.5 1.6-3.1-.5.1 3.2h-.8l.1-3.2-3.1.5.5-1.6-4-3.2 1-.4-.7-2.4 2 .2.4-1.8 2 2-.7-4 1.5.8z"/>',
   JP: '<rect width="30" height="20" fill="white"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+  BR:
+    '<rect width="30" height="20" fill="#009c3b"/><path fill="#ffdf00" d="M15 2.4 27.4 10 15 17.6 2.6 10z"/>' +
+    '<circle cx="15" cy="10" r="4.9" fill="#002776"/>' +
+    '<path fill="none" stroke="white" stroke-width=".9" d="M10.15 9.1a11 11 0 0 1 9.7 2.1"/>',
 };
 
 export function countryFlag(country) {

@@ -4,6 +4,7 @@ import { language, t } from "../i18n/i18n.js";
 import { showText } from "../i18n/text-bindings.js";
 import { formatDay, formatTime } from "../i18n/format.js";
 import { displayName, displayNameList } from "../i18n/species-names.js";
+import { hasOwnBirdNames } from "../i18n/bird-names.js";
 import { closeDialog, openDialog } from "../ui/dialogs.js";
 import { storedBlobs } from "../storage/visit-store.js";
 import { birdCountSuffix, dataUrlToBlob } from "../visits/visit-info.js";
@@ -33,7 +34,7 @@ export function openPhotoDialog(photo) {
   // Shows both names when a photo contains two species.
   const displayNames =
     photo.species && photo.species.length > 1
-      ? displayNameList(photo.species, language === "ja" ? photo.saved : undefined)
+      ? displayNameList(photo.species, hasOwnBirdNames(language) ? photo.saved : undefined)
       : displayName(photo.name, photo.scientific);
   $("photo-large").src = openPhotoUrl || photo.thumb || "";
   $("photo-caption").textContent =

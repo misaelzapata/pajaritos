@@ -1,5 +1,5 @@
 // Compare each translation to the same Spanish forms, including repeated named values.
-const translations = { en: "English", ja: "Japanese" };
+const translations = { en: "English", ja: "Japanese", pt: "Portuguese" };
 export const LANGUAGES = ["es", ...Object.keys(translations)];
 export const forms = (entry) => (typeof entry === "string" ? { text: entry } : entry);
 export const slots = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();

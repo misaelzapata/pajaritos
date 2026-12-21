@@ -16,8 +16,8 @@
 
 **Pajaritos turns a phone you already own into the camera of your bird feeder.** It watches the feeder, films every
 visit from a moment before the bird lands and keeps the liveliest photo. It suggests names for birds in Argentina,
-the United States, the United Kingdom, Ireland and Japan. It runs in the phone's browser, with no account, no cloud
-and no monthly bill, and the videos never leave your house.
+the United States, the United Kingdom, Ireland, Japan, Australia and north-west Europe. It runs in the phone's
+browser, with no account, no cloud and no monthly bill, and the videos never leave your house.
 
 A smart bird feeder sells a camera, a box, a cloud service and a subscription. An old phone already has a camera, a
 processor that can run the models, a battery and Wi-Fi; Pajaritos is the software that puts them to work.
@@ -53,9 +53,10 @@ from training. Each model's card on Hugging Face, listed in [`models/`](models),
 ## Limits
 
 - **Species names depend on your country.** The app uses your device's time zone and then your browser language's
-  region. Use the flag next to the language to change your country. Argentina, the US and Japan each have a local
-  list. The UK and Ireland share one. Uruguay, Paraguay and Chile use Argentina's list. Canada uses the US list.
-  Other countries use the world list. You can also choose it yourself. The species scores above are for Argentina.
+  region. Use the flag next to the language to change your country. Argentina, the US, Japan and Australia each have a
+  local list. The UK and Ireland share one, and so do Germany, the Netherlands, Belgium, Austria, Denmark and Sweden.
+  Uruguay, Paraguay and Chile use Argentina's list. Canada uses the US list. Other countries use the world list. You
+  can also choose it yourself. The species scores above are for Argentina.
 - **Small birds are hard.** No finder sees a bird under about 32 pixels in the picture it looks at; between 32 and
   64 pixels the built-in finder finds about 12 % of them and DEIM-N 480 ajustado about 46 %. Marking the feeder helps:
   the app then looks at that part of the picture more closely.

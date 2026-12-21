@@ -18,6 +18,8 @@ export function reportedCameraIssue() {
   return cameraIssue || (recordingFailed ? "recorder" : "ok");
 }
 export let recording = false;
+// When the last recording ended (Date.now()), for work that waits a while after one (photos/recheck-pacing.js).
+export let recordingEndedAt = 0;
 export function isRecorderRunning() {
   return recording || prerollRecorders.length > 0 || !!nextPartRecorder;
 }
@@ -42,10 +44,18 @@ export function endStore() {
   if (!storingCount && pendingFinderChange) queueMicrotask(applyPendingFinderChange);
   return previousCount;
 }
+// Work that has to give the phone back the moment a recording starts, such as the confirming finder's load (finder.js).
+const recordingStartListeners = new Set();
+export function onRecordingStart(listener) {
+  recordingStartListeners.add(listener);
+  return () => recordingStartListeners.delete(listener);
+}
 export function setRecording(value) {
   const changed = recording !== value;
   recording = value;
   if (changed) onActivity?.(value ? "recording-on" : "recording-off");
+  if (changed && value) for (const listener of recordingStartListeners) listener();
+  if (changed && !value) recordingEndedAt = Date.now();
   if (!recording && pendingFinderChange) queueMicrotask(applyPendingFinderChange);
   return recording;
 }

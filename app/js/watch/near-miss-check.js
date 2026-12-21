@@ -1,7 +1,8 @@
 // The near-miss check, a beta setting that is off by default. A bird box that COCO-SSD scores too low to record gets
 // one look by the tuned finder on the same frame, and a bird there starts the visit as a sure COCO-SSD box would.
 // COCO-SSD stays the searcher with its own rule unchanged, and the tuned finder still loads on demand and is let go
-// after idle (finder.js). With the setting off nothing here looks or loads.
+// after idle (finder.js). With the setting off nothing here looks or loads, nor while the battery runs down
+// (battery-pause.js).
 import { withTimeout } from "../core/timing.js";
 import { frameHeight, frameWidth, squareAround } from "../camera/frame.js";
 import { frameOf } from "../camera/look-frames.js";
@@ -9,6 +10,7 @@ import { inZone } from "../camera/zone.js";
 import { recording } from "../state/activity.js";
 import { isNearMissCheckOn, minScore } from "../state/settings.js";
 import { tunedFraction, tunedMs } from "../state/tuning.js";
+import { checksPausedForBattery } from "./battery-pause.js";
 import {
   CONFIRMATION_BIRD_SCORE,
   IS_TWO_STEP_ENABLED,
@@ -45,6 +47,7 @@ export function nearMissSkip({
   twoStep,
   watcherId,
   isRecording,
+  batteryPaused = false,
   score,
   threshold,
   isInZone,
@@ -58,6 +61,7 @@ export function nearMissSkip({
   // The tuned finder only vouches for the searcher it is paired with.
   if ((watcherId || "basic") !== "basic") return "not COCO-SSD";
   if (isRecording) return "recording";
+  if (batteryPaused) return "battery falling";
   if (!(score >= floor && score < threshold)) return "out of range";
   if (!isInZone) return "outside the zone";
   if (now - lastAt < intervalMs) return "too soon";
@@ -108,6 +112,7 @@ export async function checkNearMiss(birdBox, watcherId) {
       twoStep: IS_TWO_STEP_ENABLED,
       watcherId,
       isRecording: recording,
+      batteryPaused: checksPausedForBattery(),
       score: birdBox.score,
       threshold: minScore(),
       isInZone: inZone(birdBox),

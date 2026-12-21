@@ -1,5 +1,6 @@
 // Shared by the offline preview and the public phone screen. Sorting uses local calendar days.
-import { foldKana, japaneseName } from "../i18n/japanese-names.js";
+import { foldKana } from "../i18n/japanese-names.js";
+import { hasOwnBirdNames, ownBirdNames } from "../i18n/bird-names.js";
 import { localeTag } from "../i18n/locale.js";
 import { t } from "../i18n/i18n.js";
 import { distinctAlias, foldSpeciesName, matchingEntry, speciesRoot, speciesWords } from "../species/checklist.js";
@@ -31,7 +32,7 @@ export function guideCatalog(list, artwork, reference) {
     const taxon = bird.taxon ?? drawing?.taxon;
     const entry = {
       ...bird,
-      ja: japaneseName(bird.scientific) || bird.en || bird.es,
+      ...ownBirdNames(bird.scientific, bird.en || bird.es),
       cell,
       photo: reference(taxon),
       words,
@@ -66,7 +67,7 @@ export function guideSightings(catalog, records, now) {
         entry: entry || {
           es: es || label || name,
           en: en || label || name,
-          ja: japaneseName(scientific) || label || en || name,
+          ...ownBirdNames(scientific, label || en || name),
           scientific,
           words: [],
           cell: 69,
@@ -119,11 +120,12 @@ function japaneseSearchKey(text) {
 }
 
 export function guideResults(catalog, seen, query, byName, language) {
-  const search = language === "ja" ? japaneseSearchKey(query) : foldSpeciesName(query);
+  const searchKey = language === "ja" ? japaneseSearchKey : foldSpeciesName;
+  const search = searchKey(query);
   const matches = (entry) =>
     !search ||
     entry.words.some((word) => word.includes(search)) ||
-    (language === "ja" && japaneseSearchKey(entry.ja).includes(search));
+    (hasOwnBirdNames(language) && searchKey(entry[language]).includes(search));
   const sortName = (a, b) => a[language].localeCompare(b[language], language);
   const visits = [...seen.values()].filter(({ entry }) => matches(entry));
   visits.sort((a, b) => (byName ? 0 : b.first - a.first) || sortName(a.entry, b.entry));

@@ -3,7 +3,8 @@ portrait and landscape; plus turning the phone without reloading (compared with 
 «Foto» is also checked after a photo with no bird (its buttons, and marking a bird) and after a bird is named.
 
 usage: fit_check.py --url <the app, e.g. with ?diag> --media <folder with clip.mp4 and bird.png> [--out DIR]
-                    [--browsers chromium,webkit,firefox] [--sizes 320x568,...] [--turning-only]
+                    [--browsers chromium,webkit,firefox] [--sizes 320x568,...] [--locale es-AR] [--turning-only]
+--locale is the browser's language, which picks the app's language (es-AR, en-US, ja-JP, pt-BR).
 Writes <out>/report.json and screenshots of every turn (--out: a new temporary folder by default), and prints
 «N problems».
 """
@@ -93,8 +94,11 @@ RECTS = """() => { const o = {};
   return o; }"""
 
 
+LOCALE = "es-AR"
+
+
 def new_context(browser, kind, w, h, phone, extra=None):
-    opts: dict = dict(viewport={"width": w, "height": h}, locale="es-AR", ignore_https_errors=True)
+    opts: dict = dict(viewport={"width": w, "height": h}, locale=LOCALE, ignore_https_errors=True)
     if phone and kind != "firefox":
         opts.update(is_mobile=True, has_touch=True, device_scale_factor=2)
     if phone:
@@ -191,10 +195,10 @@ def walk_screens(page, kind, size, problems, url, media, layout_only=False):
             width, height = page.viewport_size["width"], page.viewport_size["height"]
             if (height >= width or height > 600) and page.locator("#choose-visits").is_visible():
                 check_selection_bar(page, kind, size, problems)
-            if page.locator(".segmented button:has-text('Fotos')").count():
-                page.click(".segmented button:has-text('Fotos')"); page.wait_for_timeout(300)
+            if page.locator("#show-photos").is_visible():
+                page.click("#show-photos"); page.wait_for_timeout(300)
                 collect_problems(page, kind, size, "visits › photos", problems)
-                page.click(".segmented button:has-text('Videos')"); page.wait_for_timeout(300)
+                page.click("#show-videos"); page.wait_for_timeout(300)
             for opener, screen in ((".visit-card .actions button >> nth=0", "video of a visit"),
                                    (".visit-card .thumbnail-button >> nth=0", "photo of a visit"), ("#reel-open", "summary")):
                 if page.locator(opener).count() and not (kind == "webkit" and screen.startswith("video")):  # no video in WebKit's test sessions
@@ -283,16 +287,19 @@ def turn_while_watching(browser, kind, url, out):
 
 
 def main():
+    global LOCALE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--url", required=True, help="the app (with ?diag, as the runner gives it)")
     ap.add_argument("--media", required=True, help="a folder with clip.mp4 and bird.png, for the seeded visits")
     ap.add_argument("--out", default=None, help="the report and the screenshots (default: a new temporary folder)")
     ap.add_argument("--browsers", default="chromium,webkit,firefox")
     ap.add_argument("--sizes", default=",".join(SIZES))
+    ap.add_argument("--locale", default=LOCALE, help="the browser's language, which picks the app's (default es-AR)")
     ap.add_argument("--turning-only", action="store_true", help="only the turning test, observing with the camera on")
     ap.add_argument("--layout-only", action="store_true",
                     help="check layout with synthetic visits; omit photo recognition results that need models")
     a = ap.parse_args()
+    LOCALE = a.locale
     out = pathlib.Path(a.out or tempfile.mkdtemp(prefix="fit_check_"))
     out.mkdir(parents=True, exist_ok=True)
     media = pathlib.Path(a.media)

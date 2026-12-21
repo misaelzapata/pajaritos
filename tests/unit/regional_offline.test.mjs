@@ -101,7 +101,7 @@ test("an existing Argentine install is reused without an automatic Argentina req
 test("only app pages can request a known region and missing packages do not trigger another one", async () => {
   const { worker, select } = fixture();
   await worker.complete();
-  for (const base of ["", null, {}, "bird-species-au", "bird-species-", "../", "bird-species-uk-v5.onnx"]) {
+  for (const base of ["", null, {}, "bird-species-nz", "bird-species-", "../", "bird-species-uk-v5.onnx"]) {
     assert.equal(await select(base), undefined);
   }
   for (const url of [SCOPE + "multivista/", SCOPE + "licencias.html", "https://other.example/"]) {

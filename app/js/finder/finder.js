@@ -11,7 +11,7 @@ import { finderName } from "../i18n/finder-text.js";
 import { showText } from "../i18n/text-bindings.js";
 import { showDownloadStatus, showStatus } from "../ui/status.js";
 import { finderFile } from "../storage/finder-cache.js";
-import { changeFinderWhenIdle, recording, watching } from "../state/activity.js";
+import { changeFinderWhenIdle, onRecordingStart, recording, watching } from "../state/activity.js";
 import { storeSettings } from "../state/settings.js";
 import { loadSpeciesModel } from "../species/species-model.js";
 import { builtInWorker, disableBuiltInWorker, loadBuiltInFinder, noteBuiltInWorkerFailure } from "./built-in-finder.js";
@@ -28,6 +28,7 @@ import {
 import { fetchChosenFinder, fetchChosenFinderIfMissing } from "./chosen-finder.js";
 import { renderFinderList } from "../screens/settings-panel.js";
 import { turnOffSharpPhotos } from "../watch/sharp-photos-off.js";
+import { checksPausedForBattery } from "../watch/battery-pause.js";
 export let finder = null,
   finderLoadRunning = false;
 const lookTimeoutMs = (activeFinder) =>
@@ -340,6 +341,13 @@ function releaseIdleConfirmationFinder() {
   log(`two-step · ${CONFIRMATION_FINDER_NAME} released after ${idleSeconds} s idle`);
 }
 
+// The idle re-check of a phone lets it go at the end of a batch rather than after the idle time (photo-recheck.js).
+export function releaseConfirmationFinderAfterBatch() {
+  if (!confirmationFinder) return;
+  releaseConfirmationFinder();
+  log(`two-step · ${CONFIRMATION_FINDER_NAME} released after a re-check batch`);
+}
+
 // Called before and after each look of the second finder, and when it is loaded: the countdown starts again.
 export function noteConfirmationLook() {
   if (!confirmationFinder) return;
@@ -417,11 +425,15 @@ function confirmationCoolingDown() {
 }
 // The second finder: the one that watches when it is that finder, else its own copy in a second worker, downloaded by
 // itself the first time (the finder that watches stays as chosen). null when this device can't have it now: no
-// connection, no room, a load error. Then visits stay listed, and it is tried again ten minutes later.
+// connection, no room, a load error. Then visits stay listed, and it is tried again ten minutes later. It is not loaded
+// while the battery runs down (battery-pause.js), and a recording that starts during its load ends the load: a load's
+// peak of memory and work at the start of a recording can get the page killed on a slow Android. Neither counts as a
+// failure; the next visit that needs the finder loads it.
 export function loadConfirmationFinder() {
   if (!IS_TWO_STEP_ENABLED) return Promise.resolve(null);
   if (finder && finder.id === CONFIRMATION_FINDER_ID) return Promise.resolve(finder);
   if (recording || confirmationFinder || confirmationCoolingDown()) return Promise.resolve(confirmationFinder);
+  if (checksPausedForBattery()) return Promise.resolve(null);
   if (confirmationRemoved() || $("setting-finder-id").value === CONFIRMATION_FINDER_ID) return Promise.resolve(null);
   return (confirmationFinderLoadPromise ||= (async () => {
     const generation = confirmationGeneration;
@@ -435,7 +447,18 @@ export function loadConfirmationFinder() {
     if (finder?.id === CONFIRMATION_FINDER_ID) return finder;
     const finderLoadStartedAt = performance.now();
     if (generation !== confirmationGeneration) return null;
-    const verifier = await createOnnxFinder(finderEntry, bytes, false);
+    const loadAbort = new AbortController(),
+      stopListening = onRecordingStart(() => loadAbort.abort());
+    let verifier;
+    try {
+      verifier = await createOnnxFinder(finderEntry, bytes, false, loadAbort.signal);
+    } catch (error) {
+      if (!loadAbort.signal.aborted) throw error;
+      log(`two-step · ${CONFIRMATION_FINDER_NAME} load stopped: a recording started`);
+      return null;
+    } finally {
+      stopListening();
+    }
     if (generation !== confirmationGeneration || finder?.id === CONFIRMATION_FINDER_ID) {
       verifier.release?.();
       return finder?.id === CONFIRMATION_FINDER_ID ? finder : null;

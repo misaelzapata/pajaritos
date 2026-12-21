@@ -6,7 +6,17 @@ import { language, t, technicalDetail } from "../i18n/i18n.js";
 import { showText } from "../i18n/text-bindings.js";
 import { closeDialog, dialogStack, openDialog } from "../ui/dialogs.js";
 const WHATS_NEW = [
-  [150, ["whatsNew.betterUsRecognition"]],
+  [
+    150,
+    [
+      "whatsNew.australiaAndNorthwestEurope",
+      "whatsNew.androidRecordsWhileChecking",
+      "whatsNew.iphoneStaysCool",
+      "whatsNew.betterJapanAndUkRecognition",
+      "whatsNew.betterUsRecognition",
+      "whatsNew.portuguese",
+    ],
+  ],
   [
     149,
     [

@@ -2,9 +2,10 @@
 import spanish from "../../locales/es.js";
 import english from "../../locales/en.js";
 import japanese from "../../locales/ja.js";
-import { localeTag, preferredLanguage } from "./locale.js";
+import portuguese from "../../locales/pt.js";
+import { localeTag, pluralLocale, preferredLanguage } from "./locale.js";
 
-const tables = { es: spanish, en: english, ja: japanese };
+const tables = { es: spanish, en: english, ja: japanese, pt: portuguese };
 const pluralRules = {};
 export let language = "es";
 
@@ -37,6 +38,13 @@ export function technicalDetail(value) {
   };
 }
 
+// The plural form a count takes in a language. The text checks use it too.
+export function pluralForm(languageCode, count) {
+  const rules =
+    pluralRules[languageCode] || (pluralRules[languageCode] = new Intl.PluralRules(pluralLocale(languageCode)));
+  return rules.select(count);
+}
+
 export function has(messageId, languageCode = language) {
   return Object.prototype.hasOwnProperty.call(tables[languageCode] || {}, messageId);
 }
@@ -47,9 +55,7 @@ function renderMessage(messageId, values, languageCode) {
   if (message == null) return messageId;
   if (typeof message === "object") {
     const count = values && values.n;
-    const rules =
-      pluralRules[languageCode] || (pluralRules[languageCode] = new Intl.PluralRules(localeTag(languageCode)));
-    message = message["=" + count] ?? message[rules.select(count)] ?? message.other;
+    message = message["=" + count] ?? message[pluralForm(languageCode, count)] ?? message.other;
   }
   return values
     ? message.replace(/\{(\w+)\}/g, (placeholder, valueName) => {

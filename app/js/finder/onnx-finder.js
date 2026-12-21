@@ -76,8 +76,9 @@ function openFinderWorker(threads, bytes, inputSize, isWatchingFinder) {
   };
 }
 
-// isWatchingFinder is false for the separate visit-confirmation finder.
-export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = true) {
+// isWatchingFinder is false for the separate visit-confirmation finder. An abort of signal during the load ends its
+// worker at once, which frees the memory the load was building up, and the call fails with the signal's reason.
+export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = true, signal = null) {
   const inputSizePx = finderEntry.inputSize;
   const inputCanvas = document.createElement("canvas");
   inputCanvas.width = inputCanvas.height = inputSizePx;
@@ -131,8 +132,17 @@ export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = tr
     globalThis.crossOriginIsolated === true &&
     typeof SharedArrayBuffer === "function" &&
     globalThis.navigator?.userAgentData !== undefined;
+  // Browsers before AbortSignal.reason abort with none.
+  const abortReason = () => signal.reason ?? localizedError("error.finderChanged");
+  const abortLoad = () => {
+    released = true;
+    bytes = null;
+    current?.stop(abortReason());
+  };
   let ready;
   try {
+    if (signal?.aborted) throw abortReason();
+    signal?.addEventListener("abort", abortLoad);
     try {
       current = openFinderWorker(twoThreads ? 2 : 1, bytes, inputSizePx, isWatchingFinder);
       ready = await current.loaded;
@@ -143,6 +153,8 @@ export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = tr
   } catch (error) {
     current?.stop(error);
     throw error;
+  } finally {
+    signal?.removeEventListener("abort", abortLoad);
   }
   if (isWatchingFinder) noteLookMs(ready.ms);
   const onnxFinder = {

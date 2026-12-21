@@ -142,7 +142,7 @@ function createScan(options) {
   function javascript(file, source, lineOffset = 0) {
     const ast = parse(source, { ecmaVersion: "latest", sourceType: "module", locations: true, allowHashBang: true });
     const localized =
-      /^locales\/(es|en|ja(?:-birds|-credits|-display)?)\.js$/.test(file) ||
+      /^locales\/(es|en|ja(?:-birds|-credits|-display)?|pt(?:-birds|-credits)?)\.js$/.test(file) ||
       allowlist.excludedSources.some((entry) => entry.translatedValuesOnly && glob(entry.path, file));
     function visit(node, parent, key) {
       if (!node || typeof node !== "object") return;

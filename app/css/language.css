@@ -1,12 +1,16 @@
-/* The country keeps a single flag beside the languages, including in the narrow tour card. */
+/* The four languages sit in two rows, and the country keeps a single flag beside them, as tall as both rows. */
 .is-untranslated body {
   visibility: hidden;
 }
 .language-picker {
   display: grid;
-  grid-template-columns: minmax(66px, 1.1fr) minmax(61px, 1fr) minmax(50px, 0.9fr) 52px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 52px;
   gap: 4px;
   align-items: stretch;
+}
+.language-picker .country-picker {
+  grid-column: 3;
+  grid-row: 1 / span 2;
 }
 .language-picker[hidden],
 #country-problem[hidden],
@@ -80,11 +84,22 @@
 #tour-languages {
   flex: none;
 }
-/* On short phones the tour can sit beside the camera in a column only 206px wide. */
+/* On short phones the tour can sit beside the camera in a column only 206px wide. The flag drops its arrow there, so
+   the languages keep two rows and the step's text keeps its room. */
 @container tour-card (max-width: 252px) {
   #tour-languages {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 40px;
   }
+  #tour-languages .language-flag {
+    font-size: 14px;
+  }
+  #tour-languages .country-picker::after {
+    display: none;
+  }
+}
+/* The first step holds the languages: tighter spacing leaves its text whole on phones. */
+#tour-card:has(#tour-languages:not([hidden])) {
+  gap: 4px;
 }
 #tour-languages .language-flag,
 #tour-languages .country-picker {

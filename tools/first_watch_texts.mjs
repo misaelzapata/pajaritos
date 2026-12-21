@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import es from "../app/locales/es.js";
 import en from "../app/locales/en.js";
 import ja from "../app/locales/ja.js";
+import pt from "../app/locales/pt.js";
 
 const keys = [
   "status.openingApp",
@@ -14,7 +15,7 @@ const keys = [
 
 export function withFirstWatchTexts(html) {
   const data = [];
-  for (const [language, table] of Object.entries({ es, en, ja })) {
+  for (const [language, table] of Object.entries({ es, en, ja, pt })) {
     data.push("          " + language + ": {");
     for (const key of keys) {
       const message = table[key];

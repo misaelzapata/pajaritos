@@ -31,8 +31,8 @@ test("a country using the world list stays distinct from an inconclusive signal"
   for (const [zone, code] of [
     ["America/Sao_Paulo", "BR"],
     ["America/La_Paz", "BO"],
-    ["Australia/Sydney", "AU"],
-    ["Europe/Berlin", "DE"],
+    ["Pacific/Auckland", "NZ"],
+    ["Europe/Paris", "FR"],
     ["Asia/Calcutta", "IN"],
     ["Africa/Asmera", "ER"],
     ["Atlantic/Faeroe", "FO"],
@@ -67,7 +67,8 @@ test("manual country persists across initialization, and automatic is reversible
 
 test("all countries keep their identity and use only the approved local, neighbouring or world list", async () => {
   const { speciesModelChoice } = await import("../../app/js/species/model-loader.js");
-  const local = { AR: "ar", US: "us", GB: "uk", IE: "uk", JP: "jp" };
+  const northWest = Object.fromEntries(["DE", "NL", "BE", "AT", "DK", "SE"].map((code) => [code, "eu-nw"]));
+  const local = { AR: "ar", US: "us", GB: "uk", IE: "uk", JP: "jp", AU: "au", ...northWest };
   const neighbours = { UY: "AR", PY: "AR", CL: "AR", CA: "US" };
   const codes = new Set(countries());
   assert.equal(codes.size, 250);

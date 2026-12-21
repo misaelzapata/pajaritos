@@ -89,7 +89,8 @@ function harness({ isolated = true, shared = true, workerIsolated = isolated, ch
     document: {createElement: () => ({getContext: () => ({})})},
   });
   vm.runInContext(client, page);
-  const open = (watching = true) => page.createOnnxFinder({id: 'tuned', inputSize: 1}, Uint8Array.of(4, 5, 6).buffer, watching);
+  const open = (watching = true, signal = null) =>
+    page.createOnnxFinder({id: 'tuned', inputSize: 1}, Uint8Array.of(4, 5, 6).buffer, watching, signal);
   return {open, workers, scripts, models, timers, calls, recoveries, monitored};
 }
 
@@ -194,6 +195,28 @@ test('a rejected replacement load stops both workers and recovers the watching f
   assert.deepEqual(h.recoveries, [[finder, 'worker-stopped']]);
   await assert.rejects(finder.detect(frame(255)), /finderChanged/);
   assert.equal(h.timers.size, 0);
+});
+
+test('an aborted load stops its worker at once and starts no one-thread replacement', async () => {
+  const h = harness({fail: 'loadHang'});
+  const loadAbort = new AbortController();
+  const loading = h.open(false, loadAbort.signal);
+  assert.equal(h.workers.length, 1);
+  assert.equal(h.timers.size, 1, 'the load waits with its time limit');
+  loadAbort.abort();
+  await assert.rejects(loading, {name: 'AbortError'});
+  assert.equal(h.workers.length, 1, 'no replacement worker');
+  assert.equal(h.workers[0].stopped, true);
+  assert.equal(h.timers.size, 0);
+  const aborted = new AbortController();
+  aborted.abort();
+  await assert.rejects(h.open(false, aborted.signal), {name: 'AbortError'});
+  assert.equal(h.workers.length, 1, 'an aborted signal opens no worker');
+  const finished = new AbortController();
+  const finder = await harness().open(false, finished.signal);
+  finished.abort();
+  assert.deepEqual(Array.from(await finder.detect(frame(255)), box => box.class), ['person', 'bird', 'dog'],
+    'an abort after the load leaves the finder alone');
 });
 
 test('release stops a pending look without starting a replacement', async () => {

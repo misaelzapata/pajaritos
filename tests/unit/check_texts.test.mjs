@@ -11,14 +11,15 @@ function fixture(t, es, en, caller = 't("test.note");') {
   t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
   fs.mkdirSync(path.join(folder, "locales"));
   fs.mkdirSync(path.join(folder, "js/i18n"), { recursive: true });
-  for (const [language, table] of Object.entries({ es, en, ja: es })) {
+  for (const [language, table] of Object.entries({ es, en, ja: es, pt: es })) {
     fs.writeFileSync(path.join(folder, `locales/${language}.js`), `export default ${JSON.stringify(table)};\n`);
   }
   fs.writeFileSync(path.join(folder, "js/caller.js"), caller);
   fs.writeFileSync(path.join(folder, "index.html"), "<!doctype html><html><body></body></html>");
   fs.writeFileSync(
     path.join(folder, "js/i18n/i18n.js"),
-    'export function setLanguage() {} export function msg(id) {return {messageId:id};} export function t() {return "changed";}\n',
+    'export function setLanguage() {} export function msg(id) {return {messageId:id};} export function t() {return "changed";}\n' +
+      "export function pluralForm(language, n) {return new Intl.PluralRules(language).select(n);}\n",
   );
   return folder;
 }
@@ -58,8 +59,8 @@ test("placeholder names and plural forms must agree", async (t) => {
 test("the actual runtime render is compared with each table", async (t) => {
   const folder = fixture(t, { "test.note": "Before {name}" }, { "test.note": "After {name}" });
   const result = await checkTexts(folder);
-  assert.equal(result.renders, 18);
-  assert.equal(result.faults.length, 18);
+  assert.equal(result.renders, 24);
+  assert.equal(result.faults.length, 24);
   assert.ok(result.faults.every((fault) => fault.includes('rendered "changed", expected')));
 });
 

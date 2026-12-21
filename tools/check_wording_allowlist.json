@@ -14,6 +14,12 @@
       "reason": "The maker's mark of «Acerca de»."
     },
     {
+      "path": "app/locales/pt.js",
+      "rule": "home",
+      "text": "\"Feito em Córdoba\"",
+      "reason": "The maker's mark of «Acerca de»."
+    },
+    {
       "path": "landing/locales/es.json",
       "rule": "home",
       "text": "\"Hecho en Córdoba\"",

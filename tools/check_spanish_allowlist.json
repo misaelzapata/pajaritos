@@ -8,12 +8,22 @@
     },
     {
       "path": "models/bird-species-uk.json",
-      "sha256": "d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974",
+      "sha256": "18867a69ebe72c55b56dd3a32c1279255e6549d8413d3b2d10656d06bdfef0ef",
       "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
     },
     {
       "path": "models/bird-species-jp.json",
-      "sha256": "3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87",
+      "sha256": "544a42cdefa37154f43dedfed6b028885b71885f0aa0f0ac5957193e4384920f",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-eu-nw.json",
+      "sha256": "4a3be297126d1e6807323b4ca7450440dd2dba60b03979323b29a466b7723a1f",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-au.json",
+      "sha256": "8684194cd35dc35856e57f20e2b7da99126d7e37380c33772cb93f10c8abff4d",
       "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
     },
     {
@@ -518,6 +528,12 @@
       "kinds": ["property"],
       "values": ["Telespiza ultima"],
       "reason": "The scientific name of the Nihoa Finch is the key to its Japanese common name."
+    },
+    {
+      "path": "locales/pt-birds.js",
+      "kinds": ["property"],
+      "values": ["Telespiza ultima"],
+      "reason": "The scientific name of the Nihoa Finch is the key to its Portuguese common name."
     },
     {
       "path": "licencias.html",

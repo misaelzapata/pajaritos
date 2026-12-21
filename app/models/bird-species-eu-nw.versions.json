@@ -1,0 +1,14 @@
+{
+  "current": 5,
+  "versions": [
+    {
+      "version": 5,
+      "name": "birds_eu-nw_v5",
+      "file": "bird-species-eu-nw-v5.onnx",
+      "bytes": 19500980,
+      "sha256": "32a6bb9804aabab16c82d8a1121f455291f48e22ebaceefe8721c11c8cdc1037",
+      "input_px": 320,
+      "metadata_sha256": "4a3be297126d1e6807323b4ca7450440dd2dba60b03979323b29a466b7723a1f"
+    }
+  ]
+}

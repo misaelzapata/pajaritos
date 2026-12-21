@@ -7,6 +7,7 @@ import { showText } from "../i18n/text-bindings.js";
 import { formatDay } from "../i18n/format.js";
 import { dayCaption } from "./date-periods.js";
 import { displayName, displayNameList } from "../i18n/species-names.js";
+import { hasOwnBirdNames } from "../i18n/bird-names.js";
 import { closeDialog, openDialog } from "../ui/dialogs.js";
 import { visits } from "../storage/visit-store.js";
 import { watching } from "../state/activity.js";
@@ -28,7 +29,7 @@ let reelScope = new Set();
 // Keep the saved species from the selected day even if this phone now uses another list.
 const reelBirds = new Map();
 function reelName(name) {
-  return displayName(name, language === "ja" ? reelBirds.get(name)?.sci : undefined);
+  return displayName(name, hasOwnBirdNames(language) ? reelBirds.get(name)?.sci : undefined);
 }
 function availableForReel(visit) {
   return isVisitListed(visit) && reelScope.has(String(visit.id));
@@ -304,7 +305,7 @@ export function initReelCreation() {
         !selectedSpecies.length
           ? [title, reelCounts(includedVisits.length, speciesCount)]
           : [
-              displayNameList(selectedSpecies, language === "ja" ? [...reelBirds.values()] : undefined),
+              displayNameList(selectedSpecies, hasOwnBirdNames(language) ? [...reelBirds.values()] : undefined),
               `${title} · ${reelVisitCount(includedVisits.length)}`,
             ],
         2000,

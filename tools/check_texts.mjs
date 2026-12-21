@@ -171,9 +171,7 @@ function renderTables(tables, runtime, faults) {
       for (const n of numbers) {
         const values = sampleValues(entry, n);
         let chosen =
-          typeof entry === "string"
-            ? entry
-            : (entry[`=${n}`] ?? entry[new Intl.PluralRules(language).select(n)] ?? entry.other);
+          typeof entry === "string" ? entry : (entry[`=${n}`] ?? entry[runtime.pluralForm(language, n)] ?? entry.other);
         const expected = chosen.replace(/\{(\w+)\}/g, (all, key) => (own(values, key) ? values[key] : all));
         const actual = runtime.t(id, values);
         renders += 1;

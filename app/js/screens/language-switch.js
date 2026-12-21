@@ -10,6 +10,7 @@ export function initLanguageButtons() {
       ["es", t("language.spanish")],
       ["en", t("language.english")],
       ["ja", japanese.name],
+      ["pt", t("language.portuguese")],
     ]) {
       const button = document.createElement("button");
       button.type = "button";

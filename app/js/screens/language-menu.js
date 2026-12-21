@@ -5,14 +5,19 @@ import { language, t } from "../i18n/i18n.js";
 import japanese from "../../locales/ja-display.js";
 
 // Each language shows the flag of the country its texts are written for.
-const LANGUAGE_FLAGS = { es: "AR", en: "US", ja: "JP" };
+const LANGUAGE_FLAGS = { es: "AR", en: "US", ja: "JP", pt: "BR" };
 let closeMenu = null;
 
 // A saved page from before the flag has none; the language must still change there.
 export function renderLanguageFlag() {
   const button = $("language-open");
   if (!button) return;
-  const name = { es: t("language.spanish"), en: t("language.english"), ja: japanese.name }[language];
+  const name = {
+    es: t("language.spanish"),
+    en: t("language.english"),
+    ja: japanese.name,
+    pt: t("language.portuguese"),
+  }[language];
   button.innerHTML = countryFlag(LANGUAGE_FLAGS[language] || LANGUAGE_FLAGS.es);
   button.setAttribute("aria-label", t("language.current", { language: name }));
   button.title = button.getAttribute("aria-label");

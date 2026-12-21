@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="is-untranslated" lang="es-AR" data-version="v150">
+<html class="is-untranslated" lang="es-AR" data-version="v150.1">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,6 +32,7 @@
     <meta property="og:locale" content="es_AR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="pt_BR" />
     <meta property="og:image" content="https://pajaritos.app/img/share/visits.es.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -67,7 +68,7 @@
             "@type": "WebSite",
             "name": "Pajaritos",
             "url": "https://pajaritos.app/",
-            "inLanguage": ["es", "en", "ja"]
+            "inLanguage": ["es", "en", "ja", "pt"]
           },
           {
             "@type": "SoftwareApplication",
@@ -267,6 +268,12 @@
             "status.openingAfterJoin": "接続しました。カメラを開いています…",
             "status.openingCamera": "カメラを開いています…",
           },
+          pt: {
+            "status.openingApp": "Abrindo o Pajaritos…",
+            "joining.connectingToTheComputer": "Conectando ao computador…",
+            "status.openingAfterJoin": "Conectado. Abrindo a câmera…",
+            "status.openingCamera": "Abrindo a câmera…",
+          },
         };
         const line = document.getElementById("first-status");
         const fragment = new URLSearchParams(location.hash.slice(1));
@@ -344,6 +351,7 @@
     <link rel="modulepreload" href="locales/en.js" />
     <link rel="modulepreload" href="locales/es.js" />
     <link rel="modulepreload" href="locales/ja.js" />
+    <link rel="modulepreload" href="locales/pt.js" />
     <script type="module" id="pre-paint">
       import { migrateLocalStorage } from "./js/storage/data-migration.js";
       import { localeTag, preferredLanguage } from "./js/i18n/locale.js";
@@ -388,7 +396,11 @@
         // Locale files have no imports, so recovery does not depend on the main module graph.
         const recoveryText = async () => {
           const locale = document.documentElement.lang;
-          const choices = locale === "ja-JP" ? ["ja", "en", "es"] : locale === "en-US" ? ["en", "es"] : ["es"];
+          const choices = {
+            "ja-JP": ["ja", "en", "es"],
+            "pt-BR": ["pt", "en", "es"],
+            "en-US": ["en", "es"],
+          }[locale] || ["es"];
           for (const languageCode of choices) {
             try {
               const { default: messages } = await import("./locales/" + languageCode + ".js");
@@ -2242,6 +2254,7 @@
     <link rel="modulepreload" href="js/i18n/language-switch.js" />
     <link rel="modulepreload" href="js/i18n/species-names.js" />
     <link rel="modulepreload" href="js/i18n/japanese-names.js" />
+    <link rel="modulepreload" href="js/i18n/bird-names.js" />
     <link rel="modulepreload" href="js/motion/frame-reader.js" />
     <link rel="modulepreload" href="js/motion/motion.js" />
     <link rel="modulepreload" href="js/multivista/connection-modes.js" />
@@ -2263,6 +2276,7 @@
     <link rel="modulepreload" href="js/photos/cover-choice.js" />
     <link rel="modulepreload" href="js/photos/photo-crop.js" />
     <link rel="modulepreload" href="js/photos/photo-recheck.js" />
+    <link rel="modulepreload" href="js/photos/recheck-pacing.js" />
     <link rel="modulepreload" href="js/photos/sharpness.js" />
     <link rel="modulepreload" href="js/photos/video-cover.js" />
     <link rel="modulepreload" href="js/photos/visit-photos.js" />
@@ -2369,9 +2383,11 @@
     <link rel="modulepreload" href="js/visits/unreadable-videos.js" />
     <link rel="modulepreload" href="js/visits/visit-info.js" />
     <link rel="modulepreload" href="js/visits/visit-run.js" />
+    <link rel="modulepreload" href="js/watch/battery-pause.js" />
     <link rel="modulepreload" href="js/watch/camera-changes.js" />
     <link rel="modulepreload" href="js/watch/camera-recovery.js" />
     <link rel="modulepreload" href="js/watch/finder-duty.js" />
+    <link rel="modulepreload" href="js/watch/heat-guard.js" />
     <link rel="modulepreload" href="js/watch/look-region.js" />
     <link rel="modulepreload" href="js/watch/near-miss-check.js" />
     <link rel="modulepreload" href="js/watch/phone-looks.js" />
@@ -2386,6 +2402,7 @@
     <link rel="modulepreload" href="lib/msgpack.min.js" />
     <link rel="modulepreload" href="locales/ja-display.js" />
     <link rel="modulepreload" href="locales/ja-birds.js" />
+    <link rel="modulepreload" href="locales/pt-birds.js" />
     <script type="module" id="static-text-start">
       import { initStaticText } from "./js/i18n/text-bindings.js";
       initStaticText();

@@ -39,7 +39,8 @@ function fillGroups(groups) {
     },
     changeLanguage: (code, chosen) => changes.push([code, chosen]),
     japanese: { name: "日本語" },
-    t: (id) => ({ "language.spanish": "Español", "language.english": "English" })[id],
+    t: (id) =>
+      ({ "language.spanish": "Español", "language.english": "English", "language.portuguese": "Português" })[id],
     countryPicker: { createCountryPicker: () => ({ tag: "label", className: "country-picker" }) },
   });
   vm.runInContext(code, context);
@@ -102,18 +103,19 @@ test("the header holds the flag button, and its menu holds a language group", ()
   );
 });
 
-test("the menu's group gets the same three languages and country flag as the others", () => {
+test("the menu's group gets the same four languages and country flag as the others", () => {
   const groups = pickerGroups();
   assert.ok(groups.some((group) => group.id === "header-languages"));
   fillGroups(groups);
   for (const group of groups) {
-    const [es, en, ja, country] = group.children;
+    const [es, en, ja, pt, country] = group.children;
     assert.deepEqual(
-      [es, en, ja].map((button) => [button.className, button.dataset.language, button.lang, button.textContent]),
+      [es, en, ja, pt].map((button) => [button.className, button.dataset.language, button.lang, button.textContent]),
       [
         ["language-flag", "es", "es", "Español"],
         ["language-flag", "en", "en", "English"],
         ["language-flag", "ja", "ja", "日本語"],
+        ["language-flag", "pt", "pt", "Português"],
       ],
     );
     assert.equal(country.className, "country-picker");
@@ -127,9 +129,11 @@ test("a language in the menu is chosen and saved like the one in Settings", () =
   const headerGroup = groups.find((group) => group.id === "header-languages");
   headerGroup.children[1].onclick();
   headerGroup.children[2].onclick();
+  headerGroup.children[3].onclick();
   assert.deepEqual(changes, [
     ["en", true],
     ["ja", true],
+    ["pt", true],
   ]);
 });
 
@@ -139,6 +143,7 @@ test("the flag shows the current language, with its name in the button's label",
     ["es", "AR", "Español"],
     ["en", "US", "English"],
     ["ja", "JP", "日本語"],
+    ["pt", "BR", "Português"],
   ]) {
     setLanguage(code);
     renderLanguageFlag();

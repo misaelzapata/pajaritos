@@ -9,10 +9,11 @@ import { JAPANESE_RULES } from "./japanese.mjs";
 
 // The author is described by what the app does, never as a third person.
 const AUTHOR =
-  /\b(?:the|our)\s+(?:developer|maintainer|author|owner)\b|\b(?:developer|maintainer|owner)['’]s\b|\b(?:el|la|del|al)\s+(?:desarrollador|desarrolladora|autor|autora)\b/iu;
+  /\b(?:the|our)\s+(?:developer|maintainer|author|owner)\b|\b(?:developer|maintainer|owner)['’]s\b|\b(?:el|la|del|al)\s+(?:desarrollador|desarrolladora|autor|autora)\b|\b(?:o|a|do|da|ao)\s+(?:desenvolvedor|desenvolvedora|autor|autora)\b/iu;
 
-// A bird on screen is «pajarito» or «ave», never «pájaro»; species' own names are data and are not in these files.
-const BIRD_WORD = /\bp[áa]jaros?\b/iu;
+// A bird on screen is «pajarito» or «ave», never «pájaro», and in Portuguese «passarinho» or «ave», never «pássaro».
+// Species' own names are data: a name table's species named so are allowed one by one.
+const BIRD_WORD = /\bp[áa]jaros?\b|\bp[áa]ssaros?\b/iu;
 
 // A number of species, written as digits, as words or as a placeholder; the counts of the visits' own birds say
 // «birds» without «of» and are not species.
@@ -23,6 +24,8 @@ const SPECIES_COUNT = new RegExp(
       .source,
     /\b(?:mil|thousand)\s+(?:aves|birds|especies|species)\s+(?:de|of)\b/u.source,
     /\{\w+\}\s+(?:especies|species|aves\s+del?|birds\s+of)\b/u.source,
+    /(?:\b\d[\d.,]*\+?|\{\w+\})\s+(?:espécies|aves\s+d[aeo]s?\b)/u.source,
+    /\b(?:mais\s+de|cerca\s+de|quase)\s+(?:mil|milhares\s+de|centenas\s+de|\d[\d.,]*)\s+(?:aves|espécies)/u.source,
   ].join("|"),
   "iu",
 );

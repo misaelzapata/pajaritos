@@ -66,6 +66,8 @@ function fixture(t, { ready = true, linked = false } = {}) {
       return api.currentConfirmationFinder();
     },
     noteConfirmationLook() {},
+    noteConfirmationLookMs() {},
+    performance,
     retireConfirmationFinder(failed) {
       if (failed !== state.confirmationFinder) return;
       state.confirmationFinder = null;

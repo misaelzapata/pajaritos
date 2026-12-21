@@ -18,7 +18,11 @@ models/coco/round34/group1-shard4of5 4194304 6fca1c05be378774d5aa36afda01be89087
 models/coco/round34/group1-shard5of5 1257312 e8b0a19e2be5436da62873faf1033742045e30a1fc122e47f968bec117b2e2c5 models-4 bird-finder-ssdlite-v1-group1-shard5of5
 models/bird-species-us.json 80437 e9f459be9cc4e3d7507cb4351cdd2157bf15f948dd847fb52be6d0efbdfdcd02 models-6 bird-species-us-v7.json
 models/bird-species-us-v7.onnx 21678680 eda42ef6986123791a0de5172b65551ba6697136a323a13e836dfd0aa18bfd83 models-6 bird-species-us-v7.onnx
-models/bird-species-uk.json 43291 d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974 models-4 bird-species-uk-v5.json
-models/bird-species-uk-v5.onnx 19229408 60fc5c05854631b74cde576310ab4fbec2f050f88077e4f6c7e151ce2d55bc19 models-4 bird-species-uk-v5.onnx
-models/bird-species-jp.json 33899 3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87 models-4 bird-species-jp-v5.json
-models/bird-species-jp-v5.onnx 18491552 c2e7bc4663f4e9df214d6b605a42b7e7ee91de991ed51b44b6dbda1e792247cf models-4 bird-species-jp-v5.onnx
+models/bird-species-uk.json 43312 18867a69ebe72c55b56dd3a32c1279255e6549d8413d3b2d10656d06bdfef0ef models-7 bird-species-uk-v6.json
+models/bird-species-uk-v6.onnx 19229408 e7f05f6da34e3af886dd022c4222d49be283d7d3a5f6e2772e07339a6a278f43 models-7 bird-species-uk-v6.onnx
+models/bird-species-jp.json 33921 544a42cdefa37154f43dedfed6b028885b71885f0aa0f0ac5957193e4384920f models-7 bird-species-jp-v6.json
+models/bird-species-jp-v6.onnx 18491552 df7579bdacb3ed88dcbddc4bfa1ca73d84d73c5f4b69517583dcf4ed5060a068 models-7 bird-species-jp-v6.onnx
+models/bird-species-eu-nw.json 47108 4a3be297126d1e6807323b4ca7450440dd2dba60b03979323b29a466b7723a1f models-7 bird-species-eu-nw-v5.json
+models/bird-species-eu-nw-v5.onnx 19500980 32a6bb9804aabab16c82d8a1121f455291f48e22ebaceefe8721c11c8cdc1037 models-7 bird-species-eu-nw-v5.onnx
+models/bird-species-au.json 59798 8684194cd35dc35856e57f20e2b7da99126d7e37380c33772cb93f10c8abff4d models-7 bird-species-au-v3.json
+models/bird-species-au-v3.onnx 20126108 5bfa6aa8030c7583e9e8538c7880f0ad2843416c32f593fcca39f4336cf2dfb2 models-7 bird-species-au-v3.onnx

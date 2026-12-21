@@ -1,5 +1,5 @@
 // Localized species names and search text.
-import { japaneseName } from "./japanese-names.js";
+import { hasOwnBirdNames, ownBirdName } from "./bird-names.js";
 import { language, t } from "./i18n.js";
 import { selectedRegion } from "../species/selected-list.js";
 import { regionalCatalog } from "../species/regional-package.js";
@@ -8,7 +8,8 @@ import { refreshStats } from "../screens/stats-panel.js";
 import { renderVisits } from "../screens/visits-list.js";
 export const englishSpeciesNames = new Map();
 const namesByRegion = new Map();
-const japaneseSpeciesNames = new Map();
+// A stored name, in Spanish or English, to the scientific names of the labels that carry it, in list order.
+const scientificNames = new Map();
 // Shares the pending loadSpeciesNames request across callers.
 const speciesNamesLoads = new Map();
 export function loadSpeciesNames() {
@@ -28,7 +29,7 @@ export function loadSpeciesNames() {
       if (modelCatalogs[0]) {
         const names = new Map();
         for (const [scientific, en, es] of modelCatalogs[0].labels) {
-          if (es && en) names.set(es, { en, ja: japaneseName(scientific) });
+          if (es && en) names.set(es, { en, scientific });
         }
         namesByRegion.set(region, names);
       }
@@ -37,8 +38,8 @@ export function loadSpeciesNames() {
           if (label && label[1]) {
             const [scientific, en, es] = label;
             if (es && !englishSpeciesNames.has(es)) englishSpeciesNames.set(es, en);
-            const ja = japaneseName(scientific);
-            if (ja && !japaneseSpeciesNames.has(es || en)) japaneseSpeciesNames.set(es || en, ja);
+            if (!scientificNames.has(es || en)) scientificNames.set(es || en, []);
+            if (scientific) scientificNames.get(es || en).push(scientific);
           }
       if (language !== "es") {
         renderVisits();
@@ -54,19 +55,21 @@ export function displayName(speciesNameText, scientific) {
   if (speciesNameText && !isNamedSpecies(speciesNameText)) return t("visits.unidentified");
   if (!speciesNameText || language === "es") return speciesNameText;
   const local = namesByRegion.get(selectedRegion())?.get(speciesNameText);
-  if (language === "ja") {
-    if (scientific) return japaneseName(scientific) || speciesNameText;
-    const ja = local?.ja || japaneseSpeciesNames.get(speciesNameText);
-    if (ja) return ja;
+  if (hasOwnBirdNames(language)) {
+    if (scientific) return ownBirdName(language, scientific) || speciesNameText;
+    const own = [local?.scientific, ...(scientificNames.get(speciesNameText) || [])]
+      .map((labelName) => ownBirdName(language, labelName))
+      .find(Boolean);
+    if (own) return own;
   }
   return local?.en || englishSpeciesNames.get(speciesNameText) || speciesNameText;
 }
 
 // Keep the stored Spanish and English labels intact. The scientific name travels with the visit.
 export function speciesName(species) {
-  if (language === "ja") {
+  if (hasOwnBirdNames(language)) {
     const scientific = species.sci || species.scientific;
-    if (scientific) return japaneseName(scientific) || species.en || species.es;
+    if (scientific) return ownBirdName(language, scientific) || species.en || species.es;
     return displayName(species.es || species.en);
   }
   return (language === "en" && species.en) || species.es || species.en;
@@ -76,7 +79,7 @@ export function displayNameList(speciesNames, saved = []) {
   return joinDisplayNames(
     speciesNames.map((name) => {
       const stored = saved.find((entry) => (entry?.es || entry?.en) === name);
-      if (language === "ja" && stored) return speciesName(stored);
+      if (hasOwnBirdNames(language) && stored) return speciesName(stored);
       return language === "en" && stored?.en ? stored.en : displayName(name);
     }),
   );

@@ -39,12 +39,15 @@
     <script type="module">
       import { localeTag, preferredLanguage } from "./js/i18n/locale.js";
       import credits from "./locales/ja-credits.js";
+      import portuguese from "./locales/pt-credits.js";
 
       for (const node of document.querySelectorAll("[data-credit]")) node.textContent = credits[node.dataset.credit];
+      for (const node of document.querySelectorAll("[data-pt-credit]")) node.textContent = portuguese[node.dataset.ptCredit];
       // Keep the full third-party notices in one place, including the component names as published.
-      const original = document.getElementById("original-notices");
-      for (const section of document.querySelectorAll("main.en > h2, main.en > ul")) {
-        original.append(section.cloneNode(true));
+      for (const original of document.querySelectorAll(".original-notices")) {
+        for (const section of document.querySelectorAll("main.en > h2, main.en > ul")) {
+          original.append(section.cloneNode(true));
+        }
       }
       function applyLanguage() {
         let saved;
@@ -149,16 +152,19 @@
         border-radius: 16px;
         padding: 12px 14px;
       }
-      #original-notices,
-      main.ja summary {
+      .original-notices,
+      main.ja summary,
+      main.pt summary {
         margin-top: 16px;
       }
-      main.ja summary {
+      main.ja summary,
+      main.pt summary {
         min-height: 44px;
         cursor: pointer;
       }
       html:not([lang^="en"]) main.en,
       html:not([lang^="ja"]) main.ja,
+      html:not([lang^="pt"]) main.pt,
       html:not([lang^="es"]) main.es {
         display: none;
       }
@@ -218,6 +224,14 @@
         <li>Nombres comunes y observaciones por región · iNaturalist</li>
         <li>
           <span data-credit="sourceEs"></span> · Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer"
+            >IOC World Bird List 15.2</a
+          >
+          ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
+        <li>
+          Nombres en portugués de Brasil · iNaturalist y Gill, Donsker &amp; Rasmussen (2026) ·
           <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer"
             >IOC World Bird List 15.2</a
           >
@@ -304,6 +318,14 @@
           ·
           <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
         </li>
+        <li>
+          Brazilian Portuguese names · iNaturalist and Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer"
+            >IOC World Bird List 15.2</a
+          >
+          ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
         <li>Time zones by country · IANA tzdb · public domain</li>
         <li>
           Reference photos of the very common species · iNaturalist contributors · CC0 1.0 or
@@ -356,7 +378,37 @@
       </ul>
       <details>
         <summary data-credit="all"></summary>
-        <div id="original-notices" lang="en"></div>
+        <div class="original-notices" lang="en"></div>
+      </details>
+    </main>
+    <main class="pt" lang="pt-BR">
+      <a class="back-link" href="./" data-pt-credit="back"></a>
+      <h1 data-pt-credit="title"></h1>
+      <p>© 2026 Misael Zapata</p>
+      <h2 data-pt-credit="terms"></h2>
+      <ul>
+        <li><span data-pt-credit="program"></span> · <a href="licencias/AGPL-3.0.txt">AGPL-3.0</a></li>
+        <li><span data-pt-credit="birds"></span> <a href="licencias/CC-BY-NC-4.0.txt">CC BY-NC 4.0</a></li>
+        <li><span data-pt-credit="brand"></span> <a href="licencias/Pajaritos.txt" data-pt-credit="readMore"></a></li>
+      </ul>
+      <h2 data-pt-credit="sources"></h2>
+      <ul>
+        <li>
+          <span data-pt-credit="names"></span> Gill, Donsker &amp; Rasmussen (2026) ·
+          <a href="https://www.worldbirdnames.org/ioc-lists/master-list-2/" rel="noreferrer">IOC World Bird List</a> ·
+          <a href="licencias/CC-BY-3.0.txt">CC BY 3.0</a>
+        </li>
+        <li><span data-pt-credit="observations"></span> · iNaturalist</li>
+        <li><span data-pt-credit="photos"></span> CC0 1.0 · <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a></li>
+        <li>
+          <span data-pt-credit="lengths"></span> Tobias, J. A. et al. (2022) ·
+          <a href="licencias/CC-BY-4.0.txt">CC BY 4.0</a> ·
+          <a href="https://doi.org/10.6084/m9.figshare.16586228" rel="noreferrer" data-pt-credit="original"></a>
+        </li>
+      </ul>
+      <details>
+        <summary data-pt-credit="all"></summary>
+        <div class="original-notices" lang="en"></div>
       </details>
     </main>
   </body>
