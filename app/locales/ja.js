@@ -890,6 +890,7 @@ export default {
   "whatsNew.countries": "アルゼンチン、アメリカ、イギリス、アイルランド、日本の鳥を調べられます。「設定」の国旗からお住まいの国を選んでください。",
   "whatsNew.landscapeWatch": "スマホを横にしても、停止ボタンやお知らせがきちんと見えるようになりました。",
   "whatsNew.worldListAgain": "以前に世界の鳥のリストを使ったスマホでも、また鳥の名前を調べられるようになりました。",
+  "whatsNew.betterUsRecognition": "アメリカの鳥をさらに正確に見分けられるようになりました。名前がつく記録が増えます。",
   "whatsNew.appAtHome": "pajaritos.appにアクセスすると、アプリが直接開くようになりました。",
   "whatsNew.downloadsAndCountries": "「その他」にパソコン版の入手方法を案内するタブが加わりました。「設定」ではどの国でも選べます。",
   "whatsNew.noStuckScreens": "アップデート後やパソコンに接続するときに、「設定」などの画面が反応しなくなることがある不具合を修正しました。",

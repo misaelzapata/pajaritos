@@ -891,6 +891,7 @@ export default {
   "whatsNew.countries": "Pajaritos conoce las aves de más países: Argentina, Estados Unidos, Reino Unido, Irlanda y Japón tienen su propia lista. Elegí tu país con la bandera, en Ajustes.",
   "whatsNew.landscapeWatch": "Con el celular acostado, el botón para dejar de observar y los avisos se ven enteros.",
   "whatsNew.worldListAgain": "La lista mundial vuelve a reconocer las aves también en los teléfonos que ya la usaban.",
+  "whatsNew.betterUsRecognition": "Reconoce mejor las aves de Estados Unidos: más visitas tienen nombre.",
   "whatsNew.appAtHome": "pajaritos.app ahora abre la app directamente.",
   "whatsNew.downloadsAndCountries": "En «Más» hay una pestaña de Descargas, y en Ajustes podés elegir cualquier país.",
   "whatsNew.noStuckScreens": "Corregimos un problema que podía trabar Ajustes y otras pantallas después de actualizar o al vincular con la compu.",

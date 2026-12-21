@@ -83,7 +83,8 @@ test("each region has the same active files and hashes in the release lock, regi
       validateDescription(region, metadata, active);
       assert.equal(metadata.labels.length, metadata.obs.length);
       assert.equal(metadata.labels.length, metadata.taxon_ids.length);
-      assert.ok(metadata.prior > 0 && metadata.obs.some((count) => count > 0));
+      // Each round chooses its prior power on validation photos; zero, no prior, is one of the choices.
+      assert.ok(metadata.prior >= 0 && metadata.obs.some((count) => count > 0));
     }
     if (existsSync(new URL(weights, app))) assert.equal(digest(read(weights)), active.sha256);
   }

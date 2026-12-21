@@ -3,7 +3,7 @@
   "excludedSources": [
     {
       "path": "models/bird-species-us.json",
-      "sha256": "5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa",
+      "sha256": "e9f459be9cc4e3d7507cb4351cdd2157bf15f948dd847fb52be6d0efbdfdcd02",
       "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
     },
     {

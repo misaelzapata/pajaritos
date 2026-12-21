@@ -891,6 +891,7 @@ export default {
   "whatsNew.countries": "Pajaritos knows the birds of more countries: Argentina, the United States, the United Kingdom, Ireland and Japan have their own list. Pick your country with the flag in Settings.",
   "whatsNew.landscapeWatch": "With the phone on its side, the stop button and the notices are fully visible.",
   "whatsNew.worldListAgain": "The world list names birds again, also on phones that already used it.",
+  "whatsNew.betterUsRecognition": "Better recognition of the birds of the United States: more visits get a name.",
   "whatsNew.appAtHome": "pajaritos.app now opens the app directly.",
   "whatsNew.downloadsAndCountries": "«More» has a Downloads tab, and in Settings you can choose any country.",
   "whatsNew.noStuckScreens": "We fixed a problem that could freeze Settings and other screens after an update or when pairing with the computer.",

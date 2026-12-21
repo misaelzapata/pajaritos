@@ -1,5 +1,5 @@
 {
-  "current": 6,
+  "current": 7,
   "versions": [
     {
       "version": 4,
@@ -18,6 +18,15 @@
       "sha256": "380abca73c149e9a39a6c41166e970036b59a3f71918cdd119b95c2ace75d38b",
       "input_px": 256,
       "metadata_sha256": "5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa"
+    },
+    {
+      "version": 7,
+      "name": "birds_us_v7",
+      "file": "bird-species-us-v7.onnx",
+      "bytes": 21678680,
+      "sha256": "eda42ef6986123791a0de5172b65551ba6697136a323a13e836dfd0aa18bfd83",
+      "input_px": 256,
+      "metadata_sha256": "e9f459be9cc4e3d7507cb4351cdd2157bf15f948dd847fb52be6d0efbdfdcd02"
     }
   ]
 }

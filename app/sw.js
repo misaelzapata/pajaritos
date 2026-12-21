@@ -34,7 +34,7 @@ const LAST_RELEASE_VERSION = "v111";
 // A release is saved whole and activates only when every open app page agrees; see docs/UPDATES.md.
 // Existing pages and Multivista read this exact single-quoted version declaration.
 // prettier-ignore
-const VERSION = 'pajaritos-v149.10';
+const VERSION = 'pajaritos-v150';
 // CORE lists the release files and hashes. Saving PAGE last marks the verified release as complete.
 const CORE = [
   ["js/core/error-reason.js", "9d18d7dbf1a25c636efdf748bfe07c0d48f773af62a13d614c37e6a283453c74"],
@@ -118,13 +118,13 @@ const CORE = [
   ["js/i18n/finder-text.js", "b85f76c99e0ca7507544ae1d471aecfba48d60f11d21c4292d7b448aa46306c3"],
   ["js/i18n/language-switch.js", "b07a3369b25adec0cd01a681ebb3a178af38e8900d0befcbeeab936a06aece82"],
   ["js/i18n/text-bindings.js", "bcf035eaab1413853002db5af55aa51436464678502214eadf128b1eef06bf83"],
-  ["locales/en.js", "0dae1e020e3480e0f2c28940756f9bd0396aae4d0183f26e3e9e060de97e8e34"],
+  ["locales/en.js", "82e413ce5b9df32dc8fca4583c1d348772f58ef9715ffbcaa49eba2164615081"],
   ["locales/ja-birds.js", "1e84ec33fb5255d81805aaac0bfa6b7a03ddd9f82a2990b7eaad35d8806fab51"],
   ["locales/ja-credits.js", "ac0600d4eb478213cf410347da9a27e88004880ea841f4c9d483797d8c564f5d"],
   ["locales/ja-display.js", "6e957379c58cc136c11e41c4dbba31cfa987559d4d6a37c6f7fe7f226a3b9531"],
-  ["locales/ja.js", "84dc0614d83e071cf073e53cf1be154e982ee0fa53dbe61f6a5483c81fa76deb"],
-  ["locales/es.js", "2899066faca525a6e3a45edd910a3507cc010f3cdb875964f0de9daf998f81a7"],
-  ["./", "d12814d94e99a5df5c01f1fee4711eb2587926ac576c651e7614cfd73a4f8970"],
+  ["locales/ja.js", "3e6b81415d9fead209388c0e8c4a41fe3a25d02eea1e04a5c58f423db7ace1e2"],
+  ["locales/es.js", "2ec37d476621886501585d9de529f7a82936ff0dfc55a75c7b2103f45fd86668"],
+  ["./", "0bf0ece3f0ebcb097b5802f118841999bcae4760b7ffdc4f08a49e1acadc92e2"],
   ["icons/favicon.ico", "c7374f8e51128feda0a889d00d47716f709bbba8fe34c9b858895f8980e5ca46"],
   ["icons/icon-180.png", "023f98ffe098617ac50043e8c5676c9c7faeb493a4d9a8b3ec3c7e98c1f12b28"],
   ["icons/icon-192.png", "62781e0db5a7efaf56eabada3d9d55fc1d2c54370f78082c12a41136f31ff132"],
@@ -181,7 +181,7 @@ const CORE = [
     "11ce59a8a8888fe0e93f728e0cdba868dabe5a3e2b85dcc80a885a3873b4c935",
   ],
   ["icons/icon-maskable-512.png", "9deb6fe20d7280cfd7293af10cc6ff7af3388fe24d9d6405e49deb712b53da61"],
-  ["index.html", "d12814d94e99a5df5c01f1fee4711eb2587926ac576c651e7614cfd73a4f8970"],
+  ["index.html", "0bf0ece3f0ebcb097b5802f118841999bcae4760b7ffdc4f08a49e1acadc92e2"],
   ["css/shared.css", "c654f4f5053fd388672f0a80d0dd675d6210587a2ef22b7544a1a8b0ff92db9d"],
   ["css/watch.css", "311922c1ce3fe54603981115d578ee0a54c69942e78fe582716538484ebc37e2"],
   ["css/settings.css", "b9b1660df6197897930cbf8123977de61e99185cecede6578f4978e2c6f899cc"],
@@ -551,7 +551,7 @@ const CORE = [
   ["js/screens/example-photos.js", "d0dfaa4873fb303219e30d39aee2bb32cf4b1e432fc5e96f0160e4e50cf24a53"],
   ["js/screens/example-rotation.js", "ebf5a6765cc27cbe91cbdf9a3c198ee735228889061e7ed21b1f209dc6cb75c1"],
   ["js/screens/welcome.js", "5bcc09e0767610bde5daf840610f9805195c77f57984b9e88c5f534695250d97"],
-  ["js/screens/whats-new.js", "1d7abc7e912df7a2afdf0307eb8823843a0081e529d9b8c7f848361f1cef60db"],
+  ["js/screens/whats-new.js", "b041dc107cc5694d93fa7a5ef51b34a5edc5887cf8b681fe50746d3597b71dde"],
   ["js/shell/worker-registration.js", "24549a6054862dd77e04628bac6859de225f88b3dc53c94ac91fde4315e5d8a4"],
   ["js/shell/install-hint.js", "420e8d31ef26a3564fe7c81ac593cadfd92e0bf16e5d91fa7b8a702193c4fdc3"],
   ["js/screens/language-switch.js", "a07b29b2b8514fa803a7914056ca3ff2d4af2da932bb4cc664e3d75d711d2f09"],
@@ -579,9 +579,9 @@ const ARGENTINA = [
 ];
 // The page requests just the regional files for its own country.
 const REGIONAL = [
-  ["models/bird-species-us.versions.json", "cb1be0ec138c0c1a9a68073fc8d3b8d6e45c4de15132c5c7922f8dd5fbe469db"],
-  ["models/bird-species-us.json", "5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa"],
-  ["models/bird-species-us-v6.onnx", "380abca73c149e9a39a6c41166e970036b59a3f71918cdd119b95c2ace75d38b"],
+  ["models/bird-species-us.versions.json", "17843568e7060499a4fe1c072f408d24f4518c5165e5f93b1706f3e3b8272664"],
+  ["models/bird-species-us.json", "e9f459be9cc4e3d7507cb4351cdd2157bf15f948dd847fb52be6d0efbdfdcd02"],
+  ["models/bird-species-us-v7.onnx", "eda42ef6986123791a0de5172b65551ba6697136a323a13e836dfd0aa18bfd83"],
   ["models/bird-species-us.LICENSE.txt", "ad9771e78030f62884e1f967df596f60a6d3341aa787a921c9258214dec88f40"],
   ["models/bird-species-uk.versions.json", "e6103c2e887ef1b14102cfa923a6bc98a40aa6594e036d1f0be1223c34358d38"],
   ["models/bird-species-uk.json", "d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974"],

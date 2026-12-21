@@ -16,8 +16,8 @@ models/coco/round34/group1-shard2of5 4194304 b1de0afb1f40357036a12f62ea9a94cd1e2
 models/coco/round34/group1-shard3of5 4194304 5af911222747a58be91bade79e7b635d04871755e927ca03ab8f106041e8bc60 models-4 bird-finder-ssdlite-v1-group1-shard3of5
 models/coco/round34/group1-shard4of5 4194304 6fca1c05be378774d5aa36afda01be89087d87af0324de49b4e4a9cb56fdc10f models-4 bird-finder-ssdlite-v1-group1-shard4of5
 models/coco/round34/group1-shard5of5 1257312 e8b0a19e2be5436da62873faf1033742045e30a1fc122e47f968bec117b2e2c5 models-4 bird-finder-ssdlite-v1-group1-shard5of5
-models/bird-species-us.json 80440 5dec853483593fb1ddca6ad44bd91f8ec5fef18db8c62ea7d0fac212a00cf9fa models-4 bird-species-us-v6.json
-models/bird-species-us-v6.onnx 21678680 380abca73c149e9a39a6c41166e970036b59a3f71918cdd119b95c2ace75d38b models-4 bird-species-us-v6.onnx
+models/bird-species-us.json 80437 e9f459be9cc4e3d7507cb4351cdd2157bf15f948dd847fb52be6d0efbdfdcd02 models-6 bird-species-us-v7.json
+models/bird-species-us-v7.onnx 21678680 eda42ef6986123791a0de5172b65551ba6697136a323a13e836dfd0aa18bfd83 models-6 bird-species-us-v7.onnx
 models/bird-species-uk.json 43291 d650f7564fbc79acbdee374fc415744bfab623f093f61c2ae8dd45d200192974 models-4 bird-species-uk-v5.json
 models/bird-species-uk-v5.onnx 19229408 60fc5c05854631b74cde576310ab4fbec2f050f88077e4f6c7e151ce2d55bc19 models-4 bird-species-uk-v5.onnx
 models/bird-species-jp.json 33899 3a0c144aa8e47c0ff9e4e4be3a17e8af0e15709373e143cfb1c434a0d06dcf87 models-4 bird-species-jp-v5.json
