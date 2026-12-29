@@ -38,6 +38,7 @@ import { resetMotionBackground } from "../motion/motion.js";
 import { resetWeakHits } from "../detection/bird-track.js";
 import { lookRunning } from "../detection/look-lock.js";
 import { finishVisit, resetRecorders } from "../recording/recorder.js";
+import { recoverRecorders } from "../recording/recorder-recovery.js";
 import { drawOverlay } from "../screens/watch-overlay.js";
 import { stopWatching } from "./watch-session.js";
 import { restoreSharpPhotosNotice } from "./sharp-photos-off.js";
@@ -131,7 +132,7 @@ export function reportRecordingResult(started, result, recorder) {
     return;
   }
   if (!watching) return;
-  resetRecorders();
+  recoverRecorders(recorder, result);
   // Reopen between visits only. A write failure alone does not implicate the camera.
   if (!result.startsWith("store ") && !cameraIssue && track && track === current) {
     failedTrack = track;

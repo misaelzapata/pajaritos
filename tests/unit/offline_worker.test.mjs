@@ -120,7 +120,7 @@ for (const failure of ['offline', '404']) {
     const worker = serviceWorker();
     await worker.complete();
     if (failure === '404') worker.state.fetch = async () => new Response('', { status: 404 });
-    const next = await worker.caches.open('pajaritos-v999999');
+    const next = await worker.caches.open('pajaritos-v999.0.0');
     const previous = await worker.caches.open('pajaritos-v1');
     await previous.put('img/old.webp', new Response('previous'));
     await next.put('img/old.webp', new Response('unreleased'));

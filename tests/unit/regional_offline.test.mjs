@@ -129,7 +129,7 @@ async function upgrade() {
 
 test("a fresh install saves no lists, including when a newer installation has already started", async () => {
   const { worker } = await upgrade();
-  const staging = await worker.caches.open("pajaritos-v999999");
+  const staging = await worker.caches.open("pajaritos-v999.0.0");
   await staging.put("models/birds_ar.json", new Response("newer"));
   await worker.saveVersion();
   assert.deepEqual(

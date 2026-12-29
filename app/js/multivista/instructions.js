@@ -26,7 +26,7 @@ import { setVisitConfirmation } from "../photos/photo-recheck.js";
 import { renderLiveNotice } from "./live-view.js";
 import { renderIgnoredSpots } from "../screens/settings-panel.js";
 import { updateOnCommand } from "../shell/update.js";
-import { applyTuning } from "../watch/watch-numbers.js";
+import { applyTuning } from "./debug-tuning.js";
 function runCommands(commands) {
   let completedCommands = {};
   try {

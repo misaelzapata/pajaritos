@@ -2,7 +2,8 @@
 import { localizedError } from "../i18n/i18n.js";
 import { BUILT_IN_ON_PAGE, DISPATCH_DELAY_MS, IS_MULTIVISTA } from "../core/env.js";
 import { IS_IOS } from "../core/device.js";
-import { loadScript, withTimeout } from "../core/timing.js";
+import { loadScript, sleep, withTimeout, yieldToPage } from "../core/timing.js";
+import { takeModelTurn } from "../core/model-turns.js";
 import { median } from "../core/geometry.js";
 import { log } from "../core/log.js";
 import { loadTf, prepareTf } from "../core/tf-backend.js";
@@ -11,6 +12,7 @@ import { watching } from "../state/activity.js";
 import { lookCanvas, resizeLookCanvasHeight, resizeLookCanvasWidth } from "../camera/look-frames.js";
 import { noteDuration } from "../motion/frame-reader.js";
 import { configureFinderDetect, finder, noteFinderId, noteFinderName, recoverStalledFinder } from "./finder.js";
+import { compileInSteps } from "./stepped-compile.js";
 export let builtInWorker;
 export function initBuiltInWorkerState() {
   builtInWorker = {
@@ -30,24 +32,32 @@ export function initBuiltInWorkerState() {
 // Limit the iOS trial to the public app. Apple desktop and paired iOS keep the original page path.
 // Fall back to the page if worker preparation fails or two looks fail; see recoverStalledFinder.
 // reportBuiltInFinderTiming logs the selected path in diagnostic mode.
-export async function loadBuiltInFinder(onDownloadProgress, skipBasic) {
+// onPrepareProgress(fraction) follows the page path's compile once the files are here (see stepped-compile.js).
+export async function loadBuiltInFinder(onDownloadProgress, skipBasic, onPrepareProgress) {
   let modelFiles = await downloadBuiltInModel(onDownloadProgress);
   if (skipBasic?.()) return null;
-  if (builtInWorker.enabled) {
-    try {
-      return await createBuiltInFinderInWorker(modelFiles, skipBasic);
-    } catch (error) {
-      builtInWorker.enabled = false;
-      log(`basic finder: the worker failed to start (${(error && error.message) || error})`);
-      if (skipBasic?.()) return null;
-      // A failed startup check leaves the model on the page. Only a failure after transfer requires another read.
-      if (Object.values(modelFiles).some((bytes) => !bytes.byteLength)) {
-        modelFiles = await downloadBuiltInModel(onDownloadProgress);
+  // The download goes on beside other work; the preparation waits until no other model is being prepared.
+  const release = await takeModelTurn();
+  try {
+    if (skipBasic?.()) return null;
+    if (builtInWorker.enabled) {
+      try {
+        return await createBuiltInFinderInWorker(modelFiles, skipBasic);
+      } catch (error) {
+        builtInWorker.enabled = false;
+        log(`basic finder: the worker failed to start (${(error && error.message) || error})`);
         if (skipBasic?.()) return null;
+        // A failed startup check leaves the model on the page. Only a failure after transfer requires another read.
+        if (Object.values(modelFiles).some((bytes) => !bytes.byteLength)) {
+          modelFiles = await downloadBuiltInModel(onDownloadProgress);
+          if (skipBasic?.()) return null;
+        }
       }
     }
+    return await createBuiltInFinderOnPage(modelFiles, skipBasic, onPrepareProgress);
+  } finally {
+    release();
   }
-  return createBuiltInFinderOnPage(modelFiles, skipBasic);
 }
 // The basic finder's model description; tf.js reads the weight files it lists from the same folder. Phones keep a
 // file of models/coco/ by its name, so new weights take a folder of their own (the same path as in the worker).
@@ -232,8 +242,11 @@ function createBuiltInFinderInWorker(modelFiles, skipBasic) {
       });
   });
 }
+// About this many GPU programs make the basic finder's first runs on WebGL 2 (counted in Chromium). Only the progress
+// line uses it.
+const BUILT_IN_PROGRAM_COUNT = 265;
 // Use the page finder when worker inference is unavailable or disabled for the browser.
-async function createBuiltInFinderOnPage(modelFiles, skipBasic) {
+async function createBuiltInFinderOnPage(modelFiles, skipBasic, onPrepareProgress) {
   await loadTf();
   if (skipBasic?.()) return null;
   // Read COCO-SSD results asynchronously through lib/coco-ssd-async-v2.min.js (data rather than dataSync).
@@ -242,10 +255,28 @@ async function createBuiltInFinderOnPage(modelFiles, skipBasic) {
   if (skipBasic?.()) return null;
   await prepareTf();
   if (skipBasic?.()) return null;
-  const pageFinder = await cocoSsd.load({
-    base: "lite_mobilenet_v2",
-    modelUrl: tf.io.http(BUILT_IN_MODEL_URL, { fetchFunc: readFrom(modelFiles) }),
-  });
+  const loadModel = () =>
+    cocoSsd.load({
+      base: "lite_mobilenet_v2",
+      modelUrl: tf.io.http(BUILT_IN_MODEL_URL, { fetchFunc: readFrom(modelFiles) }),
+    });
+  // cocoSsd.load runs the model once, and the warm-up below looks at a 480 px picture: their programs are compiled in
+  // steps first, so the page keeps answering taps. While watching, the species list may be using tf.js on the page,
+  // which compile-only mode would leave without results: a finder prepared again then (a lost GPU) loads as before.
+  const pageFinder = watching
+    ? await loadModel()
+    : await compileInSteps(
+        tf,
+        async () => {
+          const loaded = await loadModel();
+          if (skipBasic?.()) return loaded;
+          const picture = document.createElement("canvas");
+          picture.width = picture.height = 480;
+          await loaded.detect(picture);
+          return loaded;
+        },
+        { onProgress: onPrepareProgress, expectedCount: BUILT_IN_PROGRAM_COUNT, yieldToPage, sleep },
+      );
   if (skipBasic?.()) {
     pageFinder.dispose?.();
     return null;

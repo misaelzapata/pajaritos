@@ -21,7 +21,9 @@ export function createDirectRecovery({ connect, probe, retire, onState, probeOnW
   let pageAway = false;
   const page = globalThis.document;
   const browser = globalThis.window;
-  const available = () => !pageAway && globalThis.navigator?.onLine !== false;
+  // The browser's online flag is not consulted: it can say offline while the home network works, and the computer
+  // is on the home network, which needs no internet. A network change still brings a quick retry ("online").
+  const available = () => !pageAway;
   const later = (callback, milliseconds) => {
     const timer = setTimeout(callback, milliseconds);
     timer?.unref?.();
@@ -130,7 +132,6 @@ export function createDirectRecovery({ connect, probe, retire, onState, probeOnW
     browser?.addEventListener?.("pageshow", pageshow);
     browser?.addEventListener?.("online", wake);
     browser?.addEventListener?.("pagehide", suspend);
-    browser?.addEventListener?.("offline", suspend);
   }
 
   function suspend(event) {
@@ -165,7 +166,7 @@ export function createDirectRecovery({ connect, probe, retire, onState, probeOnW
     failuresInARow = 0;
     // A renewed token can reopen a closed transport in the first foreground event.
     // The next event must share that handshake or the pairing check loses its channel.
-    // Offline and pagehide still suspend it, and the usual opening deadlines apply.
+    // Pagehide still suspends it, and the usual opening deadlines apply.
     if (current?.reopening && !current.live) return;
     if (wakeTimer !== null) return;
     // A wake commonly brings visibilitychange, pageshow and online together.
@@ -219,7 +220,7 @@ export function createDirectRecovery({ connect, probe, retire, onState, probeOnW
     listen();
     if (!available()) {
       suspend();
-      return Promise.reject(new TypeError("Failed to fetch: the page is away or offline"));
+      return Promise.reject(new TypeError("Failed to fetch: the page is away"));
     }
     if (current) return current.promise;
     if (Date.now() - failedAt < retryDelay()) {
@@ -285,7 +286,6 @@ export function createDirectRecovery({ connect, probe, retire, onState, probeOnW
     browser?.removeEventListener?.("pageshow", pageshow);
     browser?.removeEventListener?.("online", wake);
     browser?.removeEventListener?.("pagehide", suspend);
-    browser?.removeEventListener?.("offline", suspend);
   }
 
   return { get, retryNow, close, connected: () => current?.live };

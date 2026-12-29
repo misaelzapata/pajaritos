@@ -111,7 +111,7 @@ STORED_VISITS = """() => new Promise(resolve => {
 })"""
 # A watch starts once the camera and the finder are ready: slow on a loaded computer.
 START_SECONDS = 180
-VERSION_CACHE = re.compile(r"pajaritos-(v\d+(?:\.\d+)?)$")
+VERSION_CACHE = re.compile(r"pajaritos-(v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?)$")
 THE_PAGE = "the page"
 # A page registers its service worker while it loads: one that has none after this long gets none.
 NO_WORKER_SECONDS = 8

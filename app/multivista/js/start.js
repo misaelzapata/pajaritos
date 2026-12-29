@@ -2,6 +2,7 @@
 import { followConnection, prepareMultivista } from "./connection.js";
 import { forgetSession, storedSession } from "./computer-session.js";
 import { answerEngineRequests } from "./engine-relay.js";
+import { keepOfflineCopy } from "./offline-copy.js";
 import { initAddPhone } from "./phone-dialog.js";
 import { hideRemoteNotice, showRemoteNotice } from "./remote-notice.js";
 import { initSessionsPanel } from "./sessions-panel.js";
@@ -20,6 +21,7 @@ function signedOut(session) {
 
 export async function startMultivista() {
   const opening = prepareMultivista();
+  keepOfflineCopy();
   document.querySelector("#offlineNotice span").textContent = window.text("session.unreachable");
   const paint = globalThis.viewerPaint;
   if (opening.signingIn) {

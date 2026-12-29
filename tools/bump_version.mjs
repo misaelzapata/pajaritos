@@ -23,6 +23,9 @@ import { VERSION_NAME, compareVersions, isVersionName } from './version_name.mjs
 const DEFAULT_FOLDER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'app');
 const WORKER_VERSION = new RegExp(`const VERSION = 'pajaritos-(${VERSION_NAME})'`);
 const PAGE_VERSION = new RegExp(`(<html\\b[^>]*\\sdata-version=")(${VERSION_NAME})(")`);
+// Multivista's worker names its offline copy after the version, so that every release replaces the copy.
+const VIEWER_WORKER = 'multivista/sw.js';
+const VIEWER_COPY = new RegExp(`const OFFLINE_COPY = "multivista-${VERSION_NAME}"`);
 // The name an argument asks for: 149.1 and v149.1 both name v149.1. Anything else is the folder.
 const namedBy = arg => (isVersionName(arg) ? arg : isVersionName(`v${arg}`) ? `v${arg}` : null);
 
@@ -42,6 +45,13 @@ function withVersion(app, version) {
     page: page.replace(PAGE_VERSION, `$1${next}$3`),
     version: next,
   };
+}
+
+// The viewer's worker with its offline copy named for `version`, or null when the folder has no such worker.
+function viewerWithVersion(app, version) {
+  if (!app.isFile(VIEWER_WORKER)) return null;
+  const worker = app.text(VIEWER_WORKER);
+  return VIEWER_COPY.test(worker) ? worker.replace(VIEWER_COPY, `const OFFLINE_COPY = "multivista-${version}"`) : null;
 }
 
 // sw.js with the hash of every listed file that the folder holds, the page being `pageText`. Returns
@@ -87,6 +97,8 @@ function main(args) {
   }
   fs.writeFileSync(path.join(folder, PAGE), versioned.page);
   fs.writeFileSync(path.join(folder, SERVICE_WORKER), hashed.text);
+  const viewer = viewerWithVersion(app, versioned.version);
+  if (viewer !== null) fs.writeFileSync(path.join(folder, VIEWER_WORKER), viewer);
   console.log(`bump_version: ${versioned.version}, the SHA-256 of ${hashed.written} files written` +
     (hashed.kept.length ? `; kept for files the folder does not hold: ${hashed.kept.join(', ')}` : ''));
   return 0;

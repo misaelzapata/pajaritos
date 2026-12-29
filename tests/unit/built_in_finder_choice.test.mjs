@@ -18,6 +18,7 @@ async function trial(readyAt, failure) {
     IS_IOS: true,
     IS_MULTIVISTA: false,
     BUILT_IN_ON_PAGE: false,
+    takeModelTurn: async () => () => {},
     OffscreenCanvas: class {},
     WebGL2RenderingContext: class {},
     document: doc,

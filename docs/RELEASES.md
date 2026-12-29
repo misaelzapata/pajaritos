@@ -19,10 +19,14 @@ checked by `.github/workflows/checks.yml`, which runs the parts of `tests/run_ch
 
 ## Versions
 
-- **The web app** is `vN`: `app/sw.js` (`const VERSION = 'pajaritos-vN'`) and `<html data-version="vN">`, written by
-  `node tools/bump_version.mjs vN` with the SHA-256 of every file. Versions only go up; a release is taken back with a
-  higher number and the older code ([UPDATES.md](UPDATES.md)). A published release that changes is `vN.M`, revision M
-  of release N (`node tools/bump_version.mjs N.M`): a newer build for every phone, shown to people as `vN`.
+- **The web app** is `vMAJOR.MINOR.PATCH`, with `-rc.N` for release candidate N: `app/sw.js`
+  (`const VERSION = 'pajaritos-v1.0.0-rc.1'`) and `<html data-version="v1.0.0-rc.1">`, written by
+  `node tools/bump_version.mjs v1.0.0-rc.1` with the SHA-256 of every file. People read it as «1.0 RC1», «1.0»,
+  «1.0.1». Versions only go up; a release is taken back with a higher number and the older code
+  ([UPDATES.md](UPDATES.md)). A candidate comes before its final: `v1.0.0-rc.1` < `v1.0.0-rc.2` < `v1.0.0` < `v1.0.1`.
+- **The first numbering**, up to `v150.7`, was `vN`, and `vN.M` for revision M of release N, shown to people as `vN`.
+  Every name of the current numbering is newer than every name of the first (`app/js/core/version-name.js` orders
+  both), so phones, home computers and caches of v150 update to v1.0.0-rc.1.
 - **The models** are `models-N` releases that never change once published.
 - **The landing page** is deployed from a released commit; it has no version of its own.
 

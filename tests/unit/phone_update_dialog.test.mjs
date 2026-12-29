@@ -24,8 +24,9 @@ make('help');
 make('whats-new-open');
 document.body={children:[watch, settings, notes]};
 document.activeElement=watch;
-const seen = 'pajaritos-seen-version';
-const checkpoint = 'pajaritos-release-notes';
+// The markers of the second numbering's pages (whats-new.js); they read the first numbering's only when these are absent.
+const seen = 'pajaritos-seen-build';
+const checkpoint = 'pajaritos-notes-build';
 beforeEach(() => {
   assert.equal(dialogStack.length,0);
   stored.clear();

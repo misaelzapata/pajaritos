@@ -156,11 +156,13 @@ export function loadFinder(showProgress = () => true, { startingWatch = false, p
   });
   return finderLoadPromise;
 }
-// The status line while each model gets ready, with the progress of its first download.
+// The status line while the bird detector gets ready: what is downloading and how much of it has come, then how much
+// of its preparation is done.
 const FINDER_STATUS = {
-  preparing: "status.gettingTheBirdFinderReadyTheFirstTimeTakes",
-  downloading: "status.gettingTheBirdFinderReadyDownloading",
-  downloadingSizeUnknown: "status.gettingTheBirdFinderReadyDownloadingMb",
+  preparing: "status.preparingTheBirdDetector",
+  preparingProgress: "status.preparingTheBirdDetectorPercent",
+  downloading: "status.downloadingTheBirdDetector",
+  downloadingSizeUnknown: "status.downloadingTheBirdDetectorSizeUnknown",
 };
 async function loadFinderOnce(showProgress, startingWatch) {
   if (finderLoadRunning) return false;
@@ -173,10 +175,12 @@ async function loadFinderOnce(showProgress, startingWatch) {
   const foreground = !watching;
   if (foreground && !watchLoad?.preparing) showStatus(FINDER_STATUS.preparing);
   try {
+    const isShown = () => foreground && !watching && showProgress();
     if (!finder)
       finder = await createFinder({
-        onDownloadProgress: (progress) =>
-          foreground && !watching && showProgress() && showDownloadStatus(FINDER_STATUS, progress),
+        onDownloadProgress: (progress) => isShown() && showDownloadStatus(FINDER_STATUS, progress),
+        onPrepareProgress: (fraction) =>
+          isShown() && showStatus(FINDER_STATUS.preparingProgress, { n: Math.floor(100 * fraction) }),
         showProgress,
         startingWatch,
       });
@@ -252,12 +256,18 @@ function abandonCancelledLoad(pending) {
   pending.abandoned = true;
   return true;
 }
-function loadBasic(onDownloadProgress, downloaded) {
+// The first argument holds the status line's progress callbacks (loadFinderOnce).
+function loadBasic({ onDownloadProgress, onPrepareProgress }, downloaded) {
   const pending = watchLoad;
-  if (!IS_IOS || !pending) return loadBuiltInFinder(onDownloadProgress, downloaded);
-  return loadBuiltInFinder(onDownloadProgress, () => abandonCancelledLoad(pending) || downloaded?.());
+  if (!IS_IOS || !pending) return loadBuiltInFinder(onDownloadProgress, downloaded, onPrepareProgress);
+  return loadBuiltInFinder(
+    onDownloadProgress,
+    () => abandonCancelledLoad(pending) || downloaded?.(),
+    onPrepareProgress,
+  );
 }
-// onDownloadProgress follows the basic finder's download; a downloaded finder is already on the device.
+// The progress callbacks follow the basic finder's download and preparation; a downloaded finder is already on the
+// device.
 async function createFinder(options) {
   // The bundled model can run offline even while the optional catalog is still pending.
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -276,12 +286,13 @@ async function createFinder(options) {
       else if (createdFinder.dispose) createdFinder.dispose();
     } catch (error) {}
   }
-  return loadBasic(options.onDownloadProgress);
+  return loadBasic(options);
 }
 // Use the basic finder while the chosen finder downloads; settings show other fallback reasons.
-async function createFinderById(id, { onDownloadProgress, showProgress, startingWatch }) {
+async function createFinderById(id, options) {
+  const { showProgress, startingWatch } = options;
   const finderEntry = finderCatalog.find((candidateEntry) => candidateEntry.id === id);
-  if (!finderEntry) return watchLoad?.preparing && id !== "basic" ? null : loadBasic(onDownloadProgress);
+  if (!finderEntry) return watchLoad?.preparing && id !== "basic" ? null : loadBasic(options);
   try {
     const cachedResponse = await finderFile(finderEntry);
     if (!cachedResponse) {
@@ -290,9 +301,9 @@ async function createFinderById(id, { onDownloadProgress, showProgress, starting
       // Skip speculative preparation if the chosen download finishes before the basic model loads.
       if (startingWatch && IS_IOS && !IS_MULTIVISTA && !watching && !recording && downloadProgress[id] != null) {
         const downloaded = () => downloadProgress[id] == null && !finderErrors[id];
-        return loadBasic(onDownloadProgress, downloaded);
+        return loadBasic(options, downloaded);
       }
-      return loadBasic(onDownloadProgress);
+      return loadBasic(options);
     }
     return await createOnnxFinder(finderEntry, await cachedResponse.arrayBuffer());
   } catch (error) {
@@ -305,7 +316,7 @@ async function createFinderById(id, { onDownloadProgress, showProgress, starting
     );
     if (showProgress()) showStatus("status.theBirdFinderCouldnTGetReadyOnThis", { b: finderName(finderEntry.id) });
     renderFinderList();
-    return loadBasic(onDownloadProgress);
+    return loadBasic(options);
   }
 }
 // Estimated milliseconds per finder look, used for timeouts and scheduling.

@@ -31,6 +31,10 @@ const boundaries = {
     "../finder/finder.js": finder,
     "../core/timing.js": timing,
     "../motion/motion.js": "export const measureMotion = () => globalThis.arrival.motion;",
+    "../motion/scene-changes.js": `
+      export const measureSceneChanges = () => globalThis.arrival.scene;
+      export const hadSceneChangeIn = () => globalThis.arrival.sceneChange ?? true, noteSceneLook = () => {};
+    `,
     "./look-region.js": "export const chooseLookRegion = () => ({ x: 80, y: 30, w: 480, h: 300 });",
     "../ui/status.js": "export const showBadge = () => {}, showStatus = () => {};",
     "../screens/watch-overlay.js": "export const drawOverlay = () => {};",
@@ -114,10 +118,12 @@ const { currentFinderDuty } = await import("../../app/js/watch/finder-duty.js");
 const { setZone } = await import("../../app/js/camera/zone.js");
 const { noteSpeedStoredAt } = await import("../../app/js/finder/catalog.js");
 
-const quiet = { ratio: 0, localRatio: 0, outsideChangedCells: 0 };
+const quiet = { ratio: 0, outsideChangedCells: 0 };
 const movement = { ...quiet, ratio: 0.2 };
 const outside = { ...quiet, outsideChangedCells: 10 };
-const small = { ...quiet, ratio: 0.001, localRatio: 0.01, birdBox: { x: 240, y: 120, w: 80, h: 55 } };
+const small = { ...quiet, ratio: 0.001, birdBox: { x: 240, y: 120, w: 80, h: 55 } };
+// These passes drive the raw grid: the learned scene (scene-changes.js) is still young, so the loop reads raw motion.
+const SCENE = { ready: false };
 const bird = (score) => ({ class: "bird", score, bbox: [180, 150, 90, 75] });
 const blocker = (kind) => ({ class: kind, score: 0.99, bbox: [5, 10, 75, 300] });
 let sequence = 0;
@@ -152,6 +158,7 @@ async function watch(t, detect, platform = "Android") {
   const looks = [], lines = [], fixtureErrors = [];
   const state = globalThis.arrival = {
     motion: quiet,
+    scene: SCENE,
     lines,
     async infer(input) {
       const elapsed = now - start;
@@ -269,7 +276,7 @@ test("a protected weak hit cannot combine with a new crop after a three-second g
   await f.step(0);
   await f.step(750, outside);
   assert.equal(track.weakHits, 1);
-  await f.step(3750, small);
+  await f.step(3750);
   assert.equal(activity.recording, false);
   assert.equal(track.weakHits, 1);
   assert.equal(f.looks.filter((p) => !p.whole).length, 2);
@@ -378,6 +385,19 @@ test("a 57% box alone cannot refresh motion or start a stationary visit", async 
   assert.equal(f.looks.length, 2);
   assert.equal(activity.recording, false);
   assert.ok(!f.standby.isVisit);
+});
+
+test("wind on the raw grid cannot start a 57% box where the learned scene saw nothing new; a change there can", async (t) => {
+  const f = await watch(t, (pass) => (pass.whole ? [] : [bird(0.57)]));
+  Object.assign(globalThis.arrival, { scene: { ...SCENE, ready: true, ratio: 0, outsideCells: 0 }, sceneChange: false });
+  // The box keeps its weak-hit looks, but no number of them starts a visit without a change around it.
+  for (let ms = 0; ms <= 4000; ms += 250) await f.step(Math.max(ms, Date.now() - f.start), small);
+  assert.ok(f.looks.filter((p) => !p.whole).length >= 3);
+  assert.equal(activity.recording, false);
+  globalThis.arrival.sceneChange = true;
+  for (let ms = 4250; ms <= 8000 && !activity.recording; ms += 250)
+    await f.step(Math.max(ms, Date.now() - f.start), small);
+  assert.equal(activity.recording, true);
 });
 
 // The beta near-miss check (near-miss-check.js): a box COCO-SSD scores too low to record gets one tuned-finder look.

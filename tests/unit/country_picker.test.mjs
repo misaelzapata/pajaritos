@@ -88,9 +88,9 @@ test("both pickers show one location, keep the language and preserve other setti
   assert.equal(tour.value, "IE");
   setLanguage("es");
   renderCountryPickers();
-  select(settings, "BR");
-  assert.equal(tour.value, "BR");
-  assert.match(get("country-notice").textContent, /Brasil.*lista mundial/);
+  select(settings, "MX");
+  assert.equal(tour.value, "MX");
+  assert.match(get("country-notice").textContent, /México.*lista mundial/);
   select(tour, "");
   assert.equal(country.currentCountry, country.automaticCountry);
   assert.equal(JSON.parse(stored.get("pajaritos-settings")).country, "");
@@ -156,12 +156,12 @@ test("a world selection changes the settings note, including after changing coun
     ["CL", /Chile.*Argentina/],
     ["PY", /Paraguay.*Argentina/],
     ["CA", /Canadá.*Estados Unidos/],
-    ["BR", /Brasil.*mundial/],
+    ["MX", /México.*mundial/],
   ]) {
     country.initCountry(code);
     renderCountryPickers();
     assert.match(get("country-notice").textContent, label);
-    if (code !== "BR") {
+    if (code !== "MX") {
       const source = code === "CA" ? "US" : "AR";
       assert.equal(get("regional-list-option").textContent, t("country.birdList", { country: countryMessage(source) }));
       assert.doesNotMatch(get("regional-list-option").textContent, /Aves locales/);
@@ -218,7 +218,7 @@ test("closed-select navigation commits only the last choice and ignores stale fa
   messages[2][1].postMessage(true);
   await tick();
   assert.equal(get("country-problem").hidden, true);
-  select(picker, "BR");
+  select(picker, "MX");
   await tick();
   assert.deepEqual(messages[3][0], { type: "cache-world-species" });
   messages[3][1].postMessage(true);

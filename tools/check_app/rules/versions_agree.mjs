@@ -14,7 +14,7 @@ import { VERSION_NAME, compareVersions, isVersionName } from '../../version_name
 const PAGE_VERSION = new RegExp(`<html\\b[^>]*\\sdata-version="(${VERSION_NAME})"`);
 const CUT_PAGE_VERSION = new RegExp(`<html\\b[^>]*\\bdata-version\\s*=\\s*["'](${VERSION_NAME})["']`, 'i');
 // The page's script named its version in a constant before the cut; this literal keeps that legacy name out of strings.
-const CODE_VERSION = /const (?:VERSION_PAGINA|PAGE_VERSION) = '(v\d+(?:\.\d+)?)'/;
+const CODE_VERSION = /const (?:VERSION_PAGINA|PAGE_VERSION) = '(v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?)'/;
 
 function readsPageVersion(node) {
   for (const property of ['version', 'dataset', 'documentElement']) {

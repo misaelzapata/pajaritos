@@ -19,7 +19,10 @@ const { initMotionFrameReaderState } = await import("../../app/js/motion/frame-r
 const { setZone } = await import("../../app/js/camera/zone.js");
 
 const night = new Date(2026, 0, 15, 22).getTime();
-const moving = { ratio: 0.005, localRatio: 0.25, birdBox: { x: 100, y: 200, w: 100, h: 100 } };
+const moving = { ratio: 0.005, birdBox: { x: 100, y: 200, w: 100, h: 100 } };
+// A learned yard (scene-changes.js) with nothing new, and the same yard with a bird-sized change no look has covered.
+const learnedYard = { ready: true, ratio: 0, outsideCells: 0, candidate: null, border: null };
+const newChange = { ...learnedYard, ratio: 0.002, candidate: { x: 600, y: 225, w: 60, h: 45 }, candidateFresh: true };
 
 test("a bright cell outside the feeder or a gradual dawn wakes a dark grid without a motion box", () => {
   grid.initMotionChangeTimes();
@@ -107,6 +110,10 @@ async function watch(t, userAgent, start, motion, options = {}) {
     "../camera/zone.js": "export const syncZoneWithOrientation = () => {};",
     "../finder/finder.js": "export const finder = {id: 'tuned', inputSize: 480}, lookMs = 858;",
     "../motion/motion.js": "export const measureMotion = () => globalThis.phoneMotion;",
+    "../motion/scene-changes.js": `
+      export const measureSceneChanges = () => globalThis.phoneScene ?? { ready: false };
+      export const hadSceneChangeIn = () => true, noteSceneLook = () => {};
+    `,
     "../detection/detect.js":
       "export function detectIn(region, retry, keep, outcome) { checks.push(region); outcome.completed = true; return null; }",
     "../recording/recorder.js": "export const maintainPrerolls = () => { globalThis.standbyAt = Date.now(); };",
@@ -122,9 +129,11 @@ async function watch(t, userAgent, start, motion, options = {}) {
   };
   if (options.battery) overrides["../core/device.js"] = "export const battery = " + JSON.stringify(options.battery) + ";";
   globalThis.phoneMotion = motion;
+  globalThis.phoneScene = options.scene;
   t.after(() => {
     delete globalThis.checks;
     delete globalThis.phoneMotion;
+    delete globalThis.phoneScene;
     delete globalThis.standbyAt;
   });
   const source = readFileSync(watchUrl, "utf8").replace(/(from\s+["'])([^"']+)(["'])/g, (_, before, path, after) => {
@@ -137,9 +146,10 @@ async function watch(t, userAgent, start, motion, options = {}) {
   armAt(options.source);
   const finderDuty = currentFinderDuty();
   assert.notEqual(finderDuty, previous);
-  return async (elapsedMs, picture = motion) => {
+  return async (elapsedMs, picture = motion, scene = options.scene) => {
     at = start + elapsedMs;
     globalThis.phoneMotion = picture;
+    globalThis.phoneScene = scene;
     await tick();
     return lock.lastLookAt - start;
   };
@@ -265,33 +275,14 @@ function motionGrid() {
   };
 }
 
-test("tiny motion requires persistent neighbours, including a pair across block boundaries", () => {
-  const sample = motionGrid();
-  assert.equal(sample([7, 8]).localRatio, 0);
-  assert.equal(sample([7, 8]).localRatio, 2 / 16);
-  assert.equal(sample([7, 8], 0).localRatio, 0);
-  assert.equal(sample([7, 8], 0).localRatio, 2 / 16);
-  const sparse = motionGrid();
-  for (let i = 0; i < 4; i++) assert.equal(sparse([0, 2, 128, 130]).localRatio, 0);
-  const wrapped = motionGrid();
-  for (let i = 0; i < 4; i++) assert.equal(wrapped([63, 64]).localRatio, 0);
-});
-
-test("sensitivity gates persistent small motion while a new patch bypasses the empty result", async (t) => {
-  const sample = motionGrid();
-  const step = await watch(t, "Android", night + 14 * 3600000, { ratio: 0 });
+test("a learned yard ignores the raw grid's flicker; a new change is looked at once, then at the motion pace", async (t) => {
+  const step = await watch(t, "Android", night + 14 * 3600000, moving, { scene: learnedYard });
   assert.equal(await step(0), 0);
-  const sensitivity = document.getElementById("setting-motion-sensitivity");
-  sensitivity.value = "1";
-  const cells = [0, 1, 2, 3];
-  assert.equal(await step(750, sample(cells)), 0);
-  const stable = sample(cells);
-  assert.equal(stable.localRatio, 4 / 16);
-  assert.equal(await step(1000, stable), 0);
-  sensitivity.value = "60";
-  assert.equal(await step(1250, sample(cells)), 1250);
-  assert.equal(await step(2000, sample(cells)), 1250);
-  assert.equal(await step(2250, sample([1, 2, 3, 4])), 2250);
+  for (let ms = 250; ms <= 14000; ms += 250) assert.equal(await step(ms), 0);
+  assert.equal(await step(14250, moving, newChange), 14250);
+  assert.equal(await step(14500, moving, { ...newChange, candidateFresh: false }), 14250);
+  assert.equal(await step(15000, moving, { ...newChange, candidateFresh: false }), 15000);
+  assert.equal(globalThis.checks.length, 3);
 });
 
 test("an empty tiny patch cannot suppress an outside privacy check", async (t) => {
@@ -437,18 +428,22 @@ for (const [source, paired, countdown] of [
   });
 }
 
-for (const platform of ["Android", "iPhone"]) {
-  test("an unplugged, still " + platform + " keeps the motion tick and wakes on the first arrival", async (t) => {
+for (const [platform, battery] of [
+  ["Android", { charging: false, level: 0.65 }],
+  ["iPhone", { charging: false, level: 0.65 }],
+  ["Android", { charging: true, level: 0.2 }],
+  ["Desktop", null],
+]) {
+  test(`a still, learned yard on ${platform} (${JSON.stringify(battery)}) keeps the motion tick, looks every 15 s and wakes on the first arrival`, async (t) => {
     const start = night + 15 * 3600000;
-    const step = await watch(t, platform, start, { ratio: 0 }, { battery: { charging: false, level: 0.65 } });
+    const step = await watch(t, platform, start, { ratio: 0 }, { battery, scene: learnedYard });
     const at = [];
     for (let ms = 0; ms < 60000; ms += 250) {
       if ((await step(ms)) === ms) at.push(ms);
       assert.equal(globalThis.standbyAt, start + ms);
     }
-    assert.deepEqual(at, Array.from({ length: 22 }, (_, i) => i * 2750));
-    const now = 60000;
-    assert.equal(await step(now, moving), now);
+    assert.deepEqual(at, [0, 15250, 30500, 45750]);
+    assert.equal(await step(60000, moving, newChange), 60000);
   });
 }
 
@@ -466,11 +461,12 @@ for (const [label, platform, battery] of [
   });
 }
 
-test("a check outside the zone does not wait for the longer battery interval", async (t) => {
+test("a change outside the zone does not wait for the safety interval of a learned yard", async (t) => {
   const start = night + 15 * 3600000;
-  const step = await watch(t, "Android", start, { ratio: 0 }, { battery: { charging: false, level: 0.5 } });
+  const step = await watch(t, "Android", start, { ratio: 0 }, { scene: learnedYard });
   assert.equal(await step(0), 0);
   recorder.prerollRecorders.push({ clip: { chunks: [] }, state: "inactive" });
-  assert.equal(await step(2250, { ratio: 0, outsideChangedCells: 8 }), 2250);
+  assert.equal(await step(2250, { ratio: 0, outsideChangedCells: 8 }, { ...learnedYard, outsideCells: 8 }), 2250);
   assert.deepEqual(globalThis.checks.at(-1), { x: 0, y: 0, w: 1920, h: 1080 });
+  assert.equal(await step(4500, { ratio: 0, outsideChangedCells: 30 }), 2250, "the raw grid's wind outside is learned");
 });

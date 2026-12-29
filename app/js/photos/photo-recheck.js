@@ -13,7 +13,7 @@ import { isRecorderRunning, recording, recordingEndedAt, watching } from "../sta
 import { checksPausedForBattery } from "../watch/battery-pause.js";
 import { noteConfirmationLookMs, noteWatchLookMs, recheckPausedForHeat } from "../watch/heat-guard.js";
 import { notePhoneRecheckDone, oldestRecheckedVisit, phoneRecheckWait } from "./recheck-pacing.js";
-import { minScore } from "../state/settings.js";
+import { minScore, twoInARowScore } from "../state/settings.js";
 import { squareAround } from "../camera/frame.js";
 import { speciesLabels, speciesModel } from "../species/species-model.js";
 import { canRecheckSpecies } from "../species/regions.js";
@@ -45,6 +45,7 @@ import { orderCoverCandidates } from "./cover-choice.js";
 import { boxInPhoto, drawPhotoCrop, photoCropAround } from "./photo-crop.js";
 import { birdSharpness } from "./sharpness.js";
 import { videoCoverSearch } from "./video-cover.js";
+import { recheckSpeciesChoice } from "./recheck-species.js";
 import { uploadVisitData, uploadVisitPhotos } from "../multivista/uploads.js";
 import { renderVisits } from "../screens/visits-list.js";
 let lastActivityAt, recheckRunning;
@@ -288,6 +289,18 @@ async function birdsInPhoto(photoCanvas, shouldContinue, namingModel, tileCount 
   }
   return { bestBox: birdBoxes[0] || null, countedBoxes: countedBoxes };
 }
+// The boxes whose species count: the finder sees a bird in them at the bar the watch classifies a recording's bird at.
+// A box below it (a close look at a known spot takes boxes from 0.2) is counted as a bird but is no look at a species.
+const speciesLooks = (countedBoxes, speciesBirdScore) =>
+  countedBoxes.filter((birdBox) => birdBox.score >= speciesBirdScore);
+// The species surely seen in a picture, by scientific name.
+const sureSpeciesOf = (speciesBoxes) => [
+  ...new Set(
+    speciesBoxes
+      .filter((birdBox) => birdBox.i >= 0 && birdBox.p >= PHOTO_SURE_CONFIDENCE)
+      .map((birdBox) => speciesLabels[birdBox.i][0]),
+  ),
+];
 // Accumulate confident species evidence: best confidence, confident-picture count, best photo confidence,
 // clear-picture count. Return their names.
 function noteSureSpecies(countedBoxes, speciesEvidence, isPhoto) {
@@ -327,7 +340,10 @@ async function recheckVisit(visit, shouldContinue = () => true) {
     ],
     extraPhotos = visit.extras || [],
     photoResults = [],
-    speciesEvidence = new Map();
+    speciesEvidence = new Map(),
+    // what each photo and frame showed surely, for recheckSpeciesChoice
+    pictures = [],
+    speciesBirdScore = twoInARowScore();
   const startedAt = performance.now(),
     confirmationRecheck = visitConfirmation(visit);
   let photoCount = 0;
@@ -354,8 +370,15 @@ async function recheckVisit(visit, shouldContinue = () => true) {
     if (!photoResult) return false;
     await confirmationRecheck.look(photoCanvas, "photo");
     photoCount++;
+    const photoSpeciesBoxes = speciesLooks(photoResult.countedBoxes, speciesBirdScore);
     changeVisit(photo, "birds", photoResult.countedBoxes.length);
-    changeVisit(photo, "species", noteSureSpecies(photoResult.countedBoxes, speciesEvidence, true));
+    changeVisit(photo, "species", noteSureSpecies(photoSpeciesBoxes, speciesEvidence, true));
+    pictures.push({
+      isPhoto: true,
+      seconds: null,
+      birds: photoResult.countedBoxes.length,
+      sure: sureSpeciesOf(photoSpeciesBoxes),
+    });
     if (extraPhotos.includes(photo)) continue;
     const bestBox = photoResult.bestBox;
     photoResults.push({
@@ -432,10 +455,18 @@ async function recheckVisit(visit, shouldContinue = () => true) {
         sourceCanvas === frameCanvas ? undefined : 0.2,
       );
       if (!frameResult) return false;
-      const coordinateScale = cropPixels.w / sourceCanvas.width;
-      frameSpeciesCounts.push(noteSureSpecies(frameResult.countedBoxes, speciesEvidence, false).length);
+      const coordinateScale = cropPixels.w / sourceCanvas.width,
+        frameSpeciesBoxes = speciesLooks(frameResult.countedBoxes, speciesBirdScore);
+      frameSpeciesCounts.push(noteSureSpecies(frameSpeciesBoxes, speciesEvidence, false).length);
+      // a close look sees only the spot around one bird: its count says nothing of the rest of the visit's area
+      pictures.push({
+        isPhoto: false,
+        seconds: frame.seconds,
+        birds: confirmationFrame ? null : frameResult.countedBoxes.length,
+        sure: sureSpeciesOf(frameSpeciesBoxes),
+      });
       frameNumber++;
-      for (const birdBox of frameResult.countedBoxes)
+      for (const birdBox of frameSpeciesBoxes)
         if (birdBox.i >= 0 && birdBox.p >= PHOTO_SURE_CONFIDENCE)
           (knownSpecies.has(speciesLabels[birdBox.i][0]) ? knownSightings : newSightings).push({
             i: birdBox.i,
@@ -447,7 +478,7 @@ async function recheckVisit(visit, shouldContinue = () => true) {
           });
       if (coverSearch && sourceCanvas === frameCanvas) coverSearch.consider(frameResult.countedBoxes, frame);
       if (confirmationFrame) return;
-      const newSpeciesBox = frameResult.countedBoxes.find(
+      const newSpeciesBox = frameSpeciesBoxes.find(
         (candidateBox) =>
           candidateBox.i >= 0 &&
           candidateBox.p >= PHOTO_SURE_CONFIDENCE &&
@@ -555,10 +586,15 @@ async function recheckVisit(visit, shouldContinue = () => true) {
       })),
     });
   }
-  // every species surely seen that the visit didn't name joins its other species; the most birds in one picture
-  const addedSpecies = [];
+  // A species surely seen that the visit didn't name confirms the watch's unsure guess, or joins the visit's names as
+  // recheckSpeciesChoice allows (one bird, one name); the most birds in one picture.
+  // The watch's own guess is taken first: once confirmed, it is the name the others are weighed against.
+  const addedSpecies = [],
+    skipReasons = new Map(),
+    isWatchGuess = ([speciesIndex]) => !!visit.species && visit.species.sci === speciesLabels[speciesIndex][0];
   for (const [speciesIndex, evidence] of [...speciesEvidence].sort(
-    (leftEvidence, rightEvidence) => rightEvidence[1].p - leftEvidence[1].p,
+    (leftEvidence, rightEvidence) =>
+      isWatchGuess(rightEvidence) - isWatchGuess(leftEvidence) || rightEvidence[1].p - leftEvidence[1].p,
   )) {
     if (
       !(evidence.photo >= PHOTO_VERY_SURE_CONFIDENCE || (!evidence.contradicted && evidence.n >= 2)) ||
@@ -567,14 +603,19 @@ async function recheckVisit(visit, shouldContinue = () => true) {
       continue;
     // Require clear evidence from separate pictures even when one picture scored very highly.
     if (!canNameVisit(speciesIndex, evidence.contradicted ? 0 : evidence.clear)) continue;
+    const choice = recheckSpeciesChoice(
+      speciesLabels[speciesIndex][0],
+      pictures,
+      visit.species || null,
+      !!visit.personSpecies || !!visit.species?.sure || (visit.otherSpecies || []).length > 0,
+    );
+    if (!choice.action) {
+      skipReasons.set(speciesIndex, choice.reason);
+      continue;
+    }
     // Promote a previously uncertain visit guess when confirmed here; do not add the same species again as an
     // alternative.
-    if (
-      visit.species &&
-      !visit.species.sure &&
-      !visit.species.none &&
-      visit.species.sci === speciesLabels[speciesIndex][0]
-    ) {
+    if (choice.action === "promote") {
       changeVisit(visit, "species", {
         ...visit.species,
         sure: true,
@@ -637,7 +678,11 @@ async function recheckVisit(visit, shouldContinue = () => true) {
         .map(
           ([speciesIndex, evidence]) =>
             ` · not adding ${speciesLabels[speciesIndex][2] || speciesLabels[speciesIndex][1]} in ${evidence.n}` +
-            (evidence.contradicted ? " (another species of the visit was there)" : ""),
+            (evidence.contradicted ? " (another species of the visit was there)" : "") +
+            (skipReasons.get(speciesIndex) === "named" ? " (one bird: the visit has its name)" : "") +
+            (skipReasons.get(speciesIndex) === "likeliest"
+              ? ` (one bird: the watch's looks said ${visit.species.es || visit.species.en})`
+              : ""),
         )
         .join("") +
       (labelChanged ? ` · now "${visitName(visit)}"${visit.maxBirds > 1 ? ` (${visit.maxBirds} birds)` : ""}` : "") +

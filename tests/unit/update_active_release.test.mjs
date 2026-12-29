@@ -233,6 +233,8 @@ function installing(order, activity) {
     const worker = Object.assign(new EventTarget(), {
       state: "installing",
       postMessage({ type }, [reply]) {
+        // The page asks a waiting worker which release it carries before announcing it: a newer one here.
+        if (type === "version?") return reply({ type: "version", version: "pajaritos-v149", whole: true });
         state.requests.push(type);
         if (activity === "refuse") return reply({ type: "refused" });
         registration.waiting = null;

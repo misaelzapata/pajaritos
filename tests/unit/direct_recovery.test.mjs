@@ -332,7 +332,7 @@ test("pagehide still suspends requests until pageshow restores the page", async 
   page.visibilityState = "hidden";
   browser.dispatchEvent(new Event("pagehide"));
   assert.equal(channels[0].closed, true);
-  await assert.rejects(transport.fetch("/ready"), /away or offline/);
+  await assert.rejects(transport.fetch("/ready"), /away/);
   await time.tick(60000);
   assert.equal(channels.length, 1);
   page.visibilityState = "visible";
@@ -342,20 +342,36 @@ test("pagehide still suspends requests until pageshow restores the page", async 
   assert.equal(channels.length, 2);
 });
 
-test("reporting intervals cannot reopen the connection while offline", async (t) => {
+// The browser's online flag can say offline while the home network works; the computer needs no internet.
+test("the browser's offline flag never keeps the computer out of reach", async (t) => {
+  const time = clock(t);
+  const { transport, channels } = standIn(t);
+  navigator.onLine = false;
+  t.after(() => {
+    navigator.onLine = true;
+  });
+  browser.dispatchEvent(new Event("offline"));
+  assert.equal((await transport.fetch("/ready")).status, 204, "the first connection opens while the browser says offline");
+  browser.dispatchEvent(new Event("offline"));
+  await time.tick(60_000);
+  assert.equal(channels[0].closed, false, "an offline event leaves a working connection open");
+  assert.equal((await transport.fetch("/ready")).status, 204);
+  assert.equal(channels.length, 1);
+});
+
+test("a lost computer is retried while the browser says it is offline", async (t) => {
   const time = clock(t);
   const { transport, channels } = standIn(t);
   await transport.fetch("/ready");
   navigator.onLine = false;
+  t.after(() => {
+    navigator.onLine = true;
+  });
   browser.dispatchEvent(new Event("offline"));
-  await assert.rejects(transport.fetch("/ready"), /away or offline/);
-  await time.tick(60_000);
-  await assert.rejects(transport.fetch("/ready"), /away or offline/);
-  assert.equal(channels.length, 1);
-  navigator.onLine = true;
-  browser.dispatchEvent(new Event("online"));
-  await time.tick(0);
-  assert.equal(channels.length, 2);
+  channels[0].alive = false;
+  await time.tick(7100);
+  assert.equal(channels.length, 2, "the connection was replaced without waiting for an online event");
+  assert.equal((await transport.fetch("/ready")).status, 204);
 });
 
 for (const event of ["visibilitychange", "pageshow", "online"]) {
@@ -497,38 +513,35 @@ test("a same-computer renewal survives both foreground events while its hello wa
   assert.deepEqual(tokens, ["original", "original", "renewed-0", "renewed-0", "renewed-1"].map((v) => "Bearer " + v));
 });
 
-for (const event of ["offline", "pagehide"]) {
-  test(event + " still suspends a fresh reopening in the middle of its hello", async (t) => {
-    const time = clock(t);
-    const channels = [];
-    const { transport } = standIn(t, {
-      open: async () => {
-        const channel = new EngineChannel();
-        if (channels.length === 1) channel.alive = false;
-        channels.push(channel);
-        return { channel, close: () => channel.close() };
-      },
-    });
-    await transport.prepare();
-    transport.close();
-    const interrupted = assert.rejects(transport.fetch("/ready"), { name: "AbortError" });
-    await settle();
-    page.dispatchEvent(new Event("visibilitychange"));
-    await time.tick(0);
-    assert.equal(channels.length, 2);
-    assert.equal(channels[1].closed, false);
-    if (event === "offline") navigator.onLine = false;
-    browser.dispatchEvent(new Event(event));
-    await interrupted;
-    assert.equal(channels[1].closed, true);
-    assert.equal(time.timers.size, 0);
-    navigator.onLine = true;
-    browser.dispatchEvent(new Event(event === "offline" ? "online" : "pageshow"));
-    await time.tick(0);
-    assert.equal((await transport.fetch("/ready")).status, 204);
-    assert.equal(channels.length, 3);
+test("pagehide still suspends a fresh reopening in the middle of its hello", async (t) => {
+  const time = clock(t);
+  const channels = [];
+  const { transport } = standIn(t, {
+    open: async () => {
+      const channel = new EngineChannel();
+      if (channels.length === 1) channel.alive = false;
+      channels.push(channel);
+      return { channel, close: () => channel.close() };
+    },
   });
-}
+  await transport.prepare();
+  transport.close();
+  const interrupted = assert.rejects(transport.fetch("/ready"), { name: "AbortError" });
+  await settle();
+  page.dispatchEvent(new Event("visibilitychange"));
+  await time.tick(0);
+  assert.equal(channels.length, 2);
+  assert.equal(channels[1].closed, false);
+  browser.dispatchEvent(new Event("pagehide"));
+  await interrupted;
+  assert.equal(channels[1].closed, true);
+  assert.equal(time.timers.size, 0);
+  browser.dispatchEvent(new Event("pageshow"));
+  await time.tick(0);
+  assert.equal((await transport.fetch("/ready")).status, 204);
+  assert.equal(channels.length, 3);
+});
+
 
 test("online cancels an opening attempt and a late old result cannot replace the new connection", async (t) => {
   const time = clock(t);

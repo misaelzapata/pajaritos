@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AppFolder } from './check_app/app_folder.mjs';
 import { startupModules } from './check_app/modules.mjs';
+import { VERSION_NAME } from './version_name.mjs';
 import * as prettier from 'prettier';
 
 const REPO_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,7 +51,7 @@ const HEADERS = {
   'state/activity.js': 'Shared activity state and owner operations.',
   'state/settings.js': 'Shared settings state and owner operations.',
   'state/tuning-numbers.js': 'The numbers a debug tuning may change, and the ranges that hold them.',
-  'state/tuning.js': "The home computer's debug tuning of the watch's numbers, taken only by a debug build linked to it.",
+  'state/tuning.js': "The home computer's debug tuning of the watch's and the live picture's numbers, taken only by a linked debug build.",
   'camera/camera.js': 'Camera stream selection, setup and teardown.',
   'camera/frame.js': 'Camera frame capture and canvas access.',
   'camera/zone.js': 'The selected feeder zone and its geometry.',
@@ -149,6 +150,8 @@ const HEADERS = {
   'multivista/shot-marks.js': 'The marks on a picture sent to Multivista: the look region as a thin frame, and what the finder sees as the bird marker.',
   'multivista/uploads.js': 'Visit uploads to the home Multivista server.',
   'multivista/live-view.js': 'Live picture scheduling for Multivista.',
+  'multivista/live-encoding.js': 'The size, frame rate and bit rate of the live picture sent to a viewer.',
+  'multivista/debug-tuning.js': "The home computer's debug tuning, applied to the watch's numbers and to the live picture.",
   'multivista/instructions.js': 'Home-server instructions and remote commands.',
   'multivista/joining.js': 'Joining the home computer with its permission.',
   'multivista/transport/transport.js': 'The transport that carries the requests to the home computer.',
@@ -227,7 +230,7 @@ const HEADERS = {
   'watch/recording-status.js': 'The status line while the app watches: recording a visit, or waiting for one.',
   'watch/sharp-photos-off.js': 'Sharper photos (the 4K picture) given up when they hurt the videos, and the person told so.',
   'watch/watch-loop.js': 'The recurring camera look and detection loop.',
-  'watch/watch-numbers.js': "The numbers the watch decides with, and the home computer's debug tuning of them.",
+  'watch/watch-numbers.js': 'The numbers the watch decides with, each tunable by the home computer (multivista/debug-tuning.js).',
   'watch/watch-session.js': 'Watch session startup, stopping and recovery.',
   'shell/install-hint.js': 'App installation prompts and help.',
   'shell/update.js': 'Version guards, waiting updates and safe reloads.',
@@ -275,7 +278,7 @@ export async function formatApp(folder) {
     }
     if (file === 'sw.js' && !source.includes('// prettier-ignore\nconst VERSION =')) {
       // Existing phones and Multivista read the version through a single-quoted text pattern.
-      source = source.replace(/const VERSION = 'pajaritos-v\d+(?:\.\d+)?';/,
+      source = source.replace(new RegExp(`const VERSION = 'pajaritos-${VERSION_NAME}';`),
         '// Existing pages and Multivista read this exact single-quoted version declaration.\n'
         + '// prettier-ignore\n$&');
     }

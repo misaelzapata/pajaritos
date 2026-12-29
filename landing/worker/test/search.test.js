@@ -36,6 +36,17 @@ const read = async (path) => {
   return { response, head: head(await response.text()) };
 };
 
+// Google's reading of a Disallow rule: a path prefix in which * stands for any characters and a final $ ends the path.
+function disallows(rule, path) {
+  const anchored = rule.endsWith("$");
+  const body = anchored ? rule.slice(0, -1) : rule;
+  const pattern = body
+    .split("*")
+    .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
+    .join(".*");
+  return new RegExp("^" + pattern + (anchored ? "$" : "")).test(path);
+}
+
 describe("search engines", () => {
   it("find each page at its own address, which it names as its one canonical address, with no noindex", async () => {
     for (const path of PAGES) {
@@ -99,8 +110,15 @@ describe("search engines", () => {
     }
     expect(robots).toContain("Sitemap: https://pajaritos.app/sitemap.xml");
     const blocked = [...robots.matchAll(/^Disallow: (\S+)/gm)].map((match) => match[1]);
-    for (const path of ["/", "/app/", "/app/sw.js", "/multivista/", "/css/landing.css", "/img/share/visits.es.png"]) {
-      expect(blocked.some((prefix) => path.startsWith(prefix)), path).toBe(false);
+    const open = [
+      "/", "/app/", "/app/sw.js", "/multivista/", "/css/landing.css", "/img/share/visits.es.png",
+      "/app/locales/es.js", "/app/v150.7/locales/es.js", "/app/v1.0.0-rc.1/locales/es.js",
+    ];
+    for (const path of open) {
+      expect(blocked.some((rule) => disallows(rule, path)), path).toBe(false);
+    }
+    for (const path of ["/app/locales/", "/app/v1.0.0-rc.1/locales/", "/app/v150.7/locales/", "/app/v149.10/locales/"]) {
+      expect(blocked.some((rule) => disallows(rule, path)), path).toBe(true);
     }
   });
 });

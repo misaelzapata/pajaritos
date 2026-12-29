@@ -6,9 +6,11 @@ import { readFileSync } from "node:fs";
 const withoutModuleSyntax = (file) =>
   readFileSync(new URL("../../../app/js/" + file, import.meta.url), "utf8")
     .replace(/^import [^;]+;/gm, "")
+    .replace(/^export \{[^}]*\} from [^;]+;/gm, "")
     .replace(/^export /gm, "");
 
 export const updateSource =
+  withoutModuleSyntax("core/version-name.js") +
   withoutModuleSyntax("core/version.js") +
   withoutModuleSyntax("shell/worker-registration.js") +
   withoutModuleSyntax("shell/update.js");

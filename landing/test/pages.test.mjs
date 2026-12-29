@@ -122,25 +122,41 @@ test("private, unrecognized, duplicate and mixed releases are rejected", () => {
   assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v142';", "142.10.0"));
   assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v143.10';", "142.10.0"));
   assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v142.10';", "142.10.1"));
+  // The second numbering: a package is the build's name without its v, and serves the later builds of its release.
+  checkDownloadVersion("const VERSION = 'pajaritos-v1.0.0-rc.1';", "1.0.0-rc.1");
+  checkDownloadVersion("const VERSION = 'pajaritos-v1.0.0-rc.2';", "1.0.0-rc.1");
+  checkDownloadVersion("const VERSION = 'pajaritos-v1.0.1';", "1.0.0-rc.1");
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v1.0.0-rc.1';", "1.0.0-rc.2"));
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v1.1.0';", "1.0.0"));
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v1.0.0-rc.1';", "150.7.0"),
+    "the first numbering's packages do not serve the second");
+  assert.throws(() => checkDownloadVersion("const VERSION = 'pajaritos-v150.7';", "1.0.0-rc.1"));
   for (const files of [
     [mac, mac], [{ ...mac, bytes: 0 }], [{ ...mac, sha256: "00" }], [entry("mac-native.dmg")],
     [entry("darwin-universal.dmg?private")], [entry("android.apk")], [entry("models.tar.gz")],
     [entry("../darwin-universal.dmg")], [{ ...mac, name: mac.name.replace("142", "143") }],
   ]) assert.throws(() => downloadCatalog({ version, files }));
+  assert.equal(downloadCatalog({ version: "1.0.0-rc.1", files: [] }).size, 0, "a release candidate's packages");
+  for (const other of ["1.0.0-rc", "1.0.0-rc.0", "1.0.0-beta.1", "v1.0.0"]) {
+    assert.throws(() => downloadCatalog({ version: other, files: [] }), other);
+  }
 });
 
 test("the site build refuses an application newer than the download manifest", (t) => {
-  const app = mkdtempSync(join(tmpdir(), "pajaritos-download-version-"));
-  t.after(() => rmSync(app, { recursive: true, force: true }));
+  // A repository with the landing's build, the app's version module it reads and an app newer than the packages.
+  const repository = mkdtempSync(join(tmpdir(), "pajaritos-download-version-"));
+  t.after(() => rmSync(repository, { recursive: true, force: true }));
+  const landing = join(repository, "landing"), app = join(repository, "app");
   // Keep checking mismatched releases even before the first package is available.
   for (const path of ["worker/scripts", "worker/src", "worker/package.json", "site/js/release-config.js"]) {
-    cpSync(new URL("../" + path, import.meta.url), join(app, path), { recursive: true });
+    cpSync(new URL("../" + path, import.meta.url), join(landing, path), { recursive: true });
   }
-  writeFileSync(join(app, "worker/src/downloads.json"), JSON.stringify({ version, files: [mac] }));
+  cpSync(new URL("../../app/js/core/version-name.js", import.meta.url), join(app, "js/core/version-name.js"));
+  writeFileSync(join(landing, "worker/src/downloads.json"), JSON.stringify({ version, files: [mac] }));
   const stamp = "v" + (Number(version.split(".")[0]) + 1);
   writeFileSync(join(app, "index.html"), '<html data-version="' + stamp + '"></html>');
   writeFileSync(join(app, "sw.js"), "const VERSION = 'pajaritos-" + stamp + "';");
-  const script = join(app, "worker/scripts/build-site.mjs");
+  const script = join(landing, "worker/scripts/build-site.mjs");
   const result = spawnSync(process.execPath, [script, "--app", app], { encoding: "utf8" });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /does not match the application version/);
@@ -158,6 +174,11 @@ test("the manifest is built from verified local bytes and fails when a file or i
   await assert.rejects(prepareDownloads(directory), /Checksum mismatch/);
   writeFileSync(sums, mac.sha256 + "  ../" + mac.name + "\n");
   await assert.rejects(prepareDownloads(directory), /Unexpected/);
+  // A release candidate's packages carry the whole version in their names.
+  const candidate = { ...mac, name: "Multivista-1.0.0-rc.1-darwin-universal.dmg" };
+  writeFileSync(join(directory, candidate.name), "abc");
+  writeFileSync(sums, candidate.sha256 + "  " + candidate.name + "\n");
+  assert.deepEqual(await prepareDownloads(directory), { version: "1.0.0-rc.1", files: [candidate] });
 });
 
 test("a third locale joins each section and sitemap with no hard-coded language pairs", () => {

@@ -8,6 +8,7 @@ import { readServiceWorker } from '../service_worker.mjs';
 import { VERSION_NAME, compareVersions } from '../../version_name.mjs';
 
 const RELEASE_FOLDER = new RegExp(`^${VERSION_NAME}/`);
+const PAGE_ADDRESS = new RegExp(`["'](?:\\./)?((?:${VERSION_NAME}/)?(?:js|locales|css|lib)/[^"']*)["']`, 'g');
 const directoryOf = file => file.match(RELEASE_FOLDER)?.[0];
 const code = /^(?:(?:js|locales|multivista\/js)\/[\w/-]+\.js|css\/[\w/-]+\.css|lib\/(?:engine-wire|msgpack\.min)\.js|[\w-]+-worker\.js)$/;
 
@@ -72,8 +73,8 @@ export const releasePaths = {
     }
     const viewer = 'multivista/index.html';
     if (app.isFile(viewer)) {
-      const addresses =
-        /["']((?:\/(?:[\w-]+\/)+|\.\.?\/)?(?:v\d+(?:\.\d+)?\/)?(?:multivista\/)?(?:js|lib|locales)\/[^"']+\.js)["']/g;
+      const addresses = new RegExp(
+        `["']((?:\\/(?:[\\w-]+\\/)+|\\.\\.?\\/)?(?:${VERSION_NAME}\\/)?(?:multivista\\/)?(?:js|lib|locales)\\/[^"']+\\.js)["']`, 'g');
       const urls = [...app.text(viewer).matchAll(addresses)].map(match => match[1]);
       const fileOf = viewerFiles(app);
       const entry = prefix + 'multivista/js/start.js';
@@ -88,7 +89,7 @@ export const releasePaths = {
       if (directoryOf(file) && !file.startsWith(prefix)) faults.push(fault('offline list mixes releases: ' + file));
     }
     for (const page of app.filesAtTheTop('.html')) {
-      for (const [, address] of app.text(page).matchAll(/["'](?:\.\/)?((?:v\d+(?:\.\d+)?\/)?(?:js|locales|css|lib)\/[^"']*)["']/g)) {
+      for (const [, address] of app.text(page).matchAll(PAGE_ADDRESS)) {
         if (!address.startsWith(prefix)) faults.push(fault(page + ' loads code outside the release: ' + address));
         else if (!address.endsWith('/') && !app.isFile(address)) faults.push(fault(page + ' names a missing file: ' + address));
       }

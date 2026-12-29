@@ -26,3 +26,9 @@ models/bird-species-eu-nw.json 47108 4a3be297126d1e6807323b4ca7450440dd2dba60b03
 models/bird-species-eu-nw-v5.onnx 19500980 32a6bb9804aabab16c82d8a1121f455291f48e22ebaceefe8721c11c8cdc1037 models-7 bird-species-eu-nw-v5.onnx
 models/bird-species-au.json 59798 8684194cd35dc35856e57f20e2b7da99126d7e37380c33772cb93f10c8abff4d models-7 bird-species-au-v3.json
 models/bird-species-au-v3.onnx 20126108 5bfa6aa8030c7583e9e8538c7880f0ad2843416c32f593fcca39f4336cf2dfb2 models-7 bird-species-au-v3.onnx
+models/bird-species-br.json 126197 012832d59a761d479303ddeb1601f89df94498c8950af912637f966770231178 models-8 bird-species-br-v1.json
+models/bird-species-br-v1.onnx 24481019 cd2b68df3bf8a2a9fbf40cf709b5a5db3bc81b73367b97b52c205b91b024ecd8 models-8 bird-species-br-v1.onnx
+models/bird-species-cn.json 97186 a158feba222f699f772540490f532039d0085d75376c7ce88a4735a0349e6194 models-8 bird-species-cn-v1.json
+models/bird-species-cn-v1.onnx 22702991 41caf05fa3effa647fcca85ae98c1f686032d1e4b45410c99894112c445a96d7 models-8 bird-species-cn-v1.onnx
+models/bird-species-eu-sw.json 29960 67ce1da83ff83377b812d7ca2c273a91e1a3c8701c11c7a487c00103f9847683 models-8 bird-species-eu-sw-v1.json
+models/bird-species-eu-sw-v1.onnx 18229739 4ac0d99665d8e9c7c734eecc0349763675a0f2e77acaf36b4c484ee3c921dc7f models-8 bird-species-eu-sw-v1.onnx

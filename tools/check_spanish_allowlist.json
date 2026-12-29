@@ -27,6 +27,21 @@
       "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
     },
     {
+      "path": "models/bird-species-br.json",
+      "sha256": "012832d59a761d479303ddeb1601f89df94498c8950af912637f966770231178",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-cn.json",
+      "sha256": "a158feba222f699f772540490f532039d0085d75376c7ce88a4735a0349e6194",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
+      "path": "models/bird-species-eu-sw.json",
+      "sha256": "67ce1da83ff83377b812d7ca2c273a91e1a3c8701c11c7a487c00103f9847683",
+      "reason": "These ordered Spanish, English and scientific names are part of the verified regional package."
+    },
+    {
       "path": "js/country/time-zones.js",
       "sha256": "9b59bad239040019015dacc57850ba6df1bb2d013857cfa16cc5a99594e22186",
       "reason": "This table contains IANA zone names and country codes including aliases used by browsers."
@@ -191,6 +206,12 @@
       "kinds": ["string"],
       "value": "BV",
       "reason": "The region code of Bouvet Island, a territory without its own time zone."
+    },
+    {
+      "path": "js/species/regions.js",
+      "kinds": ["string"],
+      "value": "CH",
+      "reason": "The region code of Switzerland, one of the countries that share the south-west European list."
     },
     {
       "path": "tests/unit/country_detection.test.mjs",

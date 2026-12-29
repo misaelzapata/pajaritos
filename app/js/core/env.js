@@ -67,8 +67,9 @@ export function leaveMultivista() {
     }
   }
 }
-// The protected preview also runs on the public site's origin, under /_/dev/.
-const PUBLIC_SITE_ORIGIN = /^https:\/\/(?:(?:preview\.|test\.)?pajaritos\.app|pajaritos\.test)$/;
+// The protected preview also runs on the public site's origin, under /_/dev/; the private test copy at dev. behaves as
+// the public site too.
+const PUBLIC_SITE_ORIGIN = /^https:\/\/(?:(?:preview\.|test\.|dev\.)?pajaritos\.app|pajaritos\.test)$/;
 export function isPublicSite() {
   return !IS_MULTIVISTA && PUBLIC_SITE_ORIGIN.test(location.origin);
 }

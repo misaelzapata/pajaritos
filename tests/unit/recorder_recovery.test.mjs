@@ -253,7 +253,11 @@ test("mute, busy and a new picture lead to a stored visit from the replacement t
   assert.equal(reports.at(-1).issue, "recorder");
   assert.notEqual(camera.cameraTrack(), empty.videoTrack);
   assert.equal(notice.hidden, false);
+  // A recording with sound came back empty and no other recorder with sound was writing: the run goes on without it.
+  assert.ok(empty.audioTrack);
+  assert.equal(audio.hasRecordingMicrophone(), false);
   const lost = await visit("missing");
+  assert.equal(lost.audioTrack, undefined);
   assert.equal(activity.storingCount, 1);
   now += 8000;
   video.currentTime++;
@@ -281,7 +285,7 @@ test("mute, busy and a new picture lead to a stored visit from the replacement t
     assert.equal(lines[0].issue, "recorder");
     assert.ok(
       lines[0].line.includes(
-        `state inactive · video ${recording.videoTrack.id} · audio ${recording.audioTrack.id} · camera ${recording.videoTrack.id}`,
+        `state inactive · video ${recording.videoTrack.id} · audio ${recording.audioTrack?.id || "-"} · camera ${recording.videoTrack.id}`,
       ),
     );
   }

@@ -1,0 +1,14 @@
+{
+  "current": 1,
+  "versions": [
+    {
+      "version": 1,
+      "name": "birds_cn_v1",
+      "file": "bird-species-cn-v1.onnx",
+      "bytes": 22702991,
+      "sha256": "41caf05fa3effa647fcca85ae98c1f686032d1e4b45410c99894112c445a96d7",
+      "input_px": 256,
+      "metadata_sha256": "a158feba222f699f772540490f532039d0085d75376c7ce88a4735a0349e6194"
+    }
+  ]
+}

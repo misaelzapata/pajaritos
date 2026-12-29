@@ -6,6 +6,13 @@ export const regions = [
   { id: "bird-species-jp", countries: ["JP"], base: "bird-species-jp" },
   { id: "bird-species-eu-nw", countries: ["DE", "NL", "BE", "AT", "DK", "SE"], base: "bird-species-eu-nw" },
   { id: "bird-species-au", countries: ["AU"], base: "bird-species-au" },
+  { id: "bird-species-br", countries: ["BR"], base: "bird-species-br" },
+  { id: "bird-species-cn", countries: ["CN"], base: "bird-species-cn" },
+  {
+    id: "bird-species-eu-sw",
+    countries: ["FR", "ES", "PT", "IT", "CH", "AD", "MC", "SM", "VA"],
+    base: "bird-species-eu-sw",
+  },
 ];
 
 // Only these neighbours share a trained list. The country shown on the flag never changes.

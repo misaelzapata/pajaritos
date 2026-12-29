@@ -10,6 +10,9 @@ import { parseJavaScript } from '../javascript.mjs';
 import { loadedScriptFiles, pageScripts } from '../page_scripts.mjs';
 import { PAGE, SERVICE_WORKER } from '../service_worker.mjs';
 import { fileSourceType, moduleFiles } from '../modules.mjs';
+import { VERSION_NAME } from '../../version_name.mjs';
+
+const RELEASE_WORKER = new RegExp(`^${VERSION_NAME}/[\\w-]+-worker\\.js$`);
 
 // The fault of one script, or null. `firstLine` is the line of its file where the code starts.
 function faultOf(file, code, sourceType, firstLine = 1) {
@@ -49,7 +52,7 @@ export const scriptsParse = {
       }
     }
     const workers = app.files().filter(file =>
-      (file.startsWith('workers/') && file.endsWith('.js')) || /^v\d+(?:\.\d+)?\/[\w-]+-worker\.js$/.test(file));
+      (file.startsWith('workers/') && file.endsWith('.js')) || RELEASE_WORKER.test(file));
     for (const file of [...app.filesAtTheTop('.js'), ...workers, ...moduleFiles(app)]) {
       if (!scriptFiles.has(file)) scriptFiles.set(file, fileSourceType(app, file));
     }

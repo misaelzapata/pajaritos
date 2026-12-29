@@ -30,7 +30,7 @@ async paths => {
   let hostVersion = null;
   try {
     const text = await (await fetch('sw.js', {cache: 'no-store'})).text();
-    hostVersion = (text.match(/'pajaritos-(v\d+(?:\.\d+)?)'/) || [])[1] || null;
+    hostVersion = (text.match(/'pajaritos-(v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?)'/) || [])[1] || null;
   } catch (error) {
     // the host does not answer: it names no version
   }

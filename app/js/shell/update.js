@@ -1,7 +1,7 @@
 // Version guards, waiting updates and safe reloads.
 import { $ } from "../core/dom.js";
 import { sleep } from "../core/timing.js";
-import { PAGE_VERSION, compareVersions } from "../core/version.js";
+import { PAGE_VERSION, cacheVersion, compareVersions, declaredVersion } from "../core/version.js";
 import { log } from "../core/log.js";
 import { showText } from "../i18n/text-bindings.js";
 import { showToast } from "../ui/status.js";
@@ -15,9 +15,6 @@ import { isDeviceTestRunning } from "../screens/settings-panel.js";
 import { choosingVisits } from "../screens/save-button.js";
 import { reelRunning } from "../screens/reel-dialog.js";
 import { pageRegistration, registerWorker, retireFolderRegistration } from "./worker-registration.js";
-// A build is vN, or vN.M for a revision: the name of its cache and the declaration in its service worker.
-const VERSION_CACHE = /^pajaritos-(v\d+(?:\.\d+)?)$/,
-  WORKER_DECLARATION = /'pajaritos-(v\d+(?:\.\d+)?)'/;
 let controllingWorkerVersion = "";
 export function workerVersionParameter() {
   return controllingWorkerVersion ? "&serviceWorker=" + controllingWorkerVersion : "";
@@ -87,7 +84,7 @@ let touched = false,
 let newerController = false,
   applying = null;
 // controllingWorkerVersion is sent with each log line via the serviceWorker field:
-// vN for a current worker, "old" for a worker without this protocol, or "none".
+// a build name for a current worker, "old" for a worker without this protocol, or "none".
 let startAllowed = null;
 export let guardAgreed;
 export function initGuardAgreement() {
@@ -273,11 +270,17 @@ async function applyUpdateNow(untouchedOnly) {
   }
   if (mustWait() || !reloadOnce()) showUpdateNotice();
 }
-// An installed worker takes over on an untouched new page; otherwise the notice defers it.
-function versionIsWaiting() {
+// True when a worker carries this page's own release: the same name published again with other file hashes
+// (bump_version.mjs without a number). Nothing a person sees changes, so it needs no notice and no reload.
+async function isSameRelease(worker) {
+  return (await workerVersion(worker)).version === PAGE_VERSION;
+}
+// An installed worker takes over on an untouched new page; otherwise the notice defers it. A worker of this page's
+// own release waits silently for the next untouched start or for every app page to close.
+async function versionIsWaiting(worker) {
   if (guardUpdating || reloadStarted) return;
   if (!touched && !isUpdateBusy() && !isStoringVisits()) applyUpdate({ untouchedOnly: true });
-  else showUpdateNotice();
+  else if (!(await isSameRelease(worker))) showUpdateNotice();
 }
 // A busy operation ending allows a waiting update to install.
 export function updateIfIdle() {
@@ -340,7 +343,7 @@ async function performCleanUpdate() {
   try {
     await Promise.all(
       (await caches.keys())
-        .filter((cacheName) => VERSION_CACHE.test(cacheName))
+        .filter((cacheName) => cacheVersion(cacheName))
         .map((cacheName) => caches.delete(cacheName)),
     );
   } catch (error) {}
@@ -358,7 +361,7 @@ async function performCleanUpdate() {
 // One reply identifies both the controller's release and its complete cache marker.
 async function workerVersion(worker) {
   const answer = await askWorker(worker, { type: "version?" }, VERSION_ANSWER_MS);
-  const version = VERSION_CACHE.exec(answer?.version)?.[1];
+  const version = cacheVersion(answer?.version) ?? undefined;
   return { version, whole: answer?.whole === true };
 }
 async function versionServing() {
@@ -369,7 +372,7 @@ async function versionServing() {
   }
   let served = null;
   try {
-    served = ((await (await fetch("sw.js", { cache: "no-store" })).text()).match(WORKER_DECLARATION) || [])[1];
+    served = declaredVersion(await (await fetch("sw.js", { cache: "no-store" })).text());
   } catch (error) {}
   if (controller) return { served: served ? "old" : "offline", worker: "old" };
   return { served: served || "offline", worker: "none" };
@@ -476,7 +479,7 @@ function initUpdate() {
     navigator.serviceWorker.addEventListener("message", answerTheWorker);
     if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
     let hadController = !!navigator.serviceWorker.controller;
-    function handleServiceWorkerControllerChange() {
+    async function handleServiceWorkerControllerChange() {
       // The first installation already matches its page and needs no reload. It claims the page while it runs, so
       // the log lines name that worker from then on instead of the "none" the page started with.
       if (!hadController) {
@@ -486,8 +489,18 @@ function initUpdate() {
       }
       // The requesting page reloads itself; another page that agreed waits until idle.
       // Both may temporarily run under the new worker before reloading.
+      if (askingNow || guardUpdating || reloadStarted) {
+        newerController = true;
+        return;
+      }
+      // A page that reloaded before the worker of its own release finished taking over is already current.
+      const controller = navigator.serviceWorker.controller;
+      const version = controller && (await workerVersion(controller)).version;
+      if (version === PAGE_VERSION) {
+        controllingWorkerVersion = version;
+        return;
+      }
       newerController = true;
-      if (askingNow || guardUpdating || reloadStarted) return;
       updateWaiting = true;
       // Input can arrive after this tab agreed and before another tab finished activating the worker.
       if (!isUpdateBusy()) applyUpdate({ untouchedOnly: true });
@@ -511,7 +524,7 @@ function initUpdate() {
             if (worker.state === "installed" && navigator.serviceWorker.controller) {
               guardAgreed.then(() => {
                 // A veto handled by the guard already left an explicit update action.
-                if (!updateWaiting && registration.waiting === worker) versionIsWaiting();
+                if (!updateWaiting && registration.waiting === worker) versionIsWaiting(worker);
               });
             } else if (worker.state === "redundant") {
               log("update: the new version could not be stored whole, keeping the previous one");
@@ -531,8 +544,8 @@ function initUpdate() {
   }
   guardVersions();
 }
-// settings.updateTheApp checks site reachability and waits for pending storage before clearing pajaritos-vN caches
-// and the worker, then reloads from the network. IndexedDB visits, localStorage settings, downloaded finders
+// settings.updateTheApp checks site reachability and waits for pending storage before clearing the build caches
+// (pajaritos-<build>) and the worker, then reloads from the network. IndexedDB visits, localStorage settings, downloaded finders
 // and shared libraries/models in pajaritos-files remain available.
 async function cleanUpdate() {
   const updateButton = $("clean-update"),

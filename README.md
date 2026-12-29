@@ -24,8 +24,9 @@
 
 **Pajaritos turns a phone you already own into the camera of your bird feeder.** It watches the feeder, films every
 visit from a moment before the bird lands and keeps the liveliest photo. It suggests names for birds in Argentina,
-the United States, the United Kingdom, Ireland, Japan, Australia and north-west Europe. It runs in the phone's
-browser, with no account, no cloud and no monthly bill, and the videos never leave your house.
+the United States, the United Kingdom, Ireland, Japan, Australia, Brazil, China, north-west Europe and south-west
+Europe. It runs in the phone's browser, with no account, no cloud and no monthly bill, and the videos never leave
+your house.
 
 A smart bird feeder sells a camera, a box, a cloud service and a subscription. An old phone already has a camera, a
 processor that can run the models, a battery and Wi-Fi; Pajaritos is the software that puts them to work.
@@ -61,10 +62,11 @@ from training. Each model's card on Hugging Face, listed in [`models/`](models),
 ## Limits
 
 - **Species names depend on your country.** The app uses your device's time zone and then your browser language's
-  region. Use the flag next to the language to change your country. Argentina, the US, Japan and Australia each have a
-  local list. The UK and Ireland share one, and so do Germany, the Netherlands, Belgium, Austria, Denmark and Sweden.
-  Uruguay, Paraguay and Chile use Argentina's list. Canada uses the US list. Other countries use the world list. You
-  can also choose it yourself. The species scores above are for Argentina.
+  region. Use the flag next to the language to change your country. Argentina, the US, Japan, Australia, Brazil and
+  China each have a local list. The UK and Ireland share one; Germany, the Netherlands, Belgium, Austria, Denmark and
+  Sweden share another; and France, Spain, Portugal, Italy, Switzerland, Andorra, Monaco, San Marino and Vatican City
+  share a third. Uruguay, Paraguay and Chile use Argentina's list. Canada uses the US list. Other countries use the
+  world list. You can also choose it yourself. The species scores above are for Argentina.
 - **Small birds are hard.** No finder sees a bird under about 32 pixels in the picture it looks at; between 32 and
   64 pixels the built-in finder finds about 12 % of them and DEIM-N 480 ajustado about 46 %. Marking the feeder helps:
   the app then looks at that part of the picture more closely.
@@ -145,8 +147,8 @@ en tu casa.
 
 **Pajaritos convierte un celular que ya tenés en la cámara de tu comedero.** Mira el comedero, filma cada visita
 desde un momento antes de que llegue el pajarito y guarda la foto más linda. Sugiere nombres de aves en Argentina,
-Estados Unidos, el Reino Unido, Irlanda y Japón. Funciona en el navegador del celular, sin cuenta, sin nube y sin
-factura, y los videos nunca salen de tu casa.
+Estados Unidos, el Reino Unido, Irlanda, Japón, Australia, Brasil, China y el noroeste y el sudoeste de Europa.
+Funciona en el navegador del celular, sin cuenta, sin nube y sin factura, y los videos nunca salen de tu casa.
 
 Un comedero inteligente vende una cámara, una caja, un servicio en la nube y una suscripción. Un celular viejo ya
 tiene cámara, un procesador que puede correr los modelos, batería y Wi-Fi; Pajaritos es el programa que los pone a
@@ -185,8 +187,10 @@ comederos, y fotos apartadas del entrenamiento. La ficha de cada modelo en Huggi
 ### Límites
 
 - **Los nombres de las aves dependen del país.** La app usa la zona horaria del equipo y, si hace falta, la región
-  del idioma del navegador. Podés cambiar el país con la bandera junto al idioma. Argentina, Estados Unidos y Japón
-  tienen listas propias. El Reino Unido e Irlanda comparten una. Uruguay, Paraguay y Chile usan la de Argentina.
+  del idioma del navegador. Podés cambiar el país con la bandera junto al idioma. Argentina, Estados Unidos, Japón,
+  Australia, Brasil y China tienen listas propias. El Reino Unido e Irlanda comparten una; Alemania, los Países Bajos,
+  Bélgica, Austria, Dinamarca y Suecia comparten otra, y Francia, España, Portugal, Italia, Suiza, Andorra, Mónaco,
+  San Marino y Ciudad del Vaticano, una tercera. Uruguay, Paraguay y Chile usan la de Argentina.
   Canadá usa la de Estados Unidos. Los demás países usan la lista mundial. También podés elegirla vos.
   Los aciertos de especies de la tabla son de Argentina.
 - **Los pajaritos chiquitos cuestan.** Ningún buscador ve un pajarito de menos de unos 32 píxeles en la imagen que

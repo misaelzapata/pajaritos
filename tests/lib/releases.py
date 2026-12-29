@@ -17,11 +17,13 @@ import shutil
 from app_source import PAGE, SERVICE_WORKER, AppSource, SourceTextError
 from offline_list import saved_paths, write_hashes
 
-# A build is vN, or vN.M for revision M of release N.
-SERVICE_WORKER_VERSION = r"'pajaritos-(v\d+(?:\.\d+)?)'"
+# A build's name (app/js/core/version-name.js): vN or vN.M (revision M of release N) in the first numbering,
+# vMAJOR.MINOR.PATCH with an optional -rc.N in the second.
+VERSION_NAME = r"v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?"
+SERVICE_WORKER_VERSION = r"'pajaritos-(" + VERSION_NAME + r")'"
 # Where a page names its version: <html data-version> since the update rule, a constant of its script before.
-PAGE_VERSIONS = (r'<html\b[^>]*\sdata-version="(v\d+(?:\.\d+)?)"',
-                 r"const (?:VERSION_PAGINA|PAGE_VERSION) = '(v\d+(?:\.\d+)?)'")
+PAGE_VERSIONS = (r'<html\b[^>]*\sdata-version="(' + VERSION_NAME + r')"',
+                 r"const (?:VERSION_PAGINA|PAGE_VERSION) = '(" + VERSION_NAME + r")'")
 # What a stamped copy gets at the end of each file of its own code: a comment, so the code runs as it did.
 STAMPS = {".js": "\n// release {name}\n", ".html": "\n<!-- release {name} -->\n"}
 

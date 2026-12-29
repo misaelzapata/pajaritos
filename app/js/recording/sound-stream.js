@@ -34,6 +34,7 @@ export async function startRecordingSound(enabled, onPermissionDenied) {
     const track = microphone.getAudioTracks()[0];
     if (track?.readyState !== "live") throw new Error(MICROPHONE_UNAVAILABLE);
     run.track = track;
+    run.clockStart = { audioSeconds: context.currentTime, wallMs: performance.now() };
     track.addEventListener("ended", () => {
       if (sound !== run) return;
       setSoundMuted(true);
@@ -110,6 +111,23 @@ export function streamForRecording(cameraStream, video = cameraStream?.getVideoT
     sound.recordingStream = new MediaStream([video, ...outputs]);
   }
   return sound.recordingStream;
+}
+
+// A recorder with sound writes nothing until its first sound sample arrives (WebKit's writer waits for both
+// tracks), so a run whose sound output gives no samples records no video at all. The audio clock in the log
+// tells a stopped audio graph from a recorder fault.
+export function dropRecordingSound() {
+  if (!sound) return false;
+  log(`sound: a recording with sound kept no data · ${audioClock(sound)} · recording without sound`);
+  stopRecordingSound();
+  return true;
+}
+
+function audioClock({ context, clockStart }) {
+  if (!clockStart) return `audio ${context.state}`;
+  const audioSeconds = context.currentTime - clockStart.audioSeconds,
+    wallSeconds = (performance.now() - clockStart.wallMs) / 1000;
+  return `audio ${context.state} · audio clock ${audioSeconds.toFixed(1)} s in ${wallSeconds.toFixed(1)} s`;
 }
 
 export function stopRecordingSound() {

@@ -17,6 +17,12 @@ test("country, including aliases, takes precedence over the phone's language", (
     ["PY", "ar", ["America/Asuncion"]],
     ["CL", "ar", ["America/Santiago", "Pacific/Easter"]],
     ["CA", "us", ["America/Toronto", "America/Coral_Harbour"]],
+    ["FR", "eu-sw", ["Europe/Paris"]],
+    ["ES", "eu-sw", ["Europe/Madrid"]],
+    ["PT", "eu-sw", ["Europe/Lisbon"]],
+    ["IT", "eu-sw", ["Europe/Rome"]],
+    ["CH", "eu-sw", ["Europe/Zurich"]],
+    ["VA", "eu-sw", ["Europe/Vatican"]],
   ]) {
     for (const zone of zones) {
       const country = detectCountry(zone, "pt-BR");
@@ -29,10 +35,9 @@ test("country, including aliases, takes precedence over the phone's language", (
 test("a country using the world list stays distinct from an inconclusive signal", () => {
   assert.equal(new Set(countries()).size, countries().length);
   for (const [zone, code] of [
-    ["America/Sao_Paulo", "BR"],
     ["America/La_Paz", "BO"],
     ["Pacific/Auckland", "NZ"],
-    ["Europe/Paris", "FR"],
+    ["Europe/Warsaw", "PL"],
     ["Asia/Calcutta", "IN"],
     ["Africa/Asmera", "ER"],
     ["Atlantic/Faeroe", "FO"],
@@ -68,7 +73,11 @@ test("manual country persists across initialization, and automatic is reversible
 test("all countries keep their identity and use only the approved local, neighbouring or world list", async () => {
   const { speciesModelChoice } = await import("../../app/js/species/model-loader.js");
   const northWest = Object.fromEntries(["DE", "NL", "BE", "AT", "DK", "SE"].map((code) => [code, "eu-nw"]));
-  const local = { AR: "ar", US: "us", GB: "uk", IE: "uk", JP: "jp", AU: "au", ...northWest };
+  const southWest = Object.fromEntries(
+    ["FR", "ES", "PT", "IT", "CH", "AD", "MC", "SM", "VA"].map((code) => [code, "eu-sw"]),
+  );
+  const single = { AR: "ar", US: "us", GB: "uk", IE: "uk", JP: "jp", AU: "au", BR: "br", CN: "cn" };
+  const local = { ...single, ...northWest, ...southWest };
   const neighbours = { UY: "AR", PY: "AR", CL: "AR", CA: "US" };
   const codes = new Set(countries());
   assert.equal(codes.size, 250);

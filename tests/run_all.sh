@@ -101,7 +101,7 @@ done
 [[ $LABEL =~ ^[A-Za-z0-9._-]+$ ]] || die "the label names a folder: letters, digits, dot, dash and underscore only"
 [[ $JOBS =~ ^[1-9]$ ]] || die "--jobs takes 1 to 9"
 OLD_GIVEN=$([[ -n $OLD ]] && echo 1 || echo 0); OLD=${OLD:-$BASE}
-app_version() { grep -aoE "pajaritos-v[0-9]+(\.[0-9]+)?" "$1/sw.js" | head -1; }
+app_version() { grep -aoE "pajaritos-v[0-9]+(\.[0-9]+(\.[0-9]+(-rc\.[0-9]+)?)?)?" "$1/sw.js" | head -1; }
 UPDATE_MATRIX=0
 if ((BASE_GIVEN || OLD_GIVEN)); then
   if [[ $(app_version "$OLD") == "$(app_version "$SOURCE")" ]]; then

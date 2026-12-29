@@ -13,6 +13,7 @@ const publicUrls = [
   'https://pajaritos.app/?diag',
   'https://preview.pajaritos.app/',
   'https://test.pajaritos.app/',
+  'https://dev.pajaritos.app/',
   'https://pajaritos.test/',
 ];
 const otherUrls = [

@@ -51,7 +51,8 @@ def png_size(path):
 
 def app_dictionaries(site):
     page = (site / "app/index.html").read_text()
-    entry = re.search(r'src="((?:v\d+(?:\.\d+)?/)?)js/main\.js"', page)
+    # a release folder of either numbering: v150.7/ or v1.0.0-rc.1/
+    entry = re.search(r'src="((?:v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?/)?)js/main\.js"', page)
     assert entry, "the app must load its entry module"
     return site / "app" / entry[1] / "locales"
 

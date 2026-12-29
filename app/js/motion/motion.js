@@ -3,6 +3,8 @@ import { noteStepIfSlow } from "../core/steps.js";
 import { frameHeight, frameWidth } from "../camera/frame.js";
 import { zone } from "../camera/zone.js";
 import { readMotionFrameOnPage } from "./frame-reader.js";
+import { CELL_CHANGE_LEVELS } from "./grid.js";
+import { resetSceneChanges } from "./scene-changes.js";
 let motionBackground = null;
 // Count the cells of the 64x48 motion grid under a frame-pixel region and those of them that changed after sinceAt.
 function countChangedCells(region, sinceAt) {
@@ -35,16 +37,10 @@ let cellChangedAt;
 export function initMotionChangeTimes() {
   cellChangedAt = new Float64Array(3072);
 }
-let currentMotionCells, previousMotionCells, persistentByPatch;
+let currentMotionCells, previousMotionCells;
 export function initMotionCellBuffers() {
   currentMotionCells = new Uint8Array(3072);
   previousMotionCells = new Uint8Array(3072);
-  persistentByPatch = new Uint8Array(16 * 12);
-}
-// Count either sign of contrast, but only when this cell stayed on the same side of the background.
-// A leaf alternating between light and dark can otherwise look like a stationary bird on every tick.
-function persisted(index) {
-  return currentMotionCells[index] && currentMotionCells[index] === previousMotionCells[index];
 }
 
 // pixels is a 64x48 RGBA frame from readMotionFrame; a missing frame triggers a page read.
@@ -74,10 +70,6 @@ export function measureMotion(pixels, checkDarkness = false) {
   // cannot be dark. A bright patch or a mean of two levels out of 255 is enough to wake the finder.
   let dark = checkDarkness,
     brightnessSum = 0;
-  persistentByPatch.fill(0);
-  let largestPatch = 0;
-  let tinyPatch = 1;
-  let adjacentPair = false;
   let changedCellCount = 0,
     zoneCellCount = 0,
     outsideChangedCellCount = 0;
@@ -91,22 +83,13 @@ export function measureMotion(pixels, checkDarkness = false) {
         if (brightness >= 40 || brightnessSum >= 2 * 3072) dark = false;
       }
       const difference = brightness - motionBackground[cellIndex];
-      const hasChanged = Math.abs(difference) > 22;
+      const hasChanged = Math.abs(difference) > CELL_CHANGE_LEVELS;
       if (hasChanged) cellChangedAt[cellIndex] = Date.now();
       currentMotionCells[cellIndex] = isInsideZone && hasChanged ? (difference > 0 ? 1 : 2) : 0;
       if (isInsideZone) {
         zoneCellCount++;
         if (hasChanged) {
           changedCellCount++;
-          // Up to four sorted 12-bit grid positions and a leading one fit exactly in a JS number.
-          if (changedCellCount <= 4) tinyPatch = tinyPatch * 4096 + cellIndex;
-          if (persisted(cellIndex)) {
-            // Apply the sensitivity to a 4x4 patch as well as to the whole zone. Require two neighbours,
-            // including pairs across a patch boundary. Leave the raw motion and privacy grids intact.
-            const count = ++persistentByPatch[(row >> 2) * 16 + (column >> 2)];
-            largestPatch = Math.max(largestPatch, count);
-            adjacentPair ||= (column > 0 && persisted(cellIndex - 1)) || (row > 0 && persisted(cellIndex - 64));
-          }
           changedCellsByBlock[(row >> 3) * 8 + (column >> 3)]++;
         }
       } else if (hasChanged) {
@@ -203,8 +186,6 @@ export function measureMotion(pixels, checkDarkness = false) {
   // Return the count of motion cells that changed outside the zone.
   return {
     ratio: zoneCellCount ? changedCellCount / zoneCellCount : 0,
-    tinyPatch: changedCellCount > 0 && changedCellCount <= 4 ? tinyPatch : null,
-    localRatio: adjacentPair ? Math.max(2, largestPatch) / 16 : 0,
     birdBox: motionBox,
     borderBox: borderMotionBox,
     outsideChangedCells: outsideChangedCellCount,
@@ -274,6 +255,8 @@ export function motionCentroid(region, changedSince, birdBox) {
   };
 }
 
+// A new picture (another camera, a turn, a new zone) starts both the raw grid and the learned scene again.
 export function resetMotionBackground() {
+  resetSceneChanges();
   return (motionBackground = null);
 }

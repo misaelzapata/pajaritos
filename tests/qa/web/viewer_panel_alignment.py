@@ -18,6 +18,8 @@ SIZES = {320: 640, 1024: 768, 1280: 800, 1369: 900, 1440: 900, 1920: 1080}
 STYLES = ("calma-light", "calma-dark", "vidrio")
 CAMERA = "iPhone · 4ce6"
 SILENT = "Android · 1d65"
+# The alert names only reporting phones in trouble: this one's recordings fail. A silent phone's card says so instead.
+TROUBLED = "Ventana"
 LONG_NAME = "Patio del fondo junto a la ventana del jardín y al comedero de la terraza · e831"
 NAMES = {"Patio": CAMERA, "Jardín": SILENT, "iPhone · e831": LONG_NAME}
 SECTIONS = {"home": "#homeHead", "visits": ".visit-list-head", "favorites": ".visit-list-head",
@@ -44,7 +46,9 @@ def routes(html, errors):
                 if phone["cam"] in (CAMERA, LONG_NAME):
                     phone.update(version="v141")
                 elif phone["cam"] == SILENT:
-                    phone.update(noSignal=True, reportAge=121, hace=121)
+                    phone.update(noSignal=True, reportAge=90, hace=121)
+                elif phone["cam"] == TROUBLED:
+                    phone.update(cameraIssue="recorder")
             route.fulfill(json=answer)
         elif url.path.startswith("/_art/"):
             send_art(route)
@@ -135,7 +139,7 @@ MEASURE = """async ({state, selector}) => {
       errors.push('title text covered or clipped');
     const alert = document.getElementById('cameraAlert');
     if (state === 'no-signal') {
-      if (visible(alert) || document.getElementById('phoneState').textContent !== text('phone.noSignal'))
+      if (alert.textContent.includes(title.textContent) || document.getElementById('phoneState').textContent !== text('phone.noSignal'))
         errors.push('selected camera warning missing or repeated');
     } else {
       if (!visible(alert) || !(side ? nav.querySelector('.nav-reception') : panel).contains(alert))
@@ -188,7 +192,7 @@ def capture(page, look, out, records):
         if name == SILENT:
             expect(page.locator("#phoneState")).to_have_text(no_signal)
             expect(page.locator("#phoneNotice")).to_be_hidden()
-            expect(page.locator("#cameraAlert")).to_be_hidden()
+            expect(page.locator("#cameraAlert")).to_have_text(peer_warning)
         else:
             expect(page.locator("#phoneSplitScreen")).to_be_visible()
             expect(page.locator("#phoneNotice")).to_be_visible()
@@ -201,7 +205,7 @@ def capture(page, look, out, records):
         }""", arg=picture)
 
     no_signal = page.evaluate("text('phone.noSignal')")
-    peer_warning = f"{SILENT} · {no_signal}"
+    peer_warning = TROUBLED + " · " + page.evaluate("text('phone.recordingFailed')")
     old_version = page.evaluate("text('phone.oldVersion', {version:'v141', served:'v142'})")
     expect_camera(CAMERA, "great-kiskadee")
     record("camera")

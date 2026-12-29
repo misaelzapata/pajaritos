@@ -3,6 +3,7 @@ import { localizedError } from "../i18n/i18n.js";
 import { debugEnabled } from "../core/flags.js";
 import { IS_MULTIVISTA } from "../core/env.js";
 import { log } from "../core/log.js";
+import { takeModelTurn } from "../core/model-turns.js";
 import { lookCanvas } from "../camera/look-frames.js";
 import { cameraLoadForLook } from "../multivista/live-view.js";
 import { monitorPage } from "../multivista/page-life.js";
@@ -140,6 +141,10 @@ export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = tr
     current?.stop(abortReason());
   };
   let ready;
+  // The load waits until no other model is being prepared (core/model-turns.js); an abort ends that wait too.
+  const release = await takeModelTurn(signal).catch(() => {
+    throw abortReason();
+  });
   try {
     if (signal?.aborted) throw abortReason();
     signal?.addEventListener("abort", abortLoad);
@@ -155,6 +160,7 @@ export async function createOnnxFinder(finderEntry, bytes, isWatchingFinder = tr
     throw error;
   } finally {
     signal?.removeEventListener("abort", abortLoad);
+    release();
   }
   if (isWatchingFinder) noteLookMs(ready.ms);
   const onnxFinder = {

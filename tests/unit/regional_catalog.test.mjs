@@ -24,10 +24,14 @@ for (const line of read("../tools/models.lock").toString().trim().split("\n")) {
 
 test("local and neighbouring lists share the right package and all other countries use the world list", () => {
   const codes = regions.flatMap(({ countries }) => countries);
-  assert.deepEqual(codes.slice().sort(), ["AR", "AT", "AU", "BE", "DE", "DK", "GB", "IE", "JP", "NL", "SE", "US"]);
+  const southWest = ["FR", "ES", "PT", "IT", "CH", "AD", "MC", "SM", "VA"];
+  const local = ["AR", "AT", "AU", "BE", "BR", "CN", "DE", "DK", "GB", "IE", "JP", "NL", "SE", "US", ...southWest];
+  assert.deepEqual(codes.slice().sort(), local.sort());
   assert.equal(new Set(codes).size, codes.length);
   assert.equal(regionForCountry("IE"), regionForCountry("GB"));
   for (const code of ["NL", "BE", "AT", "DK", "SE"]) assert.equal(regionForCountry(code), regionForCountry("DE"));
+  for (const code of southWest) assert.equal(regionForCountry(code).id, "bird-species-eu-sw");
+  assert.notEqual(regionForCountry("FR"), regionForCountry("DE"));
   for (const [country, source] of [
     ["UY", "AR"],
     ["PY", "AR"],
@@ -37,13 +41,13 @@ test("local and neighbouring lists share the right package and all other countri
     assert.equal(regionForCountry(country), regionForCountry(source));
     assert.equal(speciesModelChoice("auto", true, country), regionForCountry(source).id);
   }
-  for (const code of [...codes, "UY", "PY", "CL", "CA", "BR"])
+  for (const code of [...codes, "UY", "PY", "CL", "CA", "MX"])
     assert.equal(speciesModelChoice("aiy", true, code), "world");
   for (const preference of ["auto", "ar"]) {
-    for (const code of ["US", "GB", "IE", "JP", "AU", "DE", "NL"]) {
+    for (const code of ["US", "GB", "IE", "JP", "AU", "BR", "CN", "DE", "NL", "FR", "ES", "VA"]) {
       assert.equal(speciesModelChoice(preference, false, code), regionForCountry(code).id);
     }
-    for (const code of ["NZ", "FR", "NO", "BR", "MX", "BO", "KR"]) {
+    for (const code of ["NZ", "PL", "NO", "PE", "MX", "BO", "KR"]) {
       assert.equal(speciesModelChoice(preference, true, code), "world");
     }
   }

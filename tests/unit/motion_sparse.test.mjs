@@ -31,7 +31,6 @@ test("the last neighbour pair counts at the 144-cell bound, including a sign cha
   assert.equal(picture(sparse).birdBox, null);
   const moved = picture(sparse, 0);
   assert.equal(moved.ratio, 144 / 3072);
-  assert.equal(moved.localRatio, 0);
   assert.deepEqual(moved.birdBox, { x: 1860, y: 1057.5, w: 60, h: 22.5 });
   const block = picture([...sparse, 3069]);
   assert.deepEqual(block.birdBox, { x: 1680, y: 900, w: 240, h: 180 });

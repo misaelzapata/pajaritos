@@ -1,6 +1,7 @@
 // Species model loading and inference setup.
 import { localizedError } from "../i18n/i18n.js";
 import { loadScript, withTimeout } from "../core/timing.js";
+import { inModelTurn } from "../core/model-turns.js";
 import { log } from "../core/log.js";
 import { readDescription, readWeights, verifyDescription } from "./regional-package.js";
 import { recording, storingCount } from "../state/activity.js";
@@ -92,12 +93,20 @@ async function prepareSpeciesModel(choice, onDownloadProgress, isCurrent) {
     }
   }
   const { prepareWorldModel } = await import("./world-model.js");
-  return isCurrent() ? prepareWorldModel(() => speciesSquare) : null;
+  return isCurrent() ? inModelTurn(() => prepareWorldModel(() => speciesSquare)) : null;
+}
+// Each load of the model, in its worker or on the page, is a model preparation and waits for its turn
+// (core/model-turns.js).
+function createSpeciesWorker(configuration, downloadedFiles) {
+  return inModelTurn(() => openSpeciesWorker(configuration, downloadedFiles));
+}
+function createSpeciesRunnerOnPage(modelBytes, metadata, inputSizePx) {
+  return inModelTurn(() => openSpeciesRunnerOnPage(modelBytes, metadata, inputSizePx));
 }
 // Run species inference in a worker to keep camera frame delivery responsive; transfer only the square RGBA pixels.
 // The interface provides requests, termination and inference timing. Reject if worker creation or model loading fails.
 // A replacement worker receives verified bytes too. The previous transfer detached the first buffer.
-function createSpeciesWorker(configuration, downloadedFiles = {}) {
+function openSpeciesWorker(configuration, downloadedFiles = {}) {
   return new Promise((resolve, reject) => {
     let worker;
     try {
@@ -158,7 +167,7 @@ function createSpeciesWorker(configuration, downloadedFiles = {}) {
 }
 // The same model on the page: only while its worker is down, and never while a visit records.
 // Returns px (RGBA of the SxS square) -> the probabilities before the prior weights.
-async function createSpeciesRunnerOnPage(modelBytes, metadata, inputSizePx) {
+async function openSpeciesRunnerOnPage(modelBytes, metadata, inputSizePx) {
   // Use ONNX Runtime Web 1.18's single-thread build: shared WebAssembly memory can fail on iOS,
   // and the app has no cross-origin isolation for threads.
   if (!window.ort) await loadScript("lib/ort/ort.wasm-core.min.js");

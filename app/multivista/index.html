@@ -1,5 +1,5 @@
 <!doctype html><html lang="es" data-theme="calma" data-scheme="light" data-nav="top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>pajaritos.app · Multivista</title><link rel="modulepreload" href="js/connection.js"><link rel="modulepreload" href="../js/core/env.js"><link rel="modulepreload" href="../js/multivista/connection-modes.js"><link rel="modulepreload" href="../js/multivista/direct-home.js"><link rel="modulepreload" href="../js/multivista/direct-link.js"><link rel="modulepreload" href="js/computer-session.js"><link rel="modulepreload" href="../js/protocol/engine-wire.js"><link rel="modulepreload" href="../lib/msgpack.min.js"><link rel="modulepreload" href="../lib/engine-wire.js"><link rel="modulepreload" href="../js/multivista/transport/direct.js"><link rel="modulepreload" href="../js/multivista/transport/direct-session.js"><link rel="modulepreload" href="../js/multivista/transport/frames.js"><link rel="modulepreload" href="../js/multivista/transport/direct-recovery.js"><link rel="modulepreload" href="js/start.js"><link rel="modulepreload" href="js/engine-relay.js"><link rel="modulepreload" href="js/phone-dialog.js"><link rel="modulepreload" href="js/remote-notice.js"><link rel="modulepreload" href="js/sessions-panel.js"><link rel="modulepreload" href="js/paired-phones-panel.js">
+<title>pajaritos.app · Multivista</title><link rel="modulepreload" href="js/connection.js"><link rel="modulepreload" href="../js/core/env.js"><link rel="modulepreload" href="../js/multivista/connection-modes.js"><link rel="modulepreload" href="../js/multivista/direct-home.js"><link rel="modulepreload" href="../js/multivista/direct-link.js"><link rel="modulepreload" href="js/computer-session.js"><link rel="modulepreload" href="../js/protocol/engine-wire.js"><link rel="modulepreload" href="../lib/msgpack.min.js"><link rel="modulepreload" href="../lib/engine-wire.js"><link rel="modulepreload" href="../js/multivista/transport/direct.js"><link rel="modulepreload" href="../js/multivista/transport/direct-session.js"><link rel="modulepreload" href="../js/multivista/transport/frames.js"><link rel="modulepreload" href="../js/multivista/transport/direct-recovery.js"><link rel="modulepreload" href="js/start.js"><link rel="modulepreload" href="js/engine-relay.js"><link rel="modulepreload" href="js/offline-copy.js"><link rel="modulepreload" href="js/phone-dialog.js"><link rel="modulepreload" href="js/remote-notice.js"><link rel="modulepreload" href="js/sessions-panel.js"><link rel="modulepreload" href="js/paired-phones-panel.js">
 <link rel="icon" type="image/png" sizes="32x32" href="_art/icono-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="_art/icono-192.png?v=4"><link rel="apple-touch-icon" href="_art/icono-180.png?v=4"><meta name="color-scheme" content="light dark"><script>
 // Apply the stored look before the first paint (js/theme.js).
 const VIEWER_THEMES = Object.freeze({
@@ -854,6 +854,7 @@ background 0.15s;}
 [data-theme="vidrio"] .is-large .best-visit-favorite{background:var(--surface-solid);backdrop-filter:none;}
 }
 .phone-cards{display:grid;grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr));gap:14px;}
+.phone-cards > .empty{grid-column:1 / -1;}
 .phone-card{position:relative;height:222px;overflow:hidden;isolation:isolate;border-radius:20px;background:var(--media-ground);box-shadow:var(--photo-shadow);}
 .phone-card::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--hairline);pointer-events:none;}
 .phone-card.is-recording{box-shadow:
@@ -2692,7 +2693,6 @@ const SPANISH_TEXTS = Object.freeze({
   "phone.oldVersion": "Usa una versión vieja ({version}): tocá «Dejar de observar» en esa cámara y se actualiza.",
   "phone.newerVersionShort": "Más reciente",
   "phone.newerVersion": "Esta cámara usa una versión más reciente ({version}) que la compu ({served}).",
-  "home.noCameras": "Todavía ninguna cámara mandó nada. Abrí la app en el teléfono con {query} al final de la dirección y tocá «Empezar a observar».",
   "phone.removeConfirm": "¿Quitar «{camera}» de Multivista (sus imágenes en vivo y su registro)? Sus visitas y videos se quedan.",
   "phone.charging": " · cargando",
   "phone.battery": "Batería {percent} %{charging}",
@@ -2886,7 +2886,6 @@ const SPANISH_TEXTS = Object.freeze({
   "session.none": "Este navegador todavía no tiene acceso a Multivista. Abrilo desde la compu donde corre Multivista.",
   "session.reconnect": "Volver a conectar",
   "session.unreachable": "No llego a la compu de Pajaritos. Fijate que Multivista esté abierto y que estés en la misma red Wi-Fi.",
-  "home.noCamerasPublicSite": "Todavía ninguna cámara mandó nada. Tocá «Agregar teléfono» y escaneá el código con la app del teléfono.",
   "visit.backTo": "Volver a {place}",
   "visit.delete": "Borrar",
   "visit.save": "Guardar…",
@@ -3110,8 +3109,6 @@ const ENGLISH_TEXTS = Object.freeze({
   "home.firstVisit": "Today’s first visit",
   "home.cameras": "Your cameras",
   "home.noRecentCameras": "No camera has sent anything in the last few minutes. If one is watching the feeder and doesn’t show up here, reload the page on that camera (and accept the security warning).",
-  "home.noCameras": "No camera has sent anything yet. Open the app on the phone with {query} at the end of the address and tap “Start watching”.",
-  "home.noCamerasPublicSite": "No camera has sent anything yet. Tap “Add a phone” and scan the code with the phone’s app.",
   "summary.today": "today",
   "summary.yesterday": "yesterday",
   "summary.allTime": "in total",
@@ -3776,8 +3773,6 @@ const dayLabel = (d, referenceDate) => { const t = new Date(d + 'T12:00'), h = n
 const timeAgo = s => s < 60 ? text('time.secondsAgo', {count: s}) : s < 3600 ? text('time.minutesAgo', {count: Math.round(s / 60)}) : text('time.hoursAgo', {count: Math.round(s / 3600)});
 // this page's version: when the server has a newer one, the page reloads itself
 const PAGE_ID = '';
-// The public site's copy (tools/build_multivista_page.mjs) carries no id: phones join it with «Agregar teléfono».
-const ON_PUBLIC_SITE = PAGE_ID === '';
 let debug = localStorage.getItem(STORED_DEBUG_KEY) === '1';
 // An empty camera filter includes every camera; counts come from the current response.
 let visitCamera = '', visitsByCamera = {};
@@ -3802,6 +3797,25 @@ const pendingFavorites = new Map();
 let pollInProgress = false, pollAgain = false, nextPoll = null;
 let hiddenCameras = new Set(JSON.parse(localStorage.getItem(STORED_HIDDEN_KEY) || '[]'));
 const saveHiddenCameras = () => localStorage.setItem(STORED_HIDDEN_KEY, JSON.stringify([...hiddenCameras]));
+// A build's name and the order of two names, as app/js/core/version-name.js orders them: a script of this page cannot
+// import that module, so this is its copy (tests/unit/version_name.test.mjs keeps the two equal). vN and vN.M are the
+// first numbering; vMAJOR.MINOR.PATCH, with -rc.N for a release candidate, the second, newer than every name of the
+// first. A phone may name a build of either while a home computer serves the other.
+
+// [numbering, three numbers, candidate (Infinity for a final)] of a build's name, or null for any other text.
+function versionOrder(name){
+  const semantic = /^v(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/.exec(typeof name === 'string' ? name : '');
+  if (semantic) return [1, +semantic[1], +semantic[2], +semantic[3], semantic[4] === undefined ? Infinity : +semantic[4]];
+  const first = /^v(\d+)(?:\.(\d+))?$/.exec(typeof name === 'string' ? name : '');
+  return first ? [0, +first[1], +(first[2] ?? 0), 0, Infinity] : null;
+}
+// -1, 0 or 1 as `name` is older than, the same as or newer than `other`; null when either names no build.
+function compareVersionNames(name, other){
+  const order = versionOrder(name), otherOrder = versionOrder(other);
+  if (!order || !otherOrder) return null;
+  const index = order.findIndex((value, at) => value !== otherOrder[at]);
+  return index < 0 ? 0 : order[index] < otherOrder[index] ? -1 : 1;
+}
 // Species as the page shows them. The phones and the engine name species in Spanish; an English page shows each by its
 // English name from the app's own list (art/species-names-en.json, made from the app's models by
 // tools/build_viewer_species_names.mjs), fetched only for an English page. A name the list lacks stays as it is.
@@ -3884,16 +3898,30 @@ function nearlyRecording(caption) {
 // A phone's latest picture carries the finder's marks. Before v129 the phone wrote the finder's score beside the bird
 // and the people it saw («95 %», «perro 87 %»); from v129 its marks are words. An older phone's picture shows only in
 // the debug view: '' when the page must not show it.
-const FIRST_VERSION_MARKING_IN_WORDS = 129;
+const FIRST_VERSION_MARKING_IN_WORDS = 'v129';
 function phonePicture(report) {
   if (!report || !report.f) return '';
-  const version = /^v(\d+)/.exec(report.version || '');
-  const marksInWords = !!version && Number(version[1]) >= FIRST_VERSION_MARKING_IN_WORDS;
+  const order = compareVersionNames(report.version, FIRST_VERSION_MARKING_IN_WORDS);
+  const marksInWords = order !== null && order >= 0;
   return marksInWords || debug ? '_shots/' + report.f : '';
 }
 
+// The engine marks a phone «Sin señal» after 60 s without a report or a picture (noSignal); a watching phone sends a
+// picture at least every 20 s.
+function hasSignal(report) {
+  return !report.noSignal && !(report.reportAge > 60);
+}
+
+// A phone without signal keeps its card on Inicio, marked «Sin señal», until two minutes of silence: a reload, a Wi-Fi
+// drop or the direct link reconnecting passes within that and moves no card. Then the card leaves until the phone
+// reports again; its visits stay. A report without reportAge comes from an engine that does not measure silence.
+const PHONE_LEAVES_HOME_AFTER_S = 120;
+function staysOnHome(report) {
+  return !(report.reportAge > PHONE_LEAVES_HOME_AFTER_S);
+}
+
 function phoneWarning(report) {
-  if (report.noSignal || report.reportAge > 60) return text('phone.noSignal');
+  if (!hasSignal(report)) return text('phone.noSignal');
   if (!report.cameraIssue) return '';
   if (report.cameraIssue === 'recorder') return text('phone.recordingFailed');
   if (report.cameraIssue === 'hidden') return text('phone.cameraHidden');
@@ -3902,8 +3930,7 @@ function phoneWarning(report) {
 }
 
 function isCurrentPhone(report) {
-  return !report.noSignal && !(report.reportAge > 60) &&
-    (!report.cameraIssue || report.cameraIssue === 'recorder') && report.hace <= 120;
+  return hasSignal(report) && (!report.cameraIssue || report.cameraIssue === 'recorder') && report.hace <= 120;
 }
 
 // A status response carries the remaining duration, never the phone's clock. A redraw
@@ -4284,7 +4311,6 @@ async function pollStatus(periodic = false, initialNames = null){
     const vis = cameras; renderPhone(cameras.find(c => c.cam === selectedCamera), e.actual);
     renderCameraLayout(cameras.find(c => c.cam === selectedCamera));
     renderPhones(vis, e.actual);
-    document.getElementById('noRecentCameras').hidden = !cameras.length || cameras.some(isCurrentPhone) || cameras.some(phoneWarning);
     if (archive) presentArchive(e, requestQuery);
     else if (statsSelected) {
       if (fixed && !metadata) { statsSummaryKey = ''; document.getElementById('stats').textContent = text('visits.countsUnavailable'); }
@@ -4405,24 +4431,27 @@ function showPictureAge(element, c){
   setText(element, age); element.title = isCurrentPhone(c) ? text('phone.imageAge', {age}) : text('phone.lastImage', {age}); }
 function setText(element, value){ if (element.textContent !== value) element.textContent = value; }
 // A tab change can precede the next report. Keep the warning list so the visible detail never repeats its own alert.
+// The alert names a reporting phone's camera trouble only: a silent phone's card says «Sin señal» until it leaves.
 let cameraWarnings = [];
 function renderCameraAlert(vis){
-  if (vis) cameraWarnings = vis.filter(phoneWarning);
+  if (vis) cameraWarnings = vis.filter(c => hasSignal(c) && phoneWarning(c));
   const alert = document.getElementById('cameraAlert');
   const current = document.getElementById('phoneScreen').hidden ? '' : selectedCamera;
   const warnings = cameraWarnings.filter(c => c.cam !== current).map(c => c.cam + ' · ' + phoneWarning(c));
   setText(alert, warnings.join(' / '));
   alert.hidden = !warnings.length;
 }
+// Inicio is hidden for a household that never had a phone (home.js), so an empty list means none is connected now.
 function renderPhones(vis, servedVersion){
   updateLiveCameras(vis);
   renderCameraAlert(vis);
-  const container = document.getElementById('phones');
-  if (!vis.length) { if (!container.querySelector('.empty')) container.innerHTML = `<div class="box empty">${ON_PUBLIC_SITE ? text('home.noCamerasPublicSite') : text('home.noCameras', {query: '<b>?diag</b>'})}</div>`;
+  const container = document.getElementById('phones'), listed = vis.filter(staysOnHome);
+  document.getElementById('noRecentCameras').hidden = !listed.length || listed.some(isCurrentPhone) || listed.some(phoneWarning);
+  if (!listed.length) { if (!container.querySelector('.empty')) container.innerHTML = `<div class="box empty">${text('phone.noCamerasLive')}</div>`;
     markPhoneMenu(); return; }
   const existingElements = new Map([...container.querySelectorAll('article.phone-card')].map(a => [a.dataset.phone, a]));
   const deviceName = name => / · [0-9a-f]{4}$/i.test(name);
-  const ordered = [...vis].sort((a, b) => Number(deviceName(a.cam)) - Number(deviceName(b.cam)) || a.cam.localeCompare(b.cam, pageLocale, {numeric: true}));
+  const ordered = [...listed].sort((a, b) => Number(deviceName(a.cam)) - Number(deviceName(b.cam)) || a.cam.localeCompare(b.cam, pageLocale, {numeric: true}));
   const items = ordered.map(c => { const html = phoneCard(c, servedVersion); let a = existingElements.get(c.cam);
     if (!a || a._html !== html) { const t = document.createElement('template'); t.innerHTML = html; a = t.content.firstElementChild; a._html = html; }
     const img = a.querySelector('img'), src = phonePicture(c);
@@ -7513,13 +7542,9 @@ function batteryBadge(value){
   const battery = batteryDetails(value);
   return battery ? ` <span class="pill ${battery.className}" lang="${pageLanguage}">${battery.label}</span>` : '';
 }
-// During a rollout a phone may already run the next release. Unknown versions have no ordering.
-// A build is vN, or vN.M for revision M of release N; both parts order as numbers.
+// During a rollout a phone may already run the next release. Unknown versions have no ordering (version-name.js).
 function comparePhoneVersion(version, served){
-  const parts = value => typeof value === 'string' && /^v\d+(?:\.\d+)?$/.test(value) ? value.slice(1).split('.').map(Number) : null;
-  const phone = parts(version), computer = parts(served);
-  if (!phone || !computer || ![...phone, ...computer].every(Number.isSafeInteger)) return null;
-  return Math.sign(phone[0] - computer[0] || (phone[1] ?? 0) - (computer[1] ?? 0));
+  return compareVersionNames(version, served);
 }
 function phoneVersionNotice(version, served){
   const order = comparePhoneVersion(version, served);

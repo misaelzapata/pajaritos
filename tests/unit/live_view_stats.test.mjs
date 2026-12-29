@@ -5,9 +5,14 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../app/js/multivista/live-view.js', import.meta.url), 'utf8');
+// The real encoding limits, with the debug tuning each test sets in globalThis.liveTuning.
+const encodingUrl = new URL('../../app/js/multivista/live-encoding.js', import.meta.url);
+const tuningStub = 'export const tunedNumber = key => globalThis.liveTuning?.[key] ?? null;';
+const { liveEncoding } = await import('data:text/javascript,' + encodeURIComponent(readFileSync(encodingUrl, 'utf8')
+  .replace('"../state/tuning.js"', '"data:text/javascript,' + encodeURIComponent(tuningStub) + '"')));
 
 async function fixture(t, id = 'viewer') {
-  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.parse('2026-12-21T20:00:00Z') });
   const messages = [], peers = [], limits = [];
   let samples = 0;
   class Peer {
@@ -41,10 +46,10 @@ async function fixture(t, id = 'viewer') {
   const scope = vm.createContext({
     IS_MULTIVISTA: true, window: { RTCPeerConnection: Peer }, RTCPeerConnection: Peer, deviceName: 'Test',
     document: { visibilityState: 'visible' }, $: () => null, cameraIssue: false, cameraTrack: () => ({}),
-    cameraStream: {}, frameWidth: () => 1280, frameHeight: () => 720, AbortController, setTimeout, clearTimeout,
+    cameraStream: {}, frameWidth: () => 1280, frameHeight: () => 720, AbortController, setTimeout, clearTimeout, Date,
     multivistaFetch: async () => ({ status: 200 }), readEngineReply: async () => ({ id, sdp: '' }),
     prerollRecorders: [{ state: 'recording' }, { state: 'inactive' }], visitRecorder: null, nextPartRecorder: null,
-    log: line => messages.push(line),
+    log: line => messages.push(line), liveEncoding,
   });
   vm.runInContext(source.replace(/^import [^;]+;/gm, '').replace(/^export /gm, ''), scope);
   await scope.pollLiveOffer();
@@ -95,7 +100,33 @@ test('a closed connection is never sampled again, even if its id was reused', as
   f.peers[1].connect();
   await f.tick(25000);
   assert.equal(f.samples(), 2);
-  assert.ok(f.messages.every(message => message.includes(' · 5 s')));
+  const samples = f.messages.filter(message => !message.startsWith('live: ended'));
+  assert.ok(samples.length === 2 && samples.every(message => message.includes(' · 5 s')));
+});
+
+test('a viewer that was shown the picture logs how long it watched; one that never connected logs nothing', async t => {
+  const f = await fixture(t);
+  await f.tick(12000);
+  f.scope.closeLiveViews();
+  assert.ok(f.messages.includes('live: ended after 12 s'));
+  await f.scope.pollLiveOffer();
+  const count = f.messages.length;
+  f.scope.closeLiveViews();
+  assert.equal(f.messages.length, count);
+});
+
+test('a tuning of the live numbers changes each open encoder at once and measures it again 10 s later', async t => {
+  t.after(() => { globalThis.liveTuning = undefined; });
+  const f = await fixture(t);
+  await f.tick(30000);
+  globalThis.liveTuning = { liveHeightPx: 480, liveFrameRate: 8 };
+  f.scope.retuneLiveViews();
+  assert.deepEqual(f.limits.at(-1), {maxBitrate:355556, maxFramerate:8, scaleResolutionDownBy:720 / 476});
+  assert.equal(f.peers.length, 1, 'no new offer');
+  const count = f.messages.length;
+  await f.tick(10000);
+  assert.equal(f.messages.length, count + 1);
+  assert.match(f.messages.at(-1), /· 10 s after tuning · recorders/);
 });
 
 test('a failed early sample does not suppress the later sample on a browser with limited stats', async t => {

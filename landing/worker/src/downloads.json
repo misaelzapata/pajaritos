@@ -1,20 +1,20 @@
 {
-  "version": "150.1.0",
+  "version": "1.0.0-rc.1",
   "files": [
     {
-      "name": "Multivista-150.1.0-darwin-universal.dmg",
-      "bytes": 537500231,
-      "sha256": "1e2aca120837468f20f71ac8cd38fc721c8cde9f79a5a35e660c24cf7d8ee024"
+      "name": "Multivista-1.0.0-rc.1-darwin-universal.dmg",
+      "bytes": 658410855,
+      "sha256": "7d23c1641c2f2c330a7041bcc009dc406c4a15face9e38b65ba51d55e0e538e4"
     },
     {
-      "name": "Multivista-150.1.0-linux-amd64.tar.gz",
-      "bytes": 369529154,
-      "sha256": "92cbed14fbb01ba72747a71bbd1590f61b898e3f0f8ca405c43c52d401d24889"
+      "name": "Multivista-1.0.0-rc.1-linux-amd64.tar.gz",
+      "bytes": 430036765,
+      "sha256": "720b414d2144cc50f0745ed23c302072b9ba98b6268bdbd9521df9f55b339a4b"
     },
     {
-      "name": "Multivista-150.1.0-windows-amd64.zip",
-      "bytes": 358782337,
-      "sha256": "35a16897708d2b171012aa381e1cae5012e47d2d02a0c054eb62de823806dc42"
+      "name": "Multivista-1.0.0-rc.1-windows-amd64.zip",
+      "bytes": 419278724,
+      "sha256": "b9d75553616c32e95f7acaa13f0dad203d1111aacf2aac1de0be9bd447f2df40"
     }
   ]
 }

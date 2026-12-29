@@ -10,6 +10,7 @@ import { cameraStream, cameraTrack } from "../camera/camera.js";
 import { frameHeight, frameWidth } from "../camera/frame.js";
 import { nextPartRecorder, prerollRecorders, visitRecorder } from "../recording/recorder.js";
 import { guardOffUntil } from "../privacy/people-guard.js";
+import { liveEncoding } from "./live-encoding.js";
 const liveConnections = new Map();
 let guardNoticeTimer;
 // Count recording streams and connected viewers at dispatch. An adopted standby counts only once.
@@ -45,10 +46,13 @@ export function renderLiveNotice() {
 export function closeLiveViews() {
   for (const id of liveConnections.keys()) closeLive(id);
 }
+// A viewer that was shown the picture says for how long, so the log tells how much of the time the encoder ran.
 function closeLive(id) {
   const peerConnection = liveConnections.get(id);
   if (!peerConnection) return;
   liveConnections.delete(id);
+  if (peerConnection.connectedAt)
+    log(`live: ended after ${Math.round((Date.now() - peerConnection.connectedAt) / 1000)} s`);
   try {
     peerConnection.close();
   } catch (error) {}
@@ -80,8 +84,9 @@ const iceGathered = (peerConnection) =>
       { once: true },
     );
   });
-// Compare initial quality with the established stream. Only the selected ICE pair describes this uplink.
-async function reportLiveStats(id, peerConnection, seconds) {
+// Compare initial quality with the established stream. Only the selected ICE pair describes this uplink. `when` names
+// the moment in the log, e.g. «5 s» after the connection.
+async function reportLiveStats(id, peerConnection, when) {
   if (liveConnections.get(id) !== peerConnection || peerConnection.connectionState !== "connected") return;
   try {
     const report = await peerConnection.getStats();
@@ -100,7 +105,7 @@ async function reportLiveStats(id, peerConnection, seconds) {
     log(
       `live: ${codec} ${outbound.frameWidth || "?"}x${outbound.frameHeight || "?"} · ` +
         `${Math.round(outbound.framesPerSecond || 0)} fps · limit ${outbound.qualityLimitationReason || "?"} · ` +
-        `${outbound.encoderImplementation || "?"} · ${seconds} s · recorders ${alive} · ` +
+        `${outbound.encoderImplementation || "?"} · ${when} · recorders ${alive} · ` +
         `availableOutgoingBitrate ${pair?.availableOutgoingBitrate ?? "?"} · ` +
         `qualityLimitationDurations ${JSON.stringify(outbound.qualityLimitationDurations ?? null)}`,
     );
@@ -111,20 +116,24 @@ async function reportLiveStats(id, peerConnection, seconds) {
 const expandedSenders = new WeakSet();
 async function limitLiveSender(sender, id) {
   const split = id.startsWith("split-") && !expandedSenders.has(sender);
-  const shortSide = split ? 360 : 720;
   try {
     const parameters = sender.getParameters();
     if (!parameters.encodings?.length) parameters.encodings = [{}];
     const settings = sender.track?.getSettings?.();
-    const sidePx = Math.min(settings?.width || frameWidth(), settings?.height || frameHeight());
-    Object.assign(parameters.encodings[0], {
-      maxBitrate: split ? 500000 : 1500000,
-      maxFramerate: split ? 10 : 15,
-      scaleResolutionDownBy: Math.max(1, sidePx / shortSide),
-    });
+    const sides = [settings?.width || frameWidth(), settings?.height || frameHeight()];
+    Object.assign(parameters.encodings[0], liveEncoding(split, Math.min(...sides), Math.max(...sides)));
     await sender.setParameters(parameters);
   } catch (error) {
     // Some senders only accept limits after negotiation.
+  }
+}
+// The home computer's tuning changed the live numbers: each open viewer's encoder takes them at once, with no new offer
+// and no pause in watching, and the picture it sends is measured again a little later.
+export function retuneLiveViews() {
+  for (const [id, peerConnection] of liveConnections) {
+    for (const sender of peerConnection.getSenders()) limitLiveSender(sender, id);
+    if (peerConnection.connectionState === "connected")
+      setTimeout(() => reportLiveStats(id, peerConnection, "10 s after tuning"), 10000);
   }
 }
 // Multivista holds the question up to 15 s and answers as soon as a viewer leaves an offer, so the live picture starts
@@ -196,10 +205,10 @@ async function pollLiveOffer() {
   };
   peerConnection.onconnectionstatechange = () => {
     renderLiveNotice();
-    if (peerConnection.connectionState === "connected" && !peerConnection.connectionReported) {
-      peerConnection.connectionReported = true;
+    if (peerConnection.connectionState === "connected" && !peerConnection.connectedAt) {
+      peerConnection.connectedAt = Date.now();
       for (const seconds of [5, 30]) {
-        setTimeout(() => reportLiveStats(offer.id, peerConnection, seconds), seconds * 1000);
+        setTimeout(() => reportLiveStats(offer.id, peerConnection, `${seconds} s`), seconds * 1000);
       }
     }
     if (["failed", "closed"].includes(peerConnection.connectionState)) closeLive(offer.id);
@@ -243,7 +252,8 @@ export function replaceLiveTrack() {
   }
 }
 // Multivista relays a WebRTC offer and answer; camera media then goes directly to the viewer on the home network.
-// No viewer means no live stream. multivista.liveTheHomeComputerIsWatching indicates streaming, bounded to roughly 720p at 15 fps.
+// No viewer means no live stream. multivista.liveTheHomeComputerIsWatching indicates streaming, bounded by
+// live-encoding.js (roughly 720p at 15 fps unless tuned).
 export function initLiveViewPolling() {
   if (IS_MULTIVISTA) setInterval(pollLiveOffer, 1000);
 }

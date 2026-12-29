@@ -1,5 +1,6 @@
-// Release notes on a revision: people read the release's number, the notes stay keyed by the release, and a phone
-// that updates to the revision sees its release's entry once.
+// Release notes on a revision of the first numbering: people read the release's number, the notes stay keyed by the
+// release, and a phone that updates to the revision sees its release's entry once. Phones keep the markers of the
+// first numbering under its keys; the page reads them and writes its own.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import './app_modules.mjs';
@@ -8,7 +9,7 @@ import { installBrowserFixture } from './browser_fixture.mjs';
 const { document, stored } = installBrowserFixture();
 document.documentElement.dataset.version = 'v149.1';
 Object.assign(location, { hostname: 'pajaritos.test', origin: 'https://pajaritos.test', search: '' });
-const { PAGE_VERSION, compareVersions, releaseVersion, versionParts } = await import('../../app/js/core/version.js');
+const { PAGE_VERSION, compareVersions, releaseVersion } = await import('../../app/js/core/version.js');
 const { initWhatsNewVersion, initWhatsNewClose } = await import('../../app/js/screens/whats-new.js');
 const { dialogStack } = await import('../../app/js/ui/dialogs.js');
 
@@ -27,13 +28,15 @@ make('whats-new-ok');
 make('whats-new-open');
 document.body = { children: [watch, notes] };
 document.activeElement = watch;
-const SEEN = 'pajaritos-seen-version', SHOWN = 'pajaritos-release-notes';
+const OLD_SEEN = 'pajaritos-seen-version', OLD_SHOWN = 'pajaritos-release-notes';
+const SEEN = 'pajaritos-seen-build', SHOWN = 'pajaritos-notes-build';
 
 // Opens the page on a phone whose markers hold the build its last page had (`seen`) and the build whose notes it last
 // read (`shown`, absent on every phone that comes from v149 or older). Returns the releases the dialog lists.
 function open({ seen = null, shown = null, keep = false } = {}) {
   if (!keep) {
-    for (const [key, value] of [[SEEN, seen], [SHOWN, shown]]) {
+    for (const key of [SEEN, SHOWN]) stored.delete(key);
+    for (const [key, value] of [[OLD_SEEN, seen], [OLD_SHOWN, shown]]) {
       if (value === null) stored.delete(key);
       else stored.set(key, value);
     }
@@ -62,10 +65,9 @@ test('build names order as numbers on both parts, whatever a stored marker looks
     assert.ok(compareVersions(ordered[index], ordered[index - 1]) > 0, ordered[index] + ' is newer');
     assert.ok(compareVersions(ordered[index - 1], ordered[index]) < 0, ordered[index - 1] + ' is older');
   }
-  assert.deepEqual(versionParts('v149.1'), [149, 1]);
-  assert.deepEqual(versionParts('148'), [148, 0]);
-  assert.deepEqual(versionParts('from:v149.1'), [149, 1]);
-  assert.deepEqual(versionParts(null), [0, 0]);
+  assert.equal(compareVersions('148', 'v148'), 0);
+  assert.equal(compareVersions('from:v149.1', 'v149.1'), 0);
+  assert.ok(compareVersions(null, 'v1') < 0);
 });
 
 test('updating from v149 shows the 149 entry once: the lines a revision adds join it', () => {
@@ -101,8 +103,10 @@ test('a first installation shows no notes, on its first load or a later one', ()
 test('a marker left by a newer build is never rolled back and shows nothing', () => {
   for (const newer of ['v149.2', 'v149.10', 'v150']) {
     assert.deepEqual(open({ seen: newer, shown: 'v149.1' }), nothing, newer);
-    assert.equal(stored.get(SEEN), newer);
+    assert.equal(stored.get(OLD_SEEN), newer);
+    assert.equal(stored.get(SEEN), undefined);
     assert.deepEqual(open({ seen: 'v149.1', shown: newer }), nothing, newer);
-    assert.equal(stored.get(SHOWN), newer);
+    assert.equal(stored.get(OLD_SHOWN), newer);
+    assert.equal(stored.get(SHOWN), undefined);
   }
 });

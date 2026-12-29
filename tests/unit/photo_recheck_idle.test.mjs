@@ -51,6 +51,7 @@ async function idleRecheck({ visits, isPhone = false, watching = true, recording
     visits,
     isRecorderRunning: () => false,
     minScore: () => 0.5,
+    twoInARowScore: () => 0.35,
     IS_TWO_STEP_ENABLED: false,
     readableVideo: async () => null,
     lookWithTimeout: async () => {

@@ -15,5 +15,8 @@ licence and credits, is published with the model on Hugging Face:
 | Birds of Japan | [pajaritos/bird-species-jp](https://huggingface.co/pajaritos/bird-species-jp) |
 | Birds of north-west Europe | [pajaritos/bird-species-eu-nw](https://huggingface.co/pajaritos/bird-species-eu-nw) |
 | Birds of Australia | [pajaritos/bird-species-au](https://huggingface.co/pajaritos/bird-species-au) |
+| Birds of Brazil | [pajaritos/bird-species-br](https://huggingface.co/pajaritos/bird-species-br) |
+| Birds of China | [pajaritos/bird-species-cn](https://huggingface.co/pajaritos/bird-species-cn) |
+| Birds of south-west Europe | [pajaritos/bird-species-eu-sw](https://huggingface.co/pajaritos/bird-species-eu-sw) |
 | Bird finder DEIM-N 480 | [pajaritos/bird-finder-deim-n-480](https://huggingface.co/pajaritos/bird-finder-deim-n-480) |
 | Bird finder SSDLite, the built-in finder | [pajaritos/bird-finder-ssdlite](https://huggingface.co/pajaritos/bird-finder-ssdlite) |

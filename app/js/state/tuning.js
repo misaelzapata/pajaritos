@@ -1,4 +1,4 @@
-// The home computer's debug tuning of the watch's numbers, taken only by a debug build linked to it.
+// The home computer's debug tuning of the watch's and the live picture's numbers, taken only by a linked debug build.
 // While testing, the computer sends it with the phone's own instructions (multivista/instructions.js). The gate is the
 // one of core/error-report.js; anywhere else nothing is kept and every number stays the app's own. Nothing is stored
 // on the phone, so a reload starts from the app's numbers until the next instructions arrive.
@@ -33,6 +33,11 @@ export function tunedFraction(key) {
 // A tuned number of seconds in milliseconds, or null when nothing tunes it here.
 export function tunedMs(key) {
   return isTuningAllowed() && key in tuning ? tuning[key] * 1000 : null;
+}
+
+// A tuned number as a person types it (pixels, frames a second), or null when nothing tunes it here.
+export function tunedNumber(key) {
+  return isTuningAllowed() && key in tuning ? tuning[key] : null;
 }
 
 const shown = (value) => Math.round(value * 10) / 10;

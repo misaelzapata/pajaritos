@@ -18,6 +18,7 @@ function fixture(opts = {}) {
     IS_IOS: true,
     IS_MULTIVISTA: false,
     BUILT_IN_ON_PAGE: false,
+    takeModelTurn: async () => () => {},
     Worker: class {},
     OffscreenCanvas: class {},
     createImageBitmap() {},

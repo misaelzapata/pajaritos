@@ -100,7 +100,12 @@ function fixture(t, options = {}) {
     resizeLookCanvasWidth: noop,
     resizeLookCanvasHeight: noop,
     BUILT_IN_MODEL_URL: "basic",
+    BUILT_IN_PROGRAM_COUNT: 265,
     DISPATCH_DELAY_MS: 0,
+    takeModelTurn: async () => noop,
+    compileInSteps: (tf, runs) => runs(),
+    sleep: wait,
+    yieldToPage: async () => {},
     async finderFile(m) {
       return saved.has(m.id) ? { arrayBuffer: async () => m.id } : null;
     },
@@ -279,7 +284,7 @@ test("a background request cannot take the status from a cancelled watch", async
   assert.equal(first, photo);
   await prepare();
   assert.equal(await first, true);
-  assert.deepEqual(seen, ["status.gettingTheBirdFinderReadyTheFirstTimeTakes"]);
+  assert.deepEqual(seen, ["status.preparingTheBirdDetector"]);
 });
 
 for (const [ios, paired, id, inWorker, expected] of [
@@ -722,4 +727,55 @@ test("tuned confirmation cannot take over a basic watch during a concurrent down
   assert.equal(active(), "basic");
   assert.equal(scope.currentConfirmationFinder()?.id, "tuned");
   assert.equal(events.filter(([name]) => name.startsWith("download")).length, 1);
+});
+
+for (const paired of [false, true]) {
+  test("the status line names the bird detector: its download in MB, then its preparation in percent, paired " + paired, async (t) => {
+    const { scope, prepare } = fixture(t, { id: "basic", paired });
+    const seen = [];
+    scope.showStatus = (key, values) => seen.push(values ? [key, values] : [key]);
+    scope.showDownloadStatus = (texts, progress) =>
+      seen.push(progress ? [texts.downloading, progress.receivedBytes, progress.totalBytes] : [texts.preparing]);
+    scope.downloadBuiltInModel = async (onDownloadProgress) => {
+      onDownloadProgress({ receivedBytes: 2.1e6, totalBytes: 5.4e6 });
+      onDownloadProgress(null);
+      return {};
+    };
+    scope.compileInSteps = async (tf, runs, { onProgress, expectedCount }) => {
+      assert.equal(expectedCount, 265);
+      const loaded = await runs();
+      onProgress(0.42);
+      onProgress(1);
+      return loaded;
+    };
+    const start = scope.start();
+    await prepare();
+    assert.equal(await start, true);
+    // (the values come from the test's realm and the page's; compared as plain data)
+    assert.deepEqual(JSON.parse(JSON.stringify(seen)), [
+      ["status.preparingTheBirdDetector"],
+      ["status.downloadingTheBirdDetector", 2.1e6, 5.4e6],
+      ["status.preparingTheBirdDetector"],
+      ["status.preparingTheBirdDetectorPercent", { n: 42 }],
+      ["status.preparingTheBirdDetectorPercent", { n: 100 }],
+      ["status.allSet"],
+    ]);
+  });
+}
+
+test("a cancelled start shows no more of the detector's progress", async (t) => {
+  const { scope, prepare } = fixture(t, { id: "basic", paired: true });
+  const seen = [];
+  scope.showStatus = (key) => seen.push(key);
+  scope.compileInSteps = async (tf, runs, { onProgress }) => {
+    const loaded = await runs();
+    onProgress(0.3);
+    scope.watchStartCancelled = true;
+    onProgress(0.6);
+    return loaded;
+  };
+  const start = scope.start();
+  await prepare();
+  await start;
+  assert.deepEqual(seen, ["status.preparingTheBirdDetector", "status.preparingTheBirdDetectorPercent"]);
 });

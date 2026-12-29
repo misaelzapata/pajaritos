@@ -60,6 +60,7 @@ test('a sharper legacy photo can replace the cover and keeps its measurement', a
     visits: [visit],
     isRecorderRunning: () => false,
     minScore: () => 0.5,
+    twoInARowScore: () => 0.35,
     IS_TWO_STEP_ENABLED: false,
     readableVideo: async () => null,
     lookWithTimeout: async ({ bitmap }) => {

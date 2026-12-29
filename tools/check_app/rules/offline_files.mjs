@@ -8,6 +8,9 @@ import crypto from 'node:crypto';
 import { fault, note } from '../findings.mjs';
 import { previousFiles } from './release_paths.mjs';
 import { SERVICE_WORKER, fileOf, readServiceWorker } from '../service_worker.mjs';
+import { VERSION_NAME } from '../../version_name.mjs';
+
+const ONLINE_FILE = new RegExp(`^${VERSION_NAME}/(?:multivista/js/|checksums\\.json$)`);
 
 // The page, its icons, its libraries and the built-in models are more files than this. A shorter list was cut
 // by mistake, and an app saved from it does not start offline.
@@ -64,7 +67,7 @@ export const offlineFiles = {
     const files = new Set(listed.map(fileOf));
     const present = app.files();
     // releasePaths checks the online viewer, the checksum file and the previous release separately.
-    const online = file => /^v\d+(?:\.\d+)?\/(?:multivista\/js\/|checksums\.json$)/.test(file);
+    const online = file => ONLINE_FILE.test(file);
     const previous = new Set(previousFiles(app, present));
     const forgotten = present.filter(file => !files.has(file) && !previous.has(file) && !online(file) && !isNotSaved(file));
     if (forgotten.length) {

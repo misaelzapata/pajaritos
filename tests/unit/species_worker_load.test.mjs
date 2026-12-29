@@ -31,7 +31,7 @@ test('the first worker gets only model bytes and uses the cacheable runtime path
     terminate() {}
   }
   const page = vm.createContext({
-    location, Worker, URL, setTimeout, clearTimeout,
+    location, Worker, URL, setTimeout, clearTimeout, inModelTurn: (prepare) => prepare(),
     document: {baseURI: location.href, addEventListener() {}, removeEventListener() {}},
     log() {}, localizedError: key => new Error(key), declaredClearConfidence() {}, createWorkerRetry: () => ({stop() {}}),
     readWeights(entry, callback) { downloads.push("models/" + entry.file); assert.equal(callback, progress); return bytes; },

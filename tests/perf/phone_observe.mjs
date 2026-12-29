@@ -9,7 +9,8 @@ import "../unit/app_modules.mjs";
 import { installBrowserFixture } from "../unit/browser_fixture.mjs";
 
 // Run "node tests/perf/phone_observe.mjs arrivals" to vary the onset across one idle sweep interval.
-// This measures when a crop first covers four stable cells. The empty detector cannot measure recall.
+// This measures when a crop first covers four stable cells. The empty detector cannot measure recall. With the learned
+// scene (scene-changes.js) the first such crop comes one picture after the cells change.
 const scenario = process.argv[2];
 const arrivalCases = ["arrival-still", "arrival-here", "arrival-far"];
 if (scenario === "arrivals") {
@@ -28,8 +29,8 @@ if (scenario === "arrivals") {
     }
     const withinSecond = delays.filter((delay) => delay < 1000).length;
     const maxMs = Math.max(...delays);
-    assert.ok(withinSecond >= (ms === 720 ? 27 : 24));
-    assert.ok(maxMs <= 1000);
+    assert.equal(withinSecond, delays.length);
+    assert.ok(maxMs <= 250);
     console.log(JSON.stringify({ ms, cases: delays.length, withinSecond, maxMs }));
   }
   process.exit(0);
@@ -205,10 +206,17 @@ assert(!lock.lookRunning);
 assert(minute.length > 0 && demand <= 60000);
 if (scenario === "quiet" || scenario === "one-cell") assert.equal(localized, 0);
 
-if (["quiet", "one-cell", "four-cells", "quiet-again"].includes(scenario) && serviceMs <= 925) {
-  assert.equal(minute.length, 27);
+// The scene is young for its first ten seconds and sweeps every two seconds, as before it was learned; then a still
+// yard or a lone flickering cell gets one safety look every 15 s, and a flicker that keeps going is learned within the
+// first half minute.
+if (["quiet", "one-cell"].includes(scenario) && serviceMs <= 925) {
+  assert.ok(minute.length <= 8, String(minute.length));
   assert.equal(minute.filter((c) => c.keep).length, 0);
 }
+if (["four-cells", "slow-flicker", "wide"].includes(scenario))
+  assert.ok(minute.filter((c) => c.at >= 30000).length <= 2);
+// A learned flicker that stops leaves its cells at a colour the scene saw only at first: news until it learns it again.
+if (scenario === "quiet-again") assert.ok(minute.length < 27, String(minute.length));
 if (scenario === "wide") assert(large >= 200);
 if (scenario === "quiet-again") assert(localized < 155);
 const before = calls.length;

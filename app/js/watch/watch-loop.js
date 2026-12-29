@@ -35,6 +35,7 @@ import {
   motionCentroid,
   resetMotionBackground,
 } from "../motion/motion.js";
+import { hadSceneChangeIn, measureSceneChanges, noteSceneLook } from "../motion/scene-changes.js";
 import { speciesLabels, speciesModel } from "../species/species-model.js";
 import { classifyBox } from "../species/classify.js";
 import {
@@ -108,6 +109,7 @@ import {
 import { createVisitTrack } from "../detection/visit-tracker.js";
 import { addStillSpot, checkStillBird } from "../detection/still-spots.js";
 import {
+  aroundBox,
   hasVisitNeverMoved,
   hasVisitStayedPut,
   NEVER_MOVED_AFTER_MS,
@@ -126,6 +128,7 @@ import {
   looksForSpeciesWhileRecording,
 } from "../recording/light-recording.js";
 import { continueRecording } from "../recording/segment-policy.js";
+import { checkRecorders } from "../recording/recorder-recovery.js";
 import { endChecksWaiting } from "../recording/end-check.js";
 import {
   PREROLL_MAX_AGE_MS,
@@ -159,11 +162,11 @@ import { makeSpaceForRecording } from "../visits/free-space.js";
 import { drawOverlay } from "../screens/watch-overlay.js";
 import { chooseLookRegion, nextTrackingRegion } from "./look-region.js";
 import { currentFinderDuty, dutyLine, resetFinderDuty, trackingInterval } from "./finder-duty.js";
+import { lookSignals } from "./look-signals.js";
 import { createPhoneLooks } from "./phone-looks.js";
 import { checkNearMiss, nearMissLine } from "./near-miss-check.js";
 import { stillBirdScore } from "./watch-numbers.js";
 let phoneLooks = null;
-let emptyPatch = null;
 let visitTrack = null;
 export function resetVisitTrack() {
   visitTrack = null;
@@ -182,6 +185,8 @@ let recordingLookMisses = 0;
 let lastSignAt = 0;
 // lastMotionAt records actual motion, excluding faint bird boxes.
 let lastMotionAt = 0;
+// A bird box with no motion and no change in the learned scene around it for this long is a bird where nothing moved.
+const STILL_SCENE_MS = 4000;
 // A privacy check may occupy one extra box lifetime, never indefinitely.
 const BOX_LIFETIME_MS = 1500;
 // Whether the current near miss already had its look outside the finder's budget.
@@ -213,8 +218,21 @@ export async function tick() {
   reportBuiltInFinderTiming();
   const nowAt = Date.now(),
     motion = measureMotion(motionPixels, !!phoneLooks && !recording);
+  // The learned scene must not absorb a bird that is being recorded or waits for its next look.
+  const scene = measureSceneChanges(motion.pixels, {
+    at: nowAt,
+    width: frameWidth(),
+    height: frameHeight(),
+    zone,
+    protectedBoxes: [
+      (recording || nowAt < lastBoxUntil + BOX_LIFETIME_MS) && lastBox,
+      nowAt < nearMissUntil && nearMissBox,
+    ],
+  });
+  const threshold = motionThreshold();
+  const signals = lookSignals(motion, scene, threshold, { recording, zone: !!zone });
   // something person-sized moving outside the zone: a whole-picture look has to follow (see isPrerollVerified)
-  if (motion.outsideChangedCells >= OUTSIDE_MOTION_CELL_THRESHOLD) noteMotionOutsideZone(nowAt);
+  if (signals.outsideCells >= OUTSIDE_MOTION_CELL_THRESHOLD) noteMotionOutsideZone(nowAt);
   if (outsideMotionTimes.length && nowAt - outsideMotionTimes[0] > PREROLL_MAX_AGE_MS + 5000)
     trimOutsideMotionTimes(outsideMotionTimes.filter((observedAt) => nowAt - observedAt <= PREROLL_MAX_AGE_MS + 5000));
   if (nobodySeenTimes.length > 1 && nowAt - nobodySeenTimes[0] > PREROLL_MAX_AGE_MS + 5000)
@@ -226,7 +244,7 @@ export async function tick() {
   }
   // Update the level bar, badge and watch.nobodyIsHere control only when their values change: drawOverlay reads the
   // overlay size and can force layout after a DOM update.
-  const motionLevelPercent = Math.round(Math.min(100, (motion.ratio * 100) / 0.25)) + "%";
+  const motionLevelPercent = Math.round(Math.min(100, (signals.ratio * 100) / 0.25)) + "%";
   if ($("motion-level").style.width !== motionLevelPercent) $("motion-level").style.width = motionLevelPercent;
   if (nowAt < armedAt) {
     showCountdown(nowAt);
@@ -245,9 +263,9 @@ export async function tick() {
     if (usage) log(dutyLine(usage, { threads: finder?.threads, battery, frameRate: currentFrameRate() }));
   }
   const pacing = phoneLooks;
-  const onBattery = battery?.charging === false && (IS_IOS || /Android/i.test(USER_AGENT));
+  // The overnight pause of a dark iPhone camera (phone-looks.js) reads the raw grid: any change at all wakes it.
   const canWait =
-    (pacing || onBattery) &&
+    !!pacing &&
     !recording &&
     !isBirdDecisionPending() &&
     !motion.borderBox &&
@@ -261,19 +279,10 @@ export async function tick() {
   if (darkPause) {
     if (prerollRecorders.length) releasePrerolls();
   } else maintainPrerolls();
+  checkRecorders(nowAt);
   noteStepIfSlow("prerolls", prerollStartedAt);
-  const threshold = motionThreshold();
-  const hasMotion = motion.ratio > threshold;
-  // Raw cells still guide recording and privacy. Only an extra search for a new bird needs persistent
-  // local motion above the sensitivity setting. A quiet sweep still visits every tile.
-  if (
-    emptyPatch &&
-    (nowAt >= emptyPatch.until || cameraStream !== emptyPatch.stream || rotation !== emptyPatch.rotation)
-  )
-    emptyPatch = null;
-  const repeatedEmptyPatch = emptyPatch && motion.tinyPatch === emptyPatch.cells;
-  const hasSmallMotion =
-    !hasMotion && !!motion.birdBox && (recording || (motion.localRatio > threshold && !repeatedEmptyPatch));
+  // While no visit records, motion means a change in the learned scene, not wind or flicker (see look-signals.js).
+  const { hasMotion, hasSmallMotion } = signals;
   // the photo re-check waits for a quiet moment
   if (hasMotion || hasSmallMotion || recording) noteActivity(nowAt);
   if (hasMotion || hasSmallMotion) {
@@ -282,11 +291,11 @@ export async function tick() {
   } else if (signsSince && !isBirdDecisionPending() && nowAt - lastSignAt > 3000) resetSigns();
   // An actual pair of changed cells is motion even below the extra-search threshold.
   // It can validate a perched bird without scheduling work or prolonging a recording.
-  if (hasMotion || motion.birdBox) lastMotionAt = nowAt;
+  if (motion.ratio > threshold || motion.birdBox) lastMotionAt = nowAt;
   // the live picture is watched for freezes (see handleVideoFrame)
   if (recording || signsSince) watchFrames();
   // the eyes look there
-  if ((hasMotion || hasSmallMotion) && motion.birdBox && Date.now() > gazeUntil) gazeAtBox(motion.birdBox, 900);
+  if ((hasMotion || hasSmallMotion) && signals.box && Date.now() > gazeUntil) gazeAtBox(signals.box, 900);
   // Reduce recording look frequency so page-based inference leaves time for camera and encoder frames. Worker-based
   // inference blocks the page less and needs only twice the look duration between turns. Longer gaps risk losing
   // the bird and splitting a continuous scene into separate visits.
@@ -303,25 +312,12 @@ export async function tick() {
       : isFinderSlow
         ? Math.max(500, lookMs * lookIntervalMultiplier)
         : 500
-    : hasMotion || hasSmallMotion || (weakHits && nowAt < lastBoxUntil)
+    : weakHits && nowAt < lastBoxUntil
       ? 500
-      : zone
-        ? 1000
-        : 2000;
+      : signals.intervalMs;
   const lookIntervalMs = lightLookInterval(paceIntervalMs, lightRecording);
-  // Only lengthen a completely still search. Keep the live preview, motion grid,
-  // standby encoder and privacy checks at their normal pace. A first sign can
-  // use the normal interval on this very tick, even before the next sweep.
-  const quietOnBattery =
-    onBattery &&
-    canWait &&
-    !signsSince &&
-    !birdPresent &&
-    !motion.ratio &&
-    !motion.birdBox &&
-    !motion.outsideChangedCells;
   const elapsed = nowAt - lastLookAt;
-  const trackingGap = quietOnBattery ? 2500 : trackingInterval(lookIntervalMs, lookMs, recording && birdPresent);
+  const trackingGap = trackingInterval(lookIntervalMs, lookMs, recording && birdPresent);
   const endLookDue = isEndLookDue(
     lightRecording,
     nowAt,
@@ -339,12 +335,18 @@ export async function tick() {
       (guardEndsAt > lastNobodySeenAt ||
         (outsidePending && nowAt - lastFullLookAt > Math.min(2000, Math.max(1000, 3 * lookMs))))) ||
     ((recording || hasMotion || birdPresent) && nowAt - lastFullLookAt > 2000);
-  // Filtering a tiny change must never promote a pending privacy check to the slower idle interval.
-  const privacyInterval = !recording && motion.birdBox ? 500 : lookIntervalMs;
+  // Filtering a tiny change must never promote a pending privacy check to a slower idle interval: it keeps the pace it
+  // had before the scene was learned.
+  const privacyInterval = recording
+    ? lookIntervalMs
+    : motion.birdBox || signals.box
+      ? 500
+      : Math.min(lookIntervalMs, zone ? 1000 : 2000);
   const checkFirst = !ordinaryLookDue && elapsed > privacyInterval && privacyDue;
   // One persistent local change after quiet can use the first free look. Starting the look advances
   // lastLookAt past this signal. The finder still charges its duration and privacy keeps first choice.
-  const firstLocal = !recording && hasSmallMotion && signsSince > lastLookAt && elapsed > trackingGap;
+  const firstLocal =
+    !recording && (signals.news || (hasSmallMotion && signsSince > lastLookAt)) && elapsed > trackingGap;
   // Charge the follow-up in full. A possible arrival gets one decision before the
   // normal budget recovers. A due whole-picture check still takes the first slot.
   // A box that keeps scoring just under the line gets one such look, not one after every near miss.
@@ -386,7 +388,7 @@ export async function tick() {
     beginLoopLook();
     const previousLookAt = lastLookAt;
     noteLastLookAt(noteLookStartedAt(nowAt));
-    noteLookStartedByMotion(hasMotion || hasSmallMotion || !!motion.borderBox);
+    noteLookStartedByMotion(hasMotion || hasSmallMotion || !!signals.border);
     replaceModelCallCount();
     // the picture turned (or the camera changed) while the finder looked: its boxes belong to the old picture
     const lookRotationDegrees = rotation,
@@ -416,9 +418,9 @@ export async function tick() {
       const privacyFirst = checkFirst || needsSoundPrivacyLook();
       if (privacyFirst) selectedLookRegion = { x: 0, y: 0, w: frameWidth(), h: frameHeight() };
       // something moving just outside the zone, nothing inside: a look there now and then, for the arrival photo
-      else if (!hasMotion && !hasSmallMotion && !recording && motion.borderBox && nowAt - lastEdgeLookAt > 1500) {
+      else if (!hasMotion && !hasSmallMotion && !recording && signals.border && nowAt - lastEdgeLookAt > 1500) {
         lastEdgeLookAt = nowAt;
-        selectedLookRegion = squareAround(motion.borderBox, 1.6, Math.min(frameWidth(), frameHeight()) * 0.3);
+        selectedLookRegion = squareAround(signals.border, 1.6, Math.min(frameWidth(), frameHeight()) * 0.3);
       }
       // The look a near miss gets outside the budget goes back to that box, not to the next sweep tile.
       else if (nearMissLook) {
@@ -429,11 +431,16 @@ export async function tick() {
       else if (recording && lastBox && isFinderSlow && recordingLookMisses % 2)
         selectedLookRegion = nextTrackingRegion(chooseLookRegion({}), motion);
       else {
-        selectedLookRegion = chooseLookRegion(hasMotion || hasSmallMotion ? motion : {});
-        if (firstLocal && !ordinaryLookDue && !weakHits) selectedLookRegion = includeLocalMotion(selectedLookRegion);
+        selectedLookRegion = chooseLookRegion(hasMotion || hasSmallMotion ? { ...motion, birdBox: signals.box } : {});
+        // A learned scene's change is measured cell by cell; only the raw grid's 8x8 blocks can miss a new patch.
+        if (firstLocal && !ordinaryLookDue && !weakHits && !signals.fromScene)
+          selectedLookRegion = includeLocalMotion(selectedLookRegion);
       }
       setLookRegion(selectedLookRegion);
       const isWholeFrame = selectedLookRegion.w >= frameWidth() * 0.99 && selectedLookRegion.h >= frameHeight() * 0.99;
+      // A crop covered the changes inside it: they are no longer news, and the next look goes to a change that waited
+      // longer. A whole picture is too coarse for a small bird, so it leaves them waiting for their own crop.
+      if (!recording && !isWholeFrame) noteSceneLook(selectedLookRegion, nowAt, frameWidth(), frameHeight());
       const outcome = {};
       // A crop about to be followed by a required whole-picture check keeps both passes. Do not move
       // the check across its deadline by finishing the crop early.
@@ -453,7 +460,7 @@ export async function tick() {
       // The look keeps its frame (keepFrame, for the photos and species from the moment the finder saw the bird) only
       // when something is going on: on a still yard (most looks of the day) that whole-frame copy is left out.
       const isIdle =
-        !hasMotion && !hasSmallMotion && !recording && !weakHits && !motion.borderBox && Date.now() > nearMissUntil;
+        !hasMotion && !hasSmallMotion && !recording && !weakHits && !signals.border && Date.now() > nearMissUntil;
       let birdBox = await detectIn(
         selectedLookRegion,
         (hasMotion || hasSmallMotion || recording) && !shouldThrottle,
@@ -462,19 +469,6 @@ export async function tick() {
         tracking,
       );
       if (shouldStopLook()) return;
-      // Slower flicker can survive two ticks. Rest only this exact empty patch through the next idle
-      // sweep. Any new cell, a changed camera or a bird candidate can immediately take priority.
-      if (birdBox) emptyPatch = null;
-      else if (
-        hasSmallMotion &&
-        motion.tinyPatch &&
-        !recording &&
-        !weakHits &&
-        !isWholeFrame &&
-        outcome.completed &&
-        !outcome.blocked
-      )
-        emptyPatch = { cells: motion.tinyPatch, stream: cameraStream, rotation, until: Date.now() + 2000 };
       if (isWholeFrame) lastFullLookAt = outcome.completed ? nowAt : 0;
       // A forced privacy check sees the whole yard. If a distant bird is too
       // small there, check its last position before letting the post-roll expire.
@@ -525,8 +519,12 @@ export async function tick() {
       }
       // Without motion for four seconds, require a clear bird box (stillBirdScore, 70 %) covering no more than 35 % of
       // the frame to start a visit. lastMotionAt records motion, so faint detections cannot refresh themselves. During
-      // recording, checkStillBird ignores stationary boxes after STILL_AFTER_MS until motion resumes.
-      const isSceneStill = Date.now() - lastMotionAt > 4000;
+      // recording, checkStillBird ignores stationary boxes after STILL_AFTER_MS until motion resumes. Wind elsewhere
+      // keeps the raw grid moving all day: a box where the learned scene saw nothing new is just as still.
+      const isSceneStill =
+        Date.now() - lastMotionAt > STILL_SCENE_MS ||
+        (!!birdBox &&
+          !hadSceneChangeIn(aroundBox(birdBox), Date.now() - STILL_SCENE_MS, frameWidth(), frameHeight()));
       const isStillBirdDoubtful =
         !recording &&
         birdBox &&
@@ -1029,7 +1027,6 @@ function showIdleBadge(hasMotion) {
 
 export function armAt(source = "tap") {
   resetVisitTrack();
-  emptyPatch = null;
   resetFinderDuty(IS_MULTIVISTA ? Number(new URLSearchParams(location.search).get("finderDuty")) : 50);
   phoneLooks = /iPhone/.test(USER_AGENT) ? createPhoneLooks() : null;
   const nowAt = Date.now();

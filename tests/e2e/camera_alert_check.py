@@ -1,4 +1,5 @@
-"""One Multivista alert covers the stale and interrupted cameras until both recover."""
+"""Multivista's one alert names the cameras in trouble until they recover; a silent camera's card says «Sin señal»
+for two minutes, then leaves Inicio until the camera reports again, and with no camera left Inicio says so in one line."""
 import argparse
 from pathlib import Path
 import sys
@@ -10,15 +11,15 @@ from guarded_browser import browser
 from memory_guard import stop_if_memory_is_low
 
 
-def report(page, issue, age):
-    page.evaluate("""([issue, age]) => {
+def report(page, issue, age, porch_age=1):
+    page.evaluate("""([issue, age, porchAge]) => {
       const cameras = [
-        {cam: 'Porch', version: 'v135', reportAge: 1, hace: 1, cameraIssue: issue, t: '', f: ''},
+        {cam: 'Porch', version: 'v135', reportAge: porchAge, hace: 1, cameraIssue: issue, t: '', f: ''},
         {cam: 'Garden', version: 'v135', reportAge: age, hace: 1, t: '', f: ''}
       ];
       renderPhones(cameras, 'v135');
       renderHome({camaras: cameras, visitas: [], totalTodas: 0, hoy: {total: 0}});
-    }""", [issue, age])
+    }""", [issue, age, porch_age])
 
 
 def check_cards(page, out, width):
@@ -36,11 +37,11 @@ def check_cards(page, out, width):
     assert not porch.locator("[data-live]").is_visible() and garden.locator("[data-live]").is_visible()
 
     # A recent picture must not hide a gap in reports. A recording failure still permits live video.
-    report(page, "recorder", 121)
-    failed, silent, age = page.evaluate("[text('phone.recordingFailed'), text('phone.noSignal'), timeAgo(121)]")
+    report(page, "recorder", 90)
+    failed, silent, age = page.evaluate("[text('phone.recordingFailed'), text('phone.noSignal'), timeAgo(90)]")
     page.evaluate("document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))))")
     assert alert.count() == 1 and alert.is_visible()
-    assert alert.text_content() == f"Porch · {failed} / Garden · {silent}"
+    assert alert.text_content() == f"Porch · {failed}"
     assert garden.locator(".phone-state").inner_text() == silent
     assert garden.locator(".phone-card-age").inner_text() == age
     assert not garden.locator("[data-live]").is_visible()
@@ -60,11 +61,26 @@ def check_cards(page, out, width):
             (rect.right <= target.left || target.right <= rect.left || rect.bottom <= target.top || target.bottom <= rect.top);
         }"""), (width, card.inner_text())
 
+    report(page, "", 90)
+    assert alert.is_hidden() and garden.locator(".phone-state").inner_text() == silent
     report(page, "", 121)
-    assert alert.inner_text() == "Garden · " + silent
+    assert alert.is_hidden() and garden.count() == 0 and porch.count() == 1
     report(page, "", 0)
     assert alert.is_hidden() and garden.locator("[data-live]").is_visible()
-    print(f"{width}px: busy, failed recording, missing reports and recovery")
+
+    report(page, "", 121, porch_age=300)
+    empty = page.locator("#phones > .empty")
+    assert page.locator("#phones .phone-card").count() == 0 and alert.is_hidden()
+    assert empty.inner_text() == page.evaluate("text('phone.noCamerasLive')")
+    assert empty.evaluate("""line => {
+      const list = line.parentElement.getBoundingClientRect(), rect = line.getBoundingClientRect();
+      return Math.abs(rect.width - list.width) <= 1 && line.scrollWidth <= line.clientWidth + 1;
+    }"""), width
+    assert page.locator("#noRecentCameras").is_hidden()
+    empty.screenshot(path=out / f"none-connected-{width}.png")
+    report(page, "", 0)
+    assert empty.count() == 0 and garden.count() == 1 and porch.count() == 1
+    print(f"{width}px: busy, failed recording, silent cameras leaving and returning, none connected")
 
 
 def check(started, args):

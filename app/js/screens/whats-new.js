@@ -1,13 +1,39 @@
 // The release notes dialog and its state.
 import { $, RUNTIME_DOM_NAMES } from "../core/dom.js";
 import { IS_MULTIVISTA, IS_COMPUTER_PAGE, IS_JOINING_DIRECTLY, IS_JOINING_LOCALLY, isPublicSite } from "../core/env.js";
-import { PAGE_VERSION, compareVersions, releaseVersion, versionParts } from "../core/version.js";
+import {
+  PAGE_VERSION,
+  compareReleases,
+  compareVersions,
+  parseVersion,
+  releaseBuild,
+  releaseOf,
+  releaseVersion,
+  shownRelease,
+} from "../core/version.js";
 import { language, t, technicalDetail } from "../i18n/i18n.js";
 import { showText } from "../i18n/text-bindings.js";
 import { closeDialog, dialogStack, openDialog } from "../ui/dialogs.js";
+// Entries are keyed by release (core/version-name.js), newest first: "1.0" for the second numbering, whose
+// candidates and patches add lines to it, "v150" for the first, whose revisions did the same.
 const WHATS_NEW = [
   [
-    150,
+    "1.0",
+    [
+      "whatsNew.firstReleaseCandidate",
+      "whatsNew.macMenuWindow",
+      "whatsNew.brazil",
+      "whatsNew.china",
+      "whatsNew.southwestEurope",
+      "whatsNew.oneBirdOneName",
+      "whatsNew.recordsWithoutSound",
+      "whatsNew.multivistaWithoutInternet",
+      "whatsNew.quietEmptyFeeder",
+      "whatsNew.safariUpdateNotice",
+    ],
+  ],
+  [
+    "v150",
     [
       "whatsNew.australiaAndNorthwestEurope",
       "whatsNew.androidRecordsWhileChecking",
@@ -18,7 +44,7 @@ const WHATS_NEW = [
     ],
   ],
   [
-    149,
+    "v149",
     [
       "whatsNew.appAtHome",
       "whatsNew.downloadsAndCountries",
@@ -28,26 +54,26 @@ const WHATS_NEW = [
       "whatsNew.screenOffNoticeInStatus",
     ],
   ],
-  [148, ["whatsNew.betterUsList", "whatsNew.japanese"]],
-  [147, ["whatsNew.worldListAgain"]],
-  [146, ["whatsNew.countries", "whatsNew.landscapeWatch"]],
-  [145, ["whatsNew.cocoWorksAgain"]],
-  [144, ["whatsNew.saferVisits", "whatsNew.cleanShares", "whatsNew.cameraOffWhenLeaving"]],
-  [143, ["whatsNew.cameraHeader", "whatsNew.settingsOrder"]],
-  [142, ["whatsNew.iphoneFinderFast"]],
-  [141, ["whatsNew.alignedCamera"]],
-  [140, ["whatsNew.fasterFinder"]],
-  [139, ["whatsNew.posterFirst", "whatsNew.watchAllLive", "whatsNew.rightCounts"]],
-  [138, ["whatsNew.quickArrivals", "whatsNew.steadyPages"]],
-  [137, ["whatsNew.coolerPhone", "whatsNew.instantPages"]],
-  [136, ["whatsNew.fasterStart", "whatsNew.lighterComputer"]],
-  [135, ["whatsNew.simplerFilters", "whatsNew.liveKeepsGoing", "whatsNew.recordingRecovers"]],
-  [134, ["whatsNew.photosAtOnce", "whatsNew.steadyScreens", "whatsNew.newerPhoneNote"]],
-  [133, ["whatsNew.archiveFilters", "whatsNew.wholeYearVisits"]],
-  [132, ["whatsNew.smallPhoneButtons", "whatsNew.homeComputerCounts"]],
-  [131, ["whatsNew.newLook", "whatsNew.cameraHome", "whatsNew.visitCalendar", "whatsNew.settingsChoices", "whatsNew.activity"]],
+  ["v148", ["whatsNew.betterUsList", "whatsNew.japanese"]],
+  ["v147", ["whatsNew.worldListAgain"]],
+  ["v146", ["whatsNew.countries", "whatsNew.landscapeWatch"]],
+  ["v145", ["whatsNew.cocoWorksAgain"]],
+  ["v144", ["whatsNew.saferVisits", "whatsNew.cleanShares", "whatsNew.cameraOffWhenLeaving"]],
+  ["v143", ["whatsNew.cameraHeader", "whatsNew.settingsOrder"]],
+  ["v142", ["whatsNew.iphoneFinderFast"]],
+  ["v141", ["whatsNew.alignedCamera"]],
+  ["v140", ["whatsNew.fasterFinder"]],
+  ["v139", ["whatsNew.posterFirst", "whatsNew.watchAllLive", "whatsNew.rightCounts"]],
+  ["v138", ["whatsNew.quickArrivals", "whatsNew.steadyPages"]],
+  ["v137", ["whatsNew.coolerPhone", "whatsNew.instantPages"]],
+  ["v136", ["whatsNew.fasterStart", "whatsNew.lighterComputer"]],
+  ["v135", ["whatsNew.simplerFilters", "whatsNew.liveKeepsGoing", "whatsNew.recordingRecovers"]],
+  ["v134", ["whatsNew.photosAtOnce", "whatsNew.steadyScreens", "whatsNew.newerPhoneNote"]],
+  ["v133", ["whatsNew.archiveFilters", "whatsNew.wholeYearVisits"]],
+  ["v132", ["whatsNew.smallPhoneButtons", "whatsNew.homeComputerCounts"]],
+  ["v131", ["whatsNew.newLook", "whatsNew.cameraHome", "whatsNew.visitCalendar", "whatsNew.settingsChoices", "whatsNew.activity"]],
   [
-    130,
+    "v130",
     [
       "whatsNew.multivistaStyles",
       "whatsNew.multivistaBackdrop",
@@ -66,7 +92,7 @@ const WHATS_NEW = [
     ],
   ],
   [
-    129,
+    "v129",
     [
       "whatsNew.betterBirdRecognition",
       "whatsNew.publicMultivista",
@@ -78,16 +104,16 @@ const WHATS_NEW = [
       "whatsNew.publicMoreTab",
     ],
   ],
-  [123, ["whatsNew.sharpestBirdPhoto"]],
-  [122, ["whatsNew.aboutHasANewLook", "whatsNew.defaultBirdFinder"]],
-  [121, ["whatsNew.soundIsOptional"]],
-  [120, ["whatsNew.fasterFirstStartAndLessMemory"]],
-  [119, ["whatsNew.gettingReadyToFindBirdsInVideos"]],
-  [118, ["whatsNew.maintenanceUpdate"]],
-  [117, ["whatsNew.moreVisitsGetNames"]],
-  [116, ["whatsNew.fewerEmptyVisits"]],
+  ["v123", ["whatsNew.sharpestBirdPhoto"]],
+  ["v122", ["whatsNew.aboutHasANewLook", "whatsNew.defaultBirdFinder"]],
+  ["v121", ["whatsNew.soundIsOptional"]],
+  ["v120", ["whatsNew.fasterFirstStartAndLessMemory"]],
+  ["v119", ["whatsNew.gettingReadyToFindBirdsInVideos"]],
+  ["v118", ["whatsNew.maintenanceUpdate"]],
+  ["v117", ["whatsNew.moreVisitsGetNames"]],
+  ["v116", ["whatsNew.fewerEmptyVisits"]],
   [
-    115,
+    "v115",
     [
       "whatsNew.originalLookIsBack",
       "whatsNew.poleIcon",
@@ -97,10 +123,10 @@ const WHATS_NEW = [
       "whatsNew.speciesCardInShortLines",
     ],
   ],
-  [113, ["whatsNew.newWelcomeAndLook", "whatsNew.joinTheHomeComputerWithItsPermission", "whatsNew.codeIsFreeSoftware"]],
-  [111, ["whatsNew.knowsTheYardBirdsBetter", "whatsNew.fastFinderFindsMoreBirds", "whatsNew.aboutAtTheEndOfSettings"]],
+  ["v113", ["whatsNew.newWelcomeAndLook", "whatsNew.joinTheHomeComputerWithItsPermission", "whatsNew.codeIsFreeSoftware"]],
+  ["v111", ["whatsNew.knowsTheYardBirdsBetter", "whatsNew.fastFinderFindsMoreBirds", "whatsNew.aboutAtTheEndOfSettings"]],
   [
-    110,
+    "v110",
     [
       "whatsNew.namesComeFromTheModelsOnly",
       "whatsNew.unsureVisitsOfferSpeciesSuggestions",
@@ -108,40 +134,40 @@ const WHATS_NEW = [
       "whatsNew.quietYardRecheckOnSlowPhones",
     ],
   ],
-  [109, ["whatsNew.internalReorganisation"]],
-  [108, ["visits.newVersionsInstallWholeAndWhenYouReNot"]],
-  [107, ["whatsNew.inVisitsSelectLetsYouPickTheVisitsYou", "whatsNew.onAndroidWhileRecordingItLooksAtTheBird"]],
-  [106, ["visits.visitsThatDonTLookLikeABirdAn", "visits.theFeedingSpotIsMarkedByDraggingFromAnywhere"]],
-  [105, ["visits.fewerWrongNamesABirdThatDoesnTUsually"]],
-  [104, ["visits.theBirdFinderThatComesWithTheAppIs"]],
-  [103, ["visits.ifSavePhotoCanTSaveItSaysSo"]],
-  [102, ["visits.onAndroidVideosAreSavedToTheGalleryAgain"]],
-  [101, ["visits.saveSendsTheVideosAFewAtATime"]],
-  [100, ["visits.ifTheShareMenuStaysBlankSaveWorksAgain"]],
-  [99, ["visits.onIphoneSaveToPhotosNoLongerFreezesAnd"]],
-  [98, ["visits.saveShareIsInstantAgain"]],
-  [97, ["visits.onIphoneVisitVideosPlayAgainAndSaveProperly"]],
-  [96, ["visits.itRecognizesSpeciesBetterInTheVideosEspeciallySmall"]],
-  [95, ["visits.visitsWithoutASureSpeciesAreNowAllCalled"]],
-  [94, ["visits.newTestBirdFinderInSettingsTunedTrainedBy"]],
-  [93, ["visits.withoutAFeederAreaMarkedItNowLooksClosely"]],
-  [92, ["visits.itNoLongerRecordsBreadCrumbsOrOtherStill"]],
-  [91, ["visits.whenThereIsMoreThanOneItNowSays"]],
-  [90, ["visits.multivistaCanNowChooseEachPhoneSBirdFinder"]],
-  [89, ["whatsNew.onAndroidTheAppNamesTheSpeciesOfMany"]],
-  [88, ["whatsNew.newInSettingsMoreSettingsATestFeatureOff"]],
+  ["v109", ["whatsNew.internalReorganisation"]],
+  ["v108", ["visits.newVersionsInstallWholeAndWhenYouReNot"]],
+  ["v107", ["whatsNew.inVisitsSelectLetsYouPickTheVisitsYou", "whatsNew.onAndroidWhileRecordingItLooksAtTheBird"]],
+  ["v106", ["visits.visitsThatDonTLookLikeABirdAn", "visits.theFeedingSpotIsMarkedByDraggingFromAnywhere"]],
+  ["v105", ["visits.fewerWrongNamesABirdThatDoesnTUsually"]],
+  ["v104", ["visits.theBirdFinderThatComesWithTheAppIs"]],
+  ["v103", ["visits.ifSavePhotoCanTSaveItSaysSo"]],
+  ["v102", ["visits.onAndroidVideosAreSavedToTheGalleryAgain"]],
+  ["v101", ["visits.saveSendsTheVideosAFewAtATime"]],
+  ["v100", ["visits.ifTheShareMenuStaysBlankSaveWorksAgain"]],
+  ["v99", ["visits.onIphoneSaveToPhotosNoLongerFreezesAnd"]],
+  ["v98", ["visits.saveShareIsInstantAgain"]],
+  ["v97", ["visits.onIphoneVisitVideosPlayAgainAndSaveProperly"]],
+  ["v96", ["visits.itRecognizesSpeciesBetterInTheVideosEspeciallySmall"]],
+  ["v95", ["visits.visitsWithoutASureSpeciesAreNowAllCalled"]],
+  ["v94", ["visits.newTestBirdFinderInSettingsTunedTrainedBy"]],
+  ["v93", ["visits.withoutAFeederAreaMarkedItNowLooksClosely"]],
+  ["v92", ["visits.itNoLongerRecordsBreadCrumbsOrOtherStill"]],
+  ["v91", ["visits.whenThereIsMoreThanOneItNowSays"]],
+  ["v90", ["visits.multivistaCanNowChooseEachPhoneSBirdFinder"]],
+  ["v89", ["whatsNew.onAndroidTheAppNamesTheSpeciesOfMany"]],
+  ["v88", ["whatsNew.newInSettingsMoreSettingsATestFeatureOff"]],
   [
-    87,
+    "v87",
     [
       "whatsNew.onAndroidLookingForBirdsNoLongerHoldsUp",
       "whatsNew.inHighlightsYouCanChooseOneOrSeveralSpecies",
       "whatsNew.itNoLongerRecordsEmptyVideosWhenAtDusk",
     ],
   ],
-  [86, ["visits.visitsWithoutASpeciesAlsoSayRoughlyHowFar"]],
-  [85, ["whatsNew.onAndroidVideosNoLongerSkipWhileRecording"]],
+  ["v86", ["visits.visitsWithoutASpeciesAlsoSayRoughlyHowFar"]],
+  ["v85", ["whatsNew.onAndroidVideosNoLongerSkipWhileRecording"]],
   [
-    84,
+    "v84",
     [
       "whatsNew.onAndroidVideosNoLongerStutterOrFreezeWhen",
       "whatsNew.whenItDoesnTKnowWhichBirdItIs",
@@ -149,120 +175,147 @@ const WHATS_NEW = [
       "whatsNew.liveViewLoadsQuicklyInSafari",
     ],
   ],
-  [83, ["whatsNew.onSomePhonesVisitsCameOutWithoutASpecies"]],
-  [82, ["whatsNew.onIphoneSharperPhotosIsOffByDefaultAgain"]],
+  ["v83", ["whatsNew.onSomePhonesVisitsCameOutWithoutASpecies"]],
+  ["v82", ["whatsNew.onIphoneSharperPhotosIsOffByDefaultAgain"]],
   [
-    81,
+    "v81",
     [
       "whatsNew.theAppNowSpeaksEnglishTooChooseTheLanguage",
       "whatsNew.videosCatchTheBirdSArrivalBetterAndUpdates",
       "whatsNew.visitPhotosCanComeOutSharperSettingsSharperPhotos",
     ],
   ],
-  [80, ["whatsNew.newInSettingsDonTRecordPetsItStarts"]],
+  ["v80", ["whatsNew.newInSettingsDonTRecordPetsItStarts"]],
   [
-    79,
+    "v79",
     [
       "whatsNew.petsNoLongerStopRecordingOnlyPeopleDoAnd",
       "whatsNew.aDownloadedVideoNoLongerCountsAsSavedWithout",
       "whatsNew.aDeletedVisitCanTComeBackAnymore",
     ],
   ],
-  [78, ["whatsNew.ifAVisitHasMoreThanOneSpeciesIt"]],
-  [77, ["whatsNew.followsTheBirdBetterWhileRecordingIfItLoses"]],
-  [76, ["whatsNew.videosStartAFewSecondsBeforeTheBirdArrives"]],
-  [75, ["whatsNew.newInSettingsThemeToPickLightOrDark", "whatsNew.theStatisticsChartsShowHowManyVisitsEachBar"]],
-  [74, ["whatsNew.multivistaGetsEveryPhotoOfEachVisitNotJust"]],
-  [73, ["whatsNew.newInSettingsUpdateTheAppInCaseThe"]],
-  [70, ["whatsNew.eachVisitKeepsSeveralPhotosAndPicksTheBest"]],
-  [69, ["whatsNew.inPhotoEachBirdNowShowsHowBigIt"]],
-  [67, ["whatsNew.aVideoYouSharedOnWhatsappForExampleNo"]],
-  [64, ["whatsNew.sharperPhotosIfYourCameraCanTurnItOn"]],
-  [63, ["whatsNew.ifTheIphoneTurnsThePictureByItselfIt"]],
-  [61, ["whatsNew.newInSettingsBirdFinderYouCanDownloadA"]],
+  ["v78", ["whatsNew.ifAVisitHasMoreThanOneSpeciesIt"]],
+  ["v77", ["whatsNew.followsTheBirdBetterWhileRecordingIfItLoses"]],
+  ["v76", ["whatsNew.videosStartAFewSecondsBeforeTheBirdArrives"]],
+  ["v75", ["whatsNew.newInSettingsThemeToPickLightOrDark", "whatsNew.theStatisticsChartsShowHowManyVisitsEachBar"]],
+  ["v74", ["whatsNew.multivistaGetsEveryPhotoOfEachVisitNotJust"]],
+  ["v73", ["whatsNew.newInSettingsUpdateTheAppInCaseThe"]],
+  ["v70", ["whatsNew.eachVisitKeepsSeveralPhotosAndPicksTheBest"]],
+  ["v69", ["whatsNew.inPhotoEachBirdNowShowsHowBigIt"]],
+  ["v67", ["whatsNew.aVideoYouSharedOnWhatsappForExampleNo"]],
+  ["v64", ["whatsNew.sharperPhotosIfYourCameraCanTurnItOn"]],
+  ["v63", ["whatsNew.ifTheIphoneTurnsThePictureByItselfIt"]],
+  ["v61", ["whatsNew.newInSettingsBirdFinderYouCanDownloadA"]],
   [
-    43,
+    "v43",
     [
       "whatsNew.watchRenamed",
       "whatsNew.moreContrastAndBiggerButtonsEasierToTap",
       "whatsNew.newInSettingsCreditsAndLicensesWithEveryoneWho",
     ],
   ],
-  [37, ["whatsNew.eachVisitSPhotoIsTheMomentWithThe"]],
-  [31, ["whatsNew.actionPhotosAreBackIfTheBirdWasSeen"]],
-  [30, ["whatsNew.fewerLostVisitsIfTheBirdFinderMistakesThe"]],
-  [28, ["whatsNew.betterAtNamingTheMostCommonBirdsTheSparrow"]],
-  [26, ["whatsNew.ifYouMarkedWhereTheyEatItNowOnly"]],
-  [23, ["whatsNew.videosAreSavedAndSharedWithoutLocationOrAny"]],
-  [21, ["whatsNew.newInSettingsSlowMotionIfYourCameraCan", "whatsNew.everyVideoHasPlaySlowToSeeThemTake"]],
-  [20, ["whatsNew.newVideosTakeAbout4TimesLessSpaceOn"]],
-  [19, ["whatsNew.iphonesNowAlsoRecognizeBirdsOfArgentina"]],
-  [17, ["whatsNew.ifTheAppMistakesSomethingForAPersonA"]],
-  [16, ["whatsNew.theAppUpdatesItselfWhenYouReNotUsing"]],
-  [15, ["whatsNew.inSettingsWillThisDeviceWorkTestsWhetherYour"]],
+  ["v37", ["whatsNew.eachVisitSPhotoIsTheMomentWithThe"]],
+  ["v31", ["whatsNew.actionPhotosAreBackIfTheBirdWasSeen"]],
+  ["v30", ["whatsNew.fewerLostVisitsIfTheBirdFinderMistakesThe"]],
+  ["v28", ["whatsNew.betterAtNamingTheMostCommonBirdsTheSparrow"]],
+  ["v26", ["whatsNew.ifYouMarkedWhereTheyEatItNowOnly"]],
+  ["v23", ["whatsNew.videosAreSavedAndSharedWithoutLocationOrAny"]],
+  ["v21", ["whatsNew.newInSettingsSlowMotionIfYourCameraCan", "whatsNew.everyVideoHasPlaySlowToSeeThemTake"]],
+  ["v20", ["whatsNew.newVideosTakeAbout4TimesLessSpaceOn"]],
+  ["v19", ["whatsNew.iphonesNowAlsoRecognizeBirdsOfArgentina"]],
+  ["v17", ["whatsNew.ifTheAppMistakesSomethingForAPersonA"]],
+  ["v16", ["whatsNew.theAppUpdatesItselfWhenYouReNotUsing"]],
+  ["v15", ["whatsNew.inSettingsWillThisDeviceWorkTestsWhetherYour"]],
   [
-    14,
+    "v14",
     ["whatsNew.onSmallScreensEverythingFitsWithoutScrolling", "whatsNew.fullScreenOnAndroidAndComputersTheButtonAt"],
   ],
-  [13, ["whatsNew.statisticsInSettingsHowManyVisitsWhichSpeciesAnd", "whatsNew.eachVisitSaysRoughlyHowFarAwayTheBird"]],
-  [12, ["whatsNew.newHowItWorksTourOnTheRealScreen", "whatsNew.newDrawings"]],
-  [11, ["whatsNew.betterAtFindingSmallAndFarawayBirds", "whatsNew.ifYouTurnThePhoneItRemembersWhereThey"]],
-  [10, ["whatsNew.ifTwoSpeciesComeInOneVisitTheVideo", "whatsNew.itLetsYouKnowIfThePhoneRunsOut"]],
+  ["v13", ["whatsNew.statisticsInSettingsHowManyVisitsWhichSpeciesAnd", "whatsNew.eachVisitSaysRoughlyHowFarAwayTheBird"]],
+  ["v12", ["whatsNew.newHowItWorksTourOnTheRealScreen", "whatsNew.newDrawings"]],
+  ["v11", ["whatsNew.betterAtFindingSmallAndFarawayBirds", "whatsNew.ifYouTurnThePhoneItRemembersWhereThey"]],
+  ["v10", ["whatsNew.ifTwoSpeciesComeInOneVisitTheVideo", "whatsNew.itLetsYouKnowIfThePhoneRunsOut"]],
 ];
-// Before v149, any open tab could write the version of a newly downloaded worker. Only this page
-// knows which notes it can display. Keep a starting point separate from the last dialog actually shown.
-// Notes are keyed by release. A revision adds lines to its release's entry, so both markers hold a build name
-// and a newer build of the same release shows that entry once more.
-const NOTES_KEY = "pajaritos-release-notes";
-function notesAfter(current) {
+// Lines that only the public site has.
+const PUBLIC_NOTES = ["whatsNew.publicMoreTab", "whatsNew.publicMultivista"];
+// Before v149, any open tab could write the version of a newly downloaded worker. Only this page knows which notes it
+// can display. Keep a starting point (the build the person last ran) separate from the last notes actually shown; both
+// markers hold a build name, so a newer build of the same release shows that release's entry once more.
+// The second numbering keeps its markers under keys of its own: a page of the first numbering still open in another tab
+// reads v1.0.0-rc.1 as v1, and would roll a shared marker back and list every entry since v1.
+const SEEN_KEY = "pajaritos-seen-build",
+  NOTES_KEY = "pajaritos-notes-build",
+  FIRST_NUMBERING_SEEN_KEY = "pajaritos-seen-version",
+  FIRST_NUMBERING_NOTES_KEY = "pajaritos-release-notes";
+const pageRelease = () => releaseOf(PAGE_VERSION);
+const storedBuild = (key, firstNumberingKey) => {
+  const marker = localStorage.getItem(key) ?? localStorage.getItem(firstNumberingKey);
+  return parseVersion(marker) ? marker : null;
+};
+// The marker of the last notes read, or null when this page shows none: a first installation starts at this build,
+// and a marker of a newer build means an older tab.
+function notesMarker() {
   try {
-    const seen = localStorage.getItem("pajaritos-seen-version"),
-      shown = localStorage.getItem(NOTES_KEY);
-    if (compareVersions(seen, PAGE_VERSION) > 0 || compareVersions(shown, PAGE_VERSION) > 0) return 0;
-    let [last] = versionParts(shown);
-    if (!last) {
-      // A fresh install starts here. A legacy tab that jumped ahead can only tell us about this release.
-      const [seenRelease] = versionParts(seen);
-      last = seenRelease ? Math.min(seenRelease, current - 1) : current;
-      localStorage.setItem(NOTES_KEY, seenRelease ? "from:v" + last : "from:" + PAGE_VERSION);
-    } else if (compareVersions(shown, PAGE_VERSION) < 0) last = Math.min(last, current - 1);
-    if (compareVersions(seen, PAGE_VERSION) < 0) localStorage.setItem("pajaritos-seen-version", PAGE_VERSION);
-    return last;
+    const seen = storedBuild(SEEN_KEY, FIRST_NUMBERING_SEEN_KEY),
+      shown = storedBuild(NOTES_KEY, FIRST_NUMBERING_NOTES_KEY);
+    if (compareVersions(seen, PAGE_VERSION) > 0 || compareVersions(shown, PAGE_VERSION) > 0) return null;
+    let marker = shown;
+    if (!marker) {
+      // A first installation starts at this build. A legacy tab that jumped ahead may have written this release
+      // already, so it can only tell us about this release: the marker then names the release before it.
+      const earlier = WHATS_NEW.find(([release]) => compareReleases(release, pageRelease()) < 0)?.[0];
+      const start = !seen
+        ? PAGE_VERSION
+        : compareReleases(releaseOf(seen), pageRelease()) < 0 || !earlier
+          ? seen
+          : releaseBuild(earlier);
+      marker = "from:" + start;
+      localStorage.setItem(NOTES_KEY, marker);
+    }
+    if (compareVersions(seen, PAGE_VERSION) < 0) localStorage.setItem(SEEN_KEY, PAGE_VERSION);
+    return marker;
   } catch (error) {
-    return 0;
+    return null;
   }
 }
-// The current release's entry was read on this build. An older entry names its release alone.
+// The entries after `marker`: every release newer than the marker's, and this release's again when this build is newer
+// than the marker. Releases newer than this page's never show.
+function entriesAfter(marker) {
+  const markerRelease = releaseOf(marker);
+  return WHATS_NEW.filter(
+    ([release]) =>
+      compareReleases(release, pageRelease()) <= 0 &&
+      (compareReleases(release, markerRelease) > 0 ||
+        (release === pageRelease() && compareVersions(marker, PAGE_VERSION) < 0)),
+  );
+}
+// The current release's entry was read on this build. An older entry is marked by a build of its release.
 function rememberNotes(release) {
   try {
     const shown = localStorage.getItem(NOTES_KEY);
-    const build = release === versionParts(PAGE_VERSION)[0] ? PAGE_VERSION : "v" + release;
+    const build = release === pageRelease() ? PAGE_VERSION : releaseBuild(release);
     if (shown !== build && compareVersions(shown, build) <= 0) localStorage.setItem(NOTES_KEY, build);
   } catch (error) {}
 }
-// Selects versions in (fromVersion, throughVersion].
-function showWhatsNew(fromVersion, throughVersion, limit = Infinity) {
+function showWhatsNew(entries, limit = Infinity) {
   // Only Spanish readers saw the change to the watch label.
   const publicSite = isPublicSite();
-  const releaseNotices = WHATS_NEW.filter(
-    ([releaseVersion]) => releaseVersion > fromVersion && releaseVersion <= throughVersion,
-  )
-    .map(([releaseVersion, notices]) => [
-      releaseVersion,
+  const releaseNotices = entries
+    .map(([release, notices]) => [
+      release,
       notices.filter(
         (notice) =>
           (language === "es" || notice !== "whatsNew.watchRenamed") &&
-          (publicSite || !["whatsNew.publicMoreTab", "whatsNew.publicMultivista"].includes(notice)),
+          (publicSite || !PUBLIC_NOTES.includes(notice)),
       ),
     ])
     .filter(([, notices]) => notices.length)
     .slice(0, limit);
   if (!releaseNotices.length) return false;
   $("whats-new-list").innerHTML = releaseNotices
-    .map(([releaseVersion, notices]) => {
+    .map(([release, notices]) => {
       const items = notices.map((notice) => `<li>${t(notice)}</li>`).join("");
       if (language === "ja") return items;
-      return `<li><b>${t("settings.version2", { n: releaseVersion })}</b><ul>${items}</ul></li>`;
+      return `<li><b>${t("settings.version2", { n: shownRelease(release) })}</b><ul>${items}</ul></li>`;
     })
     .join("");
   openDialog("whats-new-dialog", "whats-new-ok");
@@ -274,13 +327,16 @@ export function initWhatsNewClose() {
 }
 // The page version is already known. A network check could finish after a touch or point at an uninstalled update.
 export function initWhatsNewVersion(touchedDuringStartup = false) {
-  const [current] = versionParts(PAGE_VERSION);
-  $("whats-new-open").onclick = () => showWhatsNew(0, current, 3);
-  if (!current) return;
+  $("whats-new-open").onclick = () =>
+    showWhatsNew(
+      WHATS_NEW.filter(([release]) => compareReleases(release, pageRelease()) <= 0),
+      3,
+    );
+  if (!pageRelease()) return;
   showText(RUNTIME_DOM_NAMES.appVersion, "settings.version", { v: technicalDetail(releaseVersion()) });
-  const last = notesAfter(current);
+  const marker = notesMarker();
   // Never cover the camera, a connection, or another dialog. The next public visit can still show the notes.
   if (IS_MULTIVISTA || IS_COMPUTER_PAGE || IS_JOINING_DIRECTLY || IS_JOINING_LOCALLY) return;
   if (dialogStack.length || document.hidden || touchedDuringStartup) return;
-  if (last && last < current) showWhatsNew(last, current);
+  if (marker) showWhatsNew(entriesAfter(marker));
 }

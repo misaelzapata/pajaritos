@@ -2,6 +2,9 @@
 import { fault, note } from '../findings.mjs';
 import { parseJavaScript } from '../javascript.mjs';
 import { declarationNames, entryModule, isCutApp, isGeneratedBundle, moduleFiles } from '../modules.mjs';
+import { VERSION_NAME } from '../../version_name.mjs';
+
+const LOCALE_FILE = new RegExp(`^(?:${VERSION_NAME}/)?locales/`);
 
 const VALUE_CONSTRUCTORS = new Set(['Map', 'Set', 'WeakMap', 'WeakSet', 'MessageChannel']);
 const LOOKUP_CALLS = new Set(['$', 'matchMedia', 'document.createElement']);
@@ -54,7 +57,7 @@ export const moduleDeclarations = {
     const modules = moduleFiles(app).filter(file => !isGeneratedBundle(app, file));
     const entry = entryModule(app);
     for (const file of modules) {
-      const locale = /^(?:v\d+(?:\.\d+)?\/)?locales\//.test(file);
+      const locale = LOCALE_FILE.test(file);
       const program = parseJavaScript(app.text(file), 'module');
       const declarations = new Map();
       const exported = [];

@@ -7,7 +7,7 @@ import { debugEnabled } from "../core/flags.js";
 import { IS_MOBILE } from "../core/device.js";
 import { startLiveDebug } from "./live-debug.js";
 import { DIRECT_HOME, IS_MULTIVISTA } from "../core/env.js";
-import { PAGE_VERSION } from "../core/version.js";
+import { PAGE_VERSION, isVersionName } from "../core/version.js";
 import { log } from "../core/log.js";
 import { wireClockTime } from "../i18n/format.js";
 import { pairingToken, workerLogTarget } from "../protocol/multivista.js";
@@ -44,7 +44,7 @@ export function previousEndLine(record, nowAt, wasDiscarded) {
     record.visible ? "on screen" : "in the background",
     record.recording ? "recording" : record.watching ? "watching" : "not watching",
     Number.isFinite(record.heapMb) ? `JS heap ${record.heapMb} MB` : "",
-    /^v[0-9]+(?:\.[0-9]+)?$/.test(record.version) ? record.version : "",
+    isVersionName(record.version) ? record.version : "",
   ].filter(Boolean);
   return (
     `the previous page was killed without closing: last alive at ${wireClockTime(record.aliveAt)} (${state.join(", ")}), ` +

@@ -75,7 +75,7 @@ function harness({ isolated = true, shared = true, workerIsolated = isolated, ch
     terminate() { this.stopped = true; }
   }
   const page = vm.createContext({
-    Worker, performance, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: Boolean(log), log, noteLookMs() {}, localizedError: key => new Error(key),
+    Worker, performance, takeModelTurn: async () => () => {}, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: Boolean(log), log, noteLookMs() {}, localizedError: key => new Error(key),
     cameraLoadForLook: () => 'standby 2, visit 0, live 0', lookCanvas: {},
     monitorPage(worker) {
       monitored.add(worker);
@@ -152,10 +152,14 @@ for (const [scenario, options, attempts, suffix] of [
   });
 }
 
+// A load opens its worker once its model turn is given, a few microtasks after the call.
+const modelTurn = () => new Promise(resolve => setImmediate(resolve));
+
 for (const fail of ['glue', 'load', 'downgrade', 'warmup', 'run', 'crash', 'invalid', 'loadHang', 'hang']) {
   test('fresh one-thread worker preserves model and detections after ' + fail, async () => {
     const h = harness({fail});
     const opening = h.open();
+    await modelTurn();
     if (fail === 'loadHang') [...h.timers.values()][0].fn();
     const finder = await opening;
     const result = finder.detect(frame(255));
@@ -201,6 +205,7 @@ test('an aborted load stops its worker at once and starts no one-thread replacem
   const h = harness({fail: 'loadHang'});
   const loadAbort = new AbortController();
   const loading = h.open(false, loadAbort.signal);
+  await modelTurn();
   assert.equal(h.workers.length, 1);
   assert.equal(h.timers.size, 1, 'the load waits with its time limit');
   loadAbort.abort();

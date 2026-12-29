@@ -67,7 +67,7 @@ test("the selected region translates shared names while past visits retain their
     assert.equal(visitLabel({ species: western }), western.en);
     assert.equal(visitLabel({ species: western, personSpecies: american }), american.en);
   }
-  chooseCountry("BR");
+  chooseCountry("MX");
   await loadSpeciesNames();
   assert.equal(visitLabel({ species: western }), western.en);
   assert.deepEqual(requests, [...paths.keys()]);

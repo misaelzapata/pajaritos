@@ -12,7 +12,7 @@ export async function prepareDownloads(folder) {
   const files = [];
   let version;
   for (const line of sums.trim().split(/\r?\n/)) {
-    const match = /^([a-f0-9]{64}) [ *](Multivista-([1-9]\d*\.\d+\.\d+)-[\w.-]+)$/.exec(line);
+    const match = /^([a-f0-9]{64}) [ *](Multivista-([1-9]\d*\.\d+\.\d+(?:-rc\.[1-9]\d*)?)-[\w.-]+)$/.exec(line);
     if (!match) throw new Error("Unexpected entry in SHA256SUMS");
     const [, sha256, name, fileVersion] = match;
     version ??= fileVersion;

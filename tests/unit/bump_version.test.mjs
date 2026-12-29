@@ -123,3 +123,15 @@ test('revisions only go up, compared as numbers: v7.10 follows v7.9, and a revis
   assert.equal(run(BUMP, '7.10', lowerRevision).status, 0);
   assert.match(run(BUMP, '7.9', lowerRevision).output, /refused: v7\.9 is lower than v7\.10: versions only go up/);
 });
+
+test("Multivista's offline copy takes the new version's name, and a refusal leaves it alone", t => {
+  const root = freshApp(t);
+  fs.mkdirSync(path.join(root, 'multivista'));
+  const viewer = file => path.join(root, 'multivista', file);
+  fs.writeFileSync(viewer('sw.js'), 'const OFFLINE_COPY = "multivista-v7";\n');
+  assert.equal(run(BUMP, 'v6', root).status, 1);
+  assert.equal(fs.readFileSync(viewer('sw.js'), 'utf8'), 'const OFFLINE_COPY = "multivista-v7";\n');
+  const { status, output } = run(BUMP, '7.1', root);
+  assert.equal(status, 0, output);
+  assert.equal(fs.readFileSync(viewer('sw.js'), 'utf8'), 'const OFFLINE_COPY = "multivista-v7.1";\n');
+});

@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="is-untranslated" lang="es-AR" data-version="v150.1">
+<html class="is-untranslated" lang="es-AR" data-version="v1.0.0-rc.1">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -418,7 +418,7 @@
             return false;
           }
           try {
-            for (const name of await caches.keys()) if (/^pajaritos-v\d+(?:\.\d+)?$/.test(name)) await caches.delete(name);
+            for (const name of await caches.keys()) if (/^pajaritos-v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?$/.test(name)) await caches.delete(name);
           } catch (error) {}
           try {
             for (const registration of await navigator.serviceWorker.getRegistrations())
@@ -2232,6 +2232,8 @@
     <link rel="modulepreload" href="js/core/steps.js" />
     <link rel="modulepreload" href="js/core/tf-backend.js" />
     <link rel="modulepreload" href="js/core/timing.js" />
+    <link rel="modulepreload" href="js/core/model-turns.js" />
+    <link rel="modulepreload" href="js/core/version-name.js" />
     <link rel="modulepreload" href="js/core/version.js" />
     <link rel="modulepreload" href="js/detection/bird-track.js" />
     <link rel="modulepreload" href="js/detection/detect.js" />
@@ -2249,6 +2251,7 @@
     <link rel="modulepreload" href="js/finder/chosen-finder.js" />
     <link rel="modulepreload" href="js/finder/finder.js" />
     <link rel="modulepreload" href="js/finder/onnx-finder.js" />
+    <link rel="modulepreload" href="js/finder/stepped-compile.js" />
     <link rel="modulepreload" href="js/i18n/finder-text.js" />
     <link rel="modulepreload" href="js/i18n/format.js" />
     <link rel="modulepreload" href="js/i18n/language-switch.js" />
@@ -2257,12 +2260,17 @@
     <link rel="modulepreload" href="js/i18n/bird-names.js" />
     <link rel="modulepreload" href="js/motion/frame-reader.js" />
     <link rel="modulepreload" href="js/motion/motion.js" />
+    <link rel="modulepreload" href="js/motion/grid.js" />
+    <link rel="modulepreload" href="js/motion/background-model.js" />
+    <link rel="modulepreload" href="js/motion/scene-changes.js" />
     <link rel="modulepreload" href="js/multivista/connection-modes.js" />
     <link rel="modulepreload" href="js/multivista/direct-home.js" />
     <link rel="modulepreload" href="js/multivista/direct-link.js" />
     <link rel="modulepreload" href="js/multivista/home-status.js" />
     <link rel="modulepreload" href="js/multivista/instructions.js" />
     <link rel="modulepreload" href="js/multivista/live-view.js" />
+    <link rel="modulepreload" href="js/multivista/live-encoding.js" />
+    <link rel="modulepreload" href="js/multivista/debug-tuning.js" />
     <link rel="modulepreload" href="js/multivista/page-life.js" />
     <link rel="modulepreload" href="js/multivista/live-debug.js" />
     <link rel="modulepreload" href="js/multivista/pictures.js" />
@@ -2276,6 +2284,7 @@
     <link rel="modulepreload" href="js/photos/cover-choice.js" />
     <link rel="modulepreload" href="js/photos/photo-crop.js" />
     <link rel="modulepreload" href="js/photos/photo-recheck.js" />
+    <link rel="modulepreload" href="js/photos/recheck-species.js" />
     <link rel="modulepreload" href="js/photos/recheck-pacing.js" />
     <link rel="modulepreload" href="js/photos/sharpness.js" />
     <link rel="modulepreload" href="js/photos/video-cover.js" />
@@ -2297,6 +2306,7 @@
     <link rel="modulepreload" href="js/recording/look-throttle.js" />
     <link rel="modulepreload" href="js/recording/privacy-review.js" />
     <link rel="modulepreload" href="js/recording/recorder.js" />
+    <link rel="modulepreload" href="js/recording/recorder-recovery.js" />
     <link rel="modulepreload" href="js/recording/segment-policy.js" />
     <link rel="modulepreload" href="js/recording/sharp-photos-fallback.js" />
     <link rel="modulepreload" href="js/recording/sound-mute.js" />
@@ -2389,6 +2399,7 @@
     <link rel="modulepreload" href="js/watch/finder-duty.js" />
     <link rel="modulepreload" href="js/watch/heat-guard.js" />
     <link rel="modulepreload" href="js/watch/look-region.js" />
+    <link rel="modulepreload" href="js/watch/look-signals.js" />
     <link rel="modulepreload" href="js/watch/near-miss-check.js" />
     <link rel="modulepreload" href="js/watch/phone-looks.js" />
     <link rel="modulepreload" href="js/watch/recording-status.js" />

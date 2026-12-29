@@ -34,7 +34,7 @@ const LAST_RELEASE_VERSION = "v111";
 // A release is saved whole and activates only when every open app page agrees; see docs/UPDATES.md.
 // Existing pages and Multivista read this exact single-quoted version declaration.
 // prettier-ignore
-const VERSION = 'pajaritos-v150.1';
+const VERSION = 'pajaritos-v1.0.0-rc.1';
 // CORE lists the release files and hashes. Saving PAGE last marks the verified release as complete.
 const CORE = [
   ["js/core/error-reason.js", "9d18d7dbf1a25c636efdf748bfe07c0d48f773af62a13d614c37e6a283453c74"],
@@ -50,7 +50,7 @@ const CORE = [
   ["js/species/offline-region.js", "3a311e3bcb4c86b13b833166a9f05bd33c40cdd0d5f8330ee3e83fdbbff2a6cc"],
   ["js/species/regional-package.js", "f00979d4a4bb2919172ec85d090d4b4624a0bee50170c725b8c47f4c28f41c18"],
   ["js/species/selected-list.js", "fb3ae124af4bc6fcf798b005957b08b8253af8019ac00196e7b8071d3dc618b0"],
-  ["js/species/regions.js", "02b2ebca1f22da5bb0dddfedd783b7fc33d557669b897ef8778a90e422802f28"],
+  ["js/species/regions.js", "024a0b7043df26e459ee32c5b352264cf72a13ed0754b935cca2b4c36b2a2a41"],
   ["species-worker.js", "7bbc4ea547950a7079d001005435e05ca13eab04363bd82d5029f51279ec1dce"],
   ["lib/msgpack.min.js", "b8a17e747e3794b4032d46179cfaa49a61604bd20e0ff92060cea673b5adfbc2"],
   ["lib/engine-wire.js", "1b0006ae0a25bc64d5b5d66b30bbf246d884b8dbcb76c656f598eff5e1b9fd0c"],
@@ -118,16 +118,16 @@ const CORE = [
   ["js/i18n/finder-text.js", "b85f76c99e0ca7507544ae1d471aecfba48d60f11d21c4292d7b448aa46306c3"],
   ["js/i18n/language-switch.js", "b07a3369b25adec0cd01a681ebb3a178af38e8900d0befcbeeab936a06aece82"],
   ["js/i18n/text-bindings.js", "bcf035eaab1413853002db5af55aa51436464678502214eadf128b1eef06bf83"],
-  ["locales/en.js", "576cc742c7cb04805c3f9d7306706222f80adebeeee4e87e5bd6b77bac3f796b"],
-  ["locales/ja-birds.js", "1e84ec33fb5255d81805aaac0bfa6b7a03ddd9f82a2990b7eaad35d8806fab51"],
+  ["locales/en.js", "9878804b44c708a55ea15a33f67cc08ed28ceebb3e73f86bb2514d0537ede857"],
+  ["locales/ja-birds.js", "2c6f6965dbd032054eecddaeb67ef12b280c696b513f8d530b6e41e4c6932d5f"],
   ["locales/pt-credits.js", "0f019b2aa6836dcbd5be4ee5f937eaea8320168d252afc408732fbd072069abc"],
   ["locales/ja-credits.js", "ac0600d4eb478213cf410347da9a27e88004880ea841f4c9d483797d8c564f5d"],
   ["locales/ja-display.js", "6e957379c58cc136c11e41c4dbba31cfa987559d4d6a37c6f7fe7f226a3b9531"],
-  ["locales/pt-birds.js", "2e058031ffc9389928407c165ddadfd74b76879d6ec2bf406a082823a97ee2e4"],
-  ["locales/pt.js", "f16f3c3a2a1c0afec4ea37b57a263e6994e69a6558a4d873552b52c10c858925"],
-  ["locales/ja.js", "82af1b913b18fb8c6366a224ba3eb38e9c03d76a6da21344bf5839e08f093cd0"],
-  ["locales/es.js", "797c61631034cf254893d73f2ca9f60e57915c32c294896ad4c612535aa73462"],
-  ["./", "70cffd32cfb4d98ce89f4ba23e994a10b95b65b02918ec9db3c9b30f0fd59581"],
+  ["locales/pt-birds.js", "0b91bae60bed795b0b9f496cce68051bb02eeec61c36d2ee74e0c8ae5741456a"],
+  ["locales/pt.js", "b101fcb97d74a0b96174d40cf9634d737894bf9752d806800071b156b33c1d39"],
+  ["locales/ja.js", "0e4f4304a95d8d2ff5920b4100b5fcee14d40cdaf8f8f398d97ba42719fd9bbc"],
+  ["locales/es.js", "aecf3a552dbb50e03cf5e197315d46de07be8ae03d443027653a2d1d1ccc493c"],
+  ["./", "2c135b7ebeee28df71f588e20f1d383081625c6df789199a22cddbae1478a860"],
   ["icons/favicon.ico", "c7374f8e51128feda0a889d00d47716f709bbba8fe34c9b858895f8980e5ca46"],
   ["icons/icon-180.png", "023f98ffe098617ac50043e8c5676c9c7faeb493a4d9a8b3ec3c7e98c1f12b28"],
   ["icons/icon-192.png", "62781e0db5a7efaf56eabada3d9d55fc1d2c54370f78082c12a41136f31ff132"],
@@ -184,7 +184,7 @@ const CORE = [
     "11ce59a8a8888fe0e93f728e0cdba868dabe5a3e2b85dcc80a885a3873b4c935",
   ],
   ["icons/icon-maskable-512.png", "9deb6fe20d7280cfd7293af10cc6ff7af3388fe24d9d6405e49deb712b53da61"],
-  ["index.html", "70cffd32cfb4d98ce89f4ba23e994a10b95b65b02918ec9db3c9b30f0fd59581"],
+  ["index.html", "2c135b7ebeee28df71f588e20f1d383081625c6df789199a22cddbae1478a860"],
   ["css/shared.css", "c654f4f5053fd388672f0a80d0dd675d6210587a2ef22b7544a1a8b0ff92db9d"],
   ["css/watch.css", "311922c1ce3fe54603981115d578ee0a54c69942e78fe582716538484ebc37e2"],
   ["css/settings.css", "b9b1660df6197897930cbf8123977de61e99185cecede6578f4978e2c6f899cc"],
@@ -351,10 +351,12 @@ const CORE = [
   ["img/species/9864.webp", "485a824d53cc4f5f1abc88aeb2f048ae5bee8d4ff998281e206c46e42bbf3e0b"],
   ["img/species/9869.webp", "9967ab2057f60c6e81aafe54d23962aff1ec4c6410816a912e67b13fd91f18dd"],
   ["js/core/dom.js", "f7d0d365cecfe36e07dc0c925a0b702c2fd17ca72d1445f4bd4647ab008d7ef5"],
-  ["js/core/env.js", "4eafc94484757131c5e2b6794a2b64441dca55355a086cae841851d27ff94002"],
+  ["js/core/env.js", "f8a9ada9c3d221880f9ab83ed9b3d421aa4d23eb212de4e49a3cfe32f3864e3f"],
   ["js/core/device.js", "68ef6178369d9448ce073bb16bc754e2f576fcf436a89673053d0f91599a8557"],
   ["js/core/timing.js", "a8bc69ecb27647532b8e7fbd6c1b12a666687d99bc72ac2e4db24675f667bd8e"],
-  ["js/core/version.js", "8190b6146b4b12d593ca6e291294d9e5b4c454a0363829044658707f3dc25f58"],
+  ["js/core/model-turns.js", "1fb77aa2c63ee276d4de9ec7b5ea0c18dfca77406d4ba56fb5b55599b35b9c26"],
+  ["js/core/version-name.js", "14aae7fe00a901ef3b331ced056209501f6c74f5a4350bcbb2dd60a5350d1958"],
+  ["js/core/version.js", "0fe16289427b629fa776cf349ddae408d460aff694a79f81ba04a662627dc3b1"],
   ["js/core/geometry.js", "73bfce757574a83ca09297c2492851b45b136a482153dd1226866850c20d9dd0"],
   ["js/core/steps.js", "2c0c2db1d1395e065d6e4bc7d73d4bd4210a792060879e57ff5dc0bf0b9faecd"],
   ["js/core/log.js", "501525a89d0a3b9c7f060392b5e31fa97730452ab26541a92954f3f791cb438f"],
@@ -380,8 +382,8 @@ const CORE = [
   ["js/protocol/multivista.js", "4634b28eca6484a370fd7fdafaea02cad51f2b696f02fc79cd483e07fef2dbac"],
   ["js/state/activity.js", "5e3d1bb1836b39ccd095f4e4678dccabccde9c8b023c336e08b1d32cd03747d9"],
   ["js/state/settings.js", "664a0017c1e37ce0db84637840c5d1ac87d3b6f2542ef68bcb0724bf28c353d7"],
-  ["js/state/tuning-numbers.js", "ff30eea2533f7db65bbbd6d060293fc5cb2478fdb77dcd1aae1a1566bde9fa5c"],
-  ["js/state/tuning.js", "34112056913ee02ad174ca9d78e0d0ea82f37b171ccb4c233b13e045dece5143"],
+  ["js/state/tuning-numbers.js", "c48230e810dae6cae165442a68124a8c8d3b3fef8e2665bf7d003228e61917a6"],
+  ["js/state/tuning.js", "3c513040cce82f4c7441e4e7b18cfe6f9c14abd646e557092d42fa1ec930eb74"],
   ["js/camera/camera.js", "bfd468156596231d9db85352a4bf5effaf2995d8e1df91b8f48d98b8b02c3b78"],
   ["js/camera/frame.js", "37c6b982ad18a3962d290fc4361f27e1a1c7ce095aa8a6c9506be36193ffa411"],
   ["js/camera/zone.js", "627375f8742a28016205b1db8df3098c0f988c4fb06f7c0ae295ee12beb3d78c"],
@@ -389,8 +391,11 @@ const CORE = [
   ["js/camera/rotation-change.js", "8519adea6c8e238553fafc610dbda1b1657fddd0a7e131ccd4d65359b8e22891"],
   ["js/camera/arrival-frame.js", "48d59fd69a0503394a38008b160c32f6e060519312ac63401af887038be3fb33"],
   ["js/motion/frame-reader.js", "0e895d32567a50fa6594ee2d23ff220a93f3ae085aa8767036ba6147554f6434"],
-  ["js/motion/motion.js", "467fb0e5c12f4760fdb633c4219db36dd5f577a5580f4e9eb09a33769929eac5"],
-  ["js/species/species-model.js", "e1b69a9f4d3c3c8de8da59ec3d8ec171d88dc597e1e1afe2eaf8c916ea14a5b0"],
+  ["js/motion/motion.js", "ca97c5f3180cc2bf95d369291c990bd3dda089e296ce09ba84c778101665ddbf"],
+  ["js/motion/grid.js", "155a70cf1c113de25a8f09718abb4953c014c31497a00eae1c0d18e40fd38496"],
+  ["js/motion/background-model.js", "b06f1d0d8ab503e0736a14ecf0f56497b02d5cf1ee02fe70f4477157eb09dc18"],
+  ["js/motion/scene-changes.js", "77d87380a0601abe4b2ecc95897d8c248be1865a1af705de846111cd93469dad"],
+  ["js/species/species-model.js", "d11faf4f1cc6d805b81f7dcccb6debf814f451e04ade34008f2a337651ba400b"],
   ["js/species/worker-retry.js", "b58c4552157bcd9c746bd0cb6b98eba8b987a62ce44dc54c40f2fcf773463dc3"],
   ["js/species/classify.js", "7230cf5f5dbb04352a6ab59183366d176b3a371e2b70045ab0c8245f40298cc6"],
   ["js/species/distance.js", "15343a40ba109dc7f36dbe6ece43244f2b8b39c0cf840df2923c0ca1fd72ddbb"],
@@ -400,11 +405,12 @@ const CORE = [
   ["js/species/commonness.js", "0604637b8a3a3b403e4fa428d28e3e2238718881d32a64109cf8e73ad7ce85b1"],
   ["js/species/reference-photos.js", "3935b0a653b854aeaae58ded4ecfd2a8da30dfc20abf0563ad6f6d6af40e009a"],
   ["js/species/preroll-looks.js", "8fbed87807fd7551d80ec8a71c3fd8bf6230652d1ab827cacc442fcb2d007e63"],
-  ["js/finder/built-in-finder.js", "70bf3b505e857ce309c390aae395f8a255b0fc2fda6b14c95f83bf73d4ab36fa"],
-  ["js/finder/onnx-finder.js", "25f8546e2329676d340135351a0a668e7e4d75eb32055761934ff892e1fd0880"],
+  ["js/finder/built-in-finder.js", "c9d65a1a432bef33a001a46766f161cb6a07da91c6145686b9107017e1cff83a"],
+  ["js/finder/stepped-compile.js", "4bfe5f5059f2851fc0110e3cbcc939e011dc2563c8da7da64c7b83cdbcfef293"],
+  ["js/finder/onnx-finder.js", "881ec3b78931c4c7ee031aa0cbc9c8d55b3b986f8d7a2d48eb303323fdde89d9"],
   ["js/finder/catalog.js", "e12541639aa3ae18adb75ceb2b3bd772b4ae0abb79c8ffa743575bbf228b7b60"],
   ["js/finder/chosen-finder.js", "2fe58cfa8db6b708432b93ae72f0da1f3f3d928cd20118200e6e28efd5fcb023"],
-  ["js/finder/finder.js", "0df3f439f6d7f356c26e81aed69e3d1a5f5738e20d0cce2d6fde5178cbe1f1d8"],
+  ["js/finder/finder.js", "354d4d0a2a7352c6f3acec2c8682665586ee707f2d92854444f98f6567392bec"],
   ["js/finder/photo-finder.js", "e6fce1bcfc2e8b0e45d228942637cea81dd17d1ef90e7eb9c93d6f67e027424d"],
   ["js/privacy/marked-spots.js", "e0d470b5466d3719449c277460d56fdc64dc88d6e65cc9ee92e4bb5168664c11"],
   ["js/privacy/people-guard.js", "fa0975bdd423ffa69cfc7058fce03c368c49b50ab668e163003b7ca05e0010c5"],
@@ -456,7 +462,8 @@ const CORE = [
   ["js/photos/sharpness.js", "ee3bf031761766752090844fd9cf86ab50db152fcbeb1d31e6c7f114ce38ae47"],
   ["js/photos/video-cover.js", "45e11a639705a21526ad3fda3314f7bac0f1b847557d380ff5b6423c50262cda"],
   ["js/photos/recheck-pacing.js", "95e30da77e4779c95c43d9c31203a7fa76374699d9e5e0812b5a42f5e67d23b6"],
-  ["js/photos/photo-recheck.js", "01f0dcf02b0d08df694cca5d86868e33c8c7f32ed19082cdd4fb4386694ca51f"],
+  ["js/photos/photo-recheck.js", "c9f1de0b1292571d3fec847607ab1592cfcb9d1d7a38f07b1bdc9a6cff61ced2"],
+  ["js/photos/recheck-species.js", "1f4332f080b273dea7b40610f89fedd3fc5b8a185b299c85a9b1248c1867287c"],
   ["js/recording/bitrate.js", "1c3aef53df53deec33bfb9fbe25d50ffecbf4589440482d3e467a6d41df631be"],
   ["js/recording/freeze-monitor.js", "9e333d1af16ab1fe636241fc75045793c266522fc08acc25a7040bb7ec919267"],
   ["js/recording/look-throttle.js", "d39312533df14ceafc6da317251c0422326681ac1e86e3d0710268d8c3d51496"],
@@ -468,24 +475,27 @@ const CORE = [
   ["js/recording/finish-recording.js", "28d2cebceaf24a50b3fed2837d575bcd2271b2f7bc8e1d6d8fb3cae9ec9afdb3"],
   ["js/recording/privacy-review.js", "ebfbb1a7b1a4680fb9dc04b914968a203760629ed9e41f80728f7a396450c179"],
   ["js/recording/recorder.js", "bf04057b21cc1e95cc01b6aca142b784fcdc9f581ca80b648a8372a61b97227e"],
+  ["js/recording/recorder-recovery.js", "cb0b513fbf64a772c6b73802166b02c479041d6212cee1a6d1a7b5c1f0560b8d"],
   ["js/recording/segment-policy.js", "03184e395399f67c7b652153b47d1f30d9716043e120a497d7690c99a495b253"],
   ["js/recording/sound-mute.js", "e111b778a64a5d973e0d38b8d791fb1348e388b67684f778f81b0078048f339c"],
-  ["js/recording/sound-stream.js", "4795c8d03c3de2d8972f74077159fd5e3c32d2cb6b34a108cfa64b5deb27aea7"],
-  ["js/recording/sound-setting.js", "e62525779f66e9daa94d465eaf5bd0a722f4dff141c8945e8f38dd64c7890a61"],
+  ["js/recording/sound-stream.js", "11e46bd2b766d24fdf10d3c8cce8801d7ddd0498535d72c1bd82dd6f6c512220"],
+  ["js/recording/sound-setting.js", "fce80bdf87bcfb7c24ee9f7a6750a4501dc73adc5dc117e4b3763459c5a8add1"],
   ["js/multivista/report.js", "e728c0be016ad8647389d6bc639bb4758f6c0250bdb60bfae0d1e5f8fa732309"],
-  ["js/multivista/page-life.js", "cb16713908f948321c7bca42a8b39380257f0a008790ce1357f274e7a3a3cb1a"],
+  ["js/multivista/page-life.js", "bfb0acef53479edc6e218d5b49333bc692dac787b98629428f4084ac7c01aa89"],
   ["js/multivista/live-debug.js", "8fed1822a92abf08849306057463f9bb0322b4ad9b2862cf784cd6eb616a056c"],
   ["js/multivista/pictures.js", "2070ecf49f3535824af933a67a598ce28d6a596521960d7afb31cfe9e7090b31"],
   ["js/multivista/shot-marks.js", "52a0b8287dc05d2b8b138cf49e48b03204b648a0ba024344e66a1eccb9b4a6b3"],
   ["js/multivista/visit-stream.js", "d8af1d72d12b09fc1522646ec9fc362fdcb7e4212554ce0d757a710e407c8b3a"],
   ["js/multivista/uploads.js", "9744f3e843d564b31d2c15b29313ad1d32f553ecd501625fda13456ce9c51d30"],
-  ["js/multivista/live-view.js", "375257dfac59935ea0bbaf525ffbbb22be0048cb28a9840c9f7422ae1f021a22"],
-  ["js/multivista/instructions.js", "f14a2439b357f0e39db34b0ebc0839a84dcce4c800534ef3d300746ca2e39756"],
+  ["js/multivista/live-view.js", "933b7392ab63c498ef254150b2e892654c882698ee4142b7c795f16846ed62bc"],
+  ["js/multivista/live-encoding.js", "87faa1eaa7e8a3f0f88f4fe777940d9e676e62b4680a3dadaf4fc459939351ae"],
+  ["js/multivista/debug-tuning.js", "c0ffb10d3945731bc5757d5d438c0565f696c4c174114c25940b94e69040af0b"],
+  ["js/multivista/instructions.js", "b6ab6502474339b660128e405cf89eb05f145a05653b97f0b9359e72636870dc"],
   ["js/multivista/transport/transport.js", "f808a97c2040b3e9e54bb35e5e97f28f7a021bcfcd5167283ad156cdcfb3dbd5"],
   ["js/multivista/transport/frames.js", "11d61de1806ab9fe00e1ae784995416517b518b15e34cf16a6f6f130f709fde0"],
   ["js/multivista/transport/direct-session.js", "6ec110123e7f48b286d2fc9ca76fa7612ce5dae645d34d10cd9bfc23fed061ea"],
   ["js/multivista/transport/direct.js", "f835de031452f3de0915c0028ad3cb9286c31731b14ede0ab574969c1b39ffeb"],
-  ["js/multivista/transport/direct-recovery.js", "142d51f8e1890cd27cf84ef97596bd947045204403fb122d6e4bdbfa4f034ae5"],
+  ["js/multivista/transport/direct-recovery.js", "92bc9c726575344e470d54c02295a8eae1c8035af4a0bc4655db0853c2a2e60c"],
   ["js/ui/qr-format.js", "c91fa1180a96795d22b8a6a46c3c4e453ccf9d7fb233a4cbdd66dc51334bdf11"],
   ["js/ui/qr-grid.js", "3fd3678eb85019b5f34d01405d6f2f2542241341d509a07bbec572b57f66f7e6"],
   ["js/ui/qr-reader.js", "0fdc9d968a4d93c04d572665f0fa78afaad23393c94c46147b795d69dcc26865"],
@@ -514,17 +524,18 @@ const CORE = [
   ["js/screens/watch-overlay.js", "c7af1c61d6eeb4356db9fdffe7f198813ff4c24211741015a259f8adf1ea7f7b"],
   ["js/screens/zone-marking.js", "2233cdf8ac440ca1d8c2795f244e8195eb8b4fcf30ee9c6de6803e8ee09a8cea"],
   ["js/watch/finder-duty.js", "fa3cd0ec4176b98dabc29938c1e83914cfb2e71fdeb589d539e728c27cf8eade"],
+  ["js/watch/look-signals.js", "8f74d2fe7c84db352ee523fae8efe7a39723e489ceaf51676466e72c90ad1c9d"],
   ["js/watch/look-region.js", "9a492574163bb2de0402e800e482254d02fa294f864e922693174fbc0b53152d"],
   ["js/watch/heat-guard.js", "16d01c2cad61e49ae94c66dc9525c54b13ebcf91641d502af1ca3caec684f0cf"],
   ["js/watch/battery-pause.js", "97b777b8e591b8a6c2053645ad081130d6e5105400817278ccbef37124bfd1d1"],
   ["js/watch/near-miss-check.js", "32c74c47452bcba4db5221dfb3fa15fc21ebad6a7dacc63c3b88e6c36373b9ad"],
   ["js/watch/phone-looks.js", "2e0d8cb6cbf37722fe225ca23975e118fe5ed2444b7e99977b7729d3d6360bee"],
-  ["js/watch/camera-changes.js", "03ecf479063fe7070139418ec647e91981f6716f769cba16ef433dbfc28491a0"],
+  ["js/watch/camera-changes.js", "a0428ad2199e8a3686f067005dcb67303505084a231cfa91c801e792402a0293"],
   ["js/watch/recording-status.js", "afa8edacb1857d1e5ff7149a0dae2b499008115cd1657fdd0c0a8f9aaa30f3f0"],
   ["js/watch/sharp-photos-off.js", "e92a94170759cea19d5a50d2b76953898a5a676e283d74d9caf5884faab326b1"],
   ["js/watch/camera-recovery.js", "0f9d89eb66ca0ab55e1bf641e80059ecb32e29a7e687d7490bd756943ba21821"],
-  ["js/watch/watch-loop.js", "ef8075acdba8d86f7c76a99183b602c5e0ac3cf77bf82fbca1e77e97aa992554"],
-  ["js/watch/watch-numbers.js", "0b0b03e2d6de5efc6453c3e35803ba79c53e0e0d9e14416a303a7e8f1e27f0e3"],
+  ["js/watch/watch-loop.js", "534278289be7813df53b514bcfc08edf63d56e64cab254183fe8f8f9c5d1a240"],
+  ["js/watch/watch-numbers.js", "f02399eed0e9fc687ba9d0d06b5d3ffb0c9399cd10a77237bd669a77b4ccad00"],
   ["js/watch/screen-lock.js", "abd2f37dff1ab33c8fe5a0bd59550c4cf4b09dbdad87188501441918f196ec89"],
   ["js/watch/watch-session.js", "0a825b842b59ac90a31e93c5ed42c8691824c03b626e872df9883da36192f1e4"],
   ["js/screens/device-check.js", "0a1ebd860a20af9d23a649c23a77a7b640efbf51d0809eae610f1dfffb8ff75d"],
@@ -559,12 +570,12 @@ const CORE = [
   ["js/screens/example-photos.js", "d0dfaa4873fb303219e30d39aee2bb32cf4b1e432fc5e96f0160e4e50cf24a53"],
   ["js/screens/example-rotation.js", "ebf5a6765cc27cbe91cbdf9a3c198ee735228889061e7ed21b1f209dc6cb75c1"],
   ["js/screens/welcome.js", "5bcc09e0767610bde5daf840610f9805195c77f57984b9e88c5f534695250d97"],
-  ["js/screens/whats-new.js", "31b95931d8e1def7d321ecb8b3cfdfce2348f1157566ab19fc56562121cb07a8"],
+  ["js/screens/whats-new.js", "ccb39ff2d9aed91e51171be7478183251136e3fe5dabd2ba53c2db504af61721"],
   ["js/shell/worker-registration.js", "24549a6054862dd77e04628bac6859de225f88b3dc53c94ac91fde4315e5d8a4"],
   ["js/shell/install-hint.js", "420e8d31ef26a3564fe7c81ac593cadfd92e0bf16e5d91fa7b8a702193c4fdc3"],
   ["js/screens/language-switch.js", "e6394c339977b412ce53f4945759acfd91abbe3b26c3cce9f1b57cd1c73495a2"],
   ["js/screens/language-menu.js", "acf4abb3d06599d8e8f451122dc9af0b14d435092b87b10e2f5126ef0a346c7c"],
-  ["js/shell/update.js", "41020c1aab39acf6169de2273c549476b3fa1cd25208f5ee061a5a072f23d581"],
+  ["js/shell/update.js", "f047ebc09a680c452bb5ebb2c4d412307286710a501a75ab997877a731c1e051"],
   ["js/species/model-update.js", "619c7b19236473a27f3e961e7be95b35418586a190d992bbcc9380b68598cea7"],
   ["js/species/model-loader.js", "4757c64e3b8c886b0ddeb1f91a1f21234455a1b93ed73abf29e50cce16db2fd4"],
   ["js/watch/watch-species.js", "cb21737f8824985620529ca09eaebc072add194fb5a48f7e3ce507eedd5b9aff"],
@@ -607,6 +618,18 @@ const REGIONAL = [
   ["models/bird-species-au.json", "8684194cd35dc35856e57f20e2b7da99126d7e37380c33772cb93f10c8abff4d"],
   ["models/bird-species-au-v3.onnx", "5bfa6aa8030c7583e9e8538c7880f0ad2843416c32f593fcca39f4336cf2dfb2"],
   ["models/bird-species-au.LICENSE.txt", "3126ba8d528ee76b675b21a3e0c43e8a665806210b53e5f27d803e33306d03bb"],
+  ["models/bird-species-br.versions.json", "ae5870305bfd09eaa3b564385c5138e2360ff4541e7fec3ee663b64d684769c5"],
+  ["models/bird-species-br.json", "012832d59a761d479303ddeb1601f89df94498c8950af912637f966770231178"],
+  ["models/bird-species-br-v1.onnx", "cd2b68df3bf8a2a9fbf40cf709b5a5db3bc81b73367b97b52c205b91b024ecd8"],
+  ["models/bird-species-br.LICENSE.txt", "2569b83f730ec15833b192d7cd0d0cf8bacd7846a84182cf05c94bdbdb1738c4"],
+  ["models/bird-species-cn.versions.json", "962b190e3041bf42df181c05f9d1e911c8b6772cccb69636b81acadcfd05b7ac"],
+  ["models/bird-species-cn.json", "a158feba222f699f772540490f532039d0085d75376c7ce88a4735a0349e6194"],
+  ["models/bird-species-cn-v1.onnx", "41caf05fa3effa647fcca85ae98c1f686032d1e4b45410c99894112c445a96d7"],
+  ["models/bird-species-cn.LICENSE.txt", "f45171303617cdf16c2bb1e1e3dd69052f26f803210aa766944c4f29059c9b20"],
+  ["models/bird-species-eu-sw.versions.json", "56f89c726c769deb3072fb9611f0805a1bd47a68ac9b3b1a49002540b6259f08"],
+  ["models/bird-species-eu-sw.json", "67ce1da83ff83377b812d7ca2c273a91e1a3c8701c11c7a487c00103f9847683"],
+  ["models/bird-species-eu-sw-v1.onnx", "4ac0d99665d8e9c7c734eecc0349763675a0f2e77acaf36b4c484ee3c921dc7f"],
+  ["models/bird-species-eu-sw.LICENSE.txt", "f3155e1dbd8299389a98cdf6fb52f84c1f584fbbdf62e93c571bdec2a83a8af7"],
 ];
 // Save the world species stack only when the page requests it.
 const WORLD = [
@@ -629,18 +652,29 @@ const SHARED_CACHE = "pajaritos-files";
 const LAST_LIST = ".selected-species-list";
 let writingChoice = Promise.resolve();
 const isShared = (path) => /^(lib\/|models\/coco\/|models\/[\w-]+\.(tflite|onnx)$)/.test(path);
-// A build is vN, or vN.M for revision M of release N. Both parts order as numbers, a release before its revisions.
-const versionParts = (name) => {
-  const [, release = 0, revision = 0] = name.match(/v(\d+)(?:\.(\d+))?$/) || [];
-  return [+release, +revision];
+// A build's name and the order of two names: a copy of js/core/version-name.js, which a classic worker cannot import
+// (tests/unit/version_name.test.mjs keeps the two equal). vN and vN.M (revision M of release N) are the first
+// numbering; vMAJOR.MINOR.PATCH, with -rc.N for a release candidate, the second, newer than every name of the first.
+const VERSION_NAME = "v\\d+(?:\\.\\d+(?:\\.\\d+(?:-rc\\.\\d+)?)?)?";
+// [numbering, three numbers, candidate (Infinity for a final)] of a cache's or a page's build, or null.
+const versionOrder = (name) => {
+  const build = String(name).replace(/^pajaritos-/, "");
+  const semantic = /^v(\d+)\.(\d+)\.(\d+)(?:-rc\.(\d+))?$/.exec(build);
+  if (semantic) return [1, +semantic[1], +semantic[2], +semantic[3], semantic[4] === undefined ? Infinity : +semantic[4]];
+  const first = /^v(\d+)(?:\.(\d+))?$/.exec(build);
+  return first ? [0, +first[1], +(first[2] ?? 0), 0, Infinity] : null;
 };
 const compareVersions = (name, other) => {
-  const [release, revision] = versionParts(name),
-    [otherRelease, otherRevision] = versionParts(other);
-  return release - otherRelease || revision - otherRevision;
+  const order = versionOrder(name),
+    otherOrder = versionOrder(other);
+  if (!order || !otherOrder) return (order ? 1 : 0) - (otherOrder ? 1 : 0);
+  const index = order.findIndex((value, at) => value !== otherOrder[at]);
+  return index < 0 ? 0 : order[index] < otherOrder[index] ? -1 : 1;
 };
 const isOlder = (name) => compareVersions(name, VERSION) < 0;
-const isVersionCache = (name) => /^pajaritos-v\d+(?:\.\d+)?$/.test(name);
+const VERSION_CACHE = new RegExp(`^pajaritos-${VERSION_NAME}$`);
+const RELEASE_FOLDER = new RegExp(`^${VERSION_NAME}/`);
+const isVersionCache = (name) => VERSION_CACHE.test(name);
 const versionCaches = () =>
   caches.keys().then((names) => names.filter(isVersionCache).sort((a, b) => compareVersions(b, a)));
 const PAGE = "./";
@@ -650,7 +684,7 @@ const releasePrefix = VERSION.slice("pajaritos-".length) + "/";
 const releaseHashes = new Map([...CORE, ...optionalHashes].filter(([path]) => path.startsWith(releasePrefix)));
 const protocolModules = ["lib/msgpack.min.js", "lib/engine-wire.js"];
 const isCode = (path) =>
-  /^(?:v\d+(?:\.\d+)?\/)?(?:(?:js|locales|css)\/|[\w-]+-worker\.js$|lib\/(?:engine-wire|msgpack\.min)\.js$)/.test(path);
+  /^(?:(?:js|locales|css)\/|[\w-]+-worker\.js$|lib\/(?:engine-wire|msgpack\.min)\.js$)/.test(path.replace(RELEASE_FOLDER, ""));
 // A missing reply blocks activation, including pages still loading and older pages without this protocol.
 const ANSWER_MILLISECONDS = 2000;
 // Limit how long a navigation that its host may redirect waits for the network before using the cached page.
@@ -983,7 +1017,7 @@ self.addEventListener("message", (event) => {
 // Preserve navigation redirects so Multivista can route an installed app from / to /?diag.
 async function lookForAnotherVersion(response) {
   if (!response.ok || response.type !== "basic") return;
-  const version = ((await response.text()).match(/<html\b[^>]*\sdata-version="(v\d+(?:\.\d+)?)"/) || [])[1];
+  const version = ((await response.text()).match(new RegExp(`<html\\b[^>]*\\sdata-version="(${VERSION_NAME})"`)) || [])[1];
   if (`pajaritos-${version}` !== VERSION) await self.registration.update();
 }
 // Only a host that serves the app's own folder at its root redirects the page: Multivista sends / to /?diag. The site
@@ -1015,7 +1049,7 @@ async function previousCopy(request) {
 async function otherReleaseCode(request, path) {
   const saved = await previousCopy(request);
   if (saved) return saved;
-  if (!/^v\d+(?:\.\d+)?\//.test(path)) return Response.error();
+  if (!RELEASE_FOLDER.test(path)) return Response.error();
   return fetch(request, { redirect: "error" });
 }
 async function answer(event, path) {

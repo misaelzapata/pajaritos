@@ -28,7 +28,7 @@ test('each simultaneous finder call gets its own inference and queue time withou
   }
   let samples = 0;
   const page = vm.createContext({
-    Worker, setTimeout, clearTimeout, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: true, log: line => logs.push(line), noteLookMs() {},
+    Worker, setTimeout, clearTimeout, takeModelTurn: async () => () => {}, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: true, log: line => logs.push(line), noteLookMs() {},
     cameraLoadForLook: () => ++samples === 1 ? 'standby 2, visit 0, live 1' : 'standby 0, visit 1, live 0',
     lookCanvas: {width: 1, height: 1}, monitorPage() {},
     performance: {timeOrigin: 50, now: () => now - 50},
@@ -75,7 +75,7 @@ test('full photos scale before reading pixels and watch canvases need no extra d
     },
   });
   const page = vm.createContext({
-    Worker, setTimeout, clearTimeout, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: false, noteLookMs() {}, performance,
+    Worker, setTimeout, clearTimeout, takeModelTurn: async () => () => {}, debugEnabled: true, IS_MOBILE: false, IS_MULTIVISTA: false, noteLookMs() {}, performance,
     document: {createElement: () => ({getContext: () => context('fallback')})},
   });
   vm.runInContext(source('js/finder/onnx-finder.js').replace(/^import .*$/gm, '').replace('export ', ''), page);

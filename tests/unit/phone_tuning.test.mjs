@@ -33,6 +33,19 @@ test("numbers are named as the phone's log names them, and each must sit inside 
   assert.equal(parseArguments([], { MULTIVISTA_DATA: "/env" }).data, "/env");
 });
 
+test("the live picture's height and frame rate are tuned in pixels and frames a second, on their steps", () => {
+  const request = parseArguments(["--data", "/d", "--phone", "1ab7", "live-height=480", "live-frame-rate=8"]);
+  assert.deepEqual(request.changes, { liveHeightPx: 480, liveFrameRate: 8 });
+  assert.throws(() => parseArguments(["--data", "/d", "--phone", "A", "live-height=240"]), /from 360 to 1080 px/);
+  assert.throws(() => parseArguments(["--data", "/d", "--phone", "A", "live-height=481"]), /steps of 2 px/);
+  assert.throws(() => parseArguments(["--data", "/d", "--phone", "A", "live-frame-rate=7.5"]), /steps of 1 fps/);
+  assert.throws(() => parseArguments(["--data", "/d", "--phone", "A", "live-frame-rate=60"]), /from 5 to 30 fps/);
+  const tuned = withTuning({}, ["Android · 1ab7"], request);
+  assert.deepEqual(tuningSummary(tuned, ["Android · 1ab7"]), [
+    "Android · 1ab7: live height 480 px, live frame rate 8 fps",
+  ]);
+});
+
 test("a part of a name tunes the one phone it names; --all tunes every phone", () => {
   assert.deepEqual(chosenPhones({ phone: "android" }, PHONES), ["Android · 1d65"]);
   assert.deepEqual(chosenPhones({ phone: "iPhone · 4ce6" }, PHONES), ["iPhone · 4ce6"]);

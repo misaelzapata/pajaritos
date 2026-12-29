@@ -2,5 +2,8 @@ User-agent: *
 Disallow: /_/
 Disallow: /api/
 Disallow: /downloads/files/
+# The app's translation folders are not pages; the files inside them stay open to the pages that load them.
+Disallow: /app/locales/$
+Disallow: /app/*/locales/$
 
 Sitemap: https://pajaritos.app/sitemap.xml

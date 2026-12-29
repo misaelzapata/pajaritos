@@ -6,6 +6,7 @@ import { closeDialog, openDialog } from "../ui/dialogs.js";
 import { hasRecordingMicrophone } from "./sound-stream.js";
 
 const SOUND_CONSENT = "pajaritos-sound-consent";
+const SOUND_RECORDING_FAILED = "settings.soundRecordingFailed";
 
 function renderSoundControls(notice) {
   const enabled = $("setting-record-sound").checked,
@@ -14,7 +15,9 @@ function renderSoundControls(notice) {
   toggle.setAttribute("aria-labelledby", enabled ? "watch-sound-on" : "watch-sound-off");
   toggle.setAttribute(
     "aria-describedby",
-    notice === "settings.soundPermissionDenied" ? "watch-sound-notice" : "watch-sound-next-start",
+    notice === "settings.soundPermissionDenied" || notice === SOUND_RECORDING_FAILED
+      ? "watch-sound-notice"
+      : "watch-sound-next-start",
   );
   if (notice) {
     showText("record-sound-notice", notice);
@@ -32,8 +35,18 @@ export function showSoundPermissionDenied() {
   saveSoundChoice("settings.soundPermissionDenied");
 }
 
+// The preference stays on: each start tries sound again.
+export function showSoundRecordingFailed() {
+  renderSoundControls(SOUND_RECORDING_FAILED);
+}
+
 export function applySoundPreferenceForWatch() {
   if (textIdOf("watch-sound-notice") === "settings.soundNextStart") showText("watch-sound-notice", "");
+  if (textIdOf("watch-sound-notice") === SOUND_RECORDING_FAILED) {
+    showText("watch-sound-notice", "");
+    showText("record-sound-notice", "settings.soundNextStart");
+    renderSoundControls();
+  }
   return $("setting-record-sound").checked;
 }
 

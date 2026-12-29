@@ -1,5 +1,5 @@
 // Only signed-off Go package names may become object keys. The page and the Worker use the same list.
-import { versionParts, workerVersion } from "./app-version.js";
+import { compareVersions, parseVersion, releaseOf, workerVersion } from "./app-version.js";
 
 export const downloadPrefix = "/downloads/files/";
 const packages = new Map([
@@ -19,8 +19,11 @@ export function packageInfo(name, version) {
   return { platform, type, architecture };
 }
 
+// A package version: N.M.0 in the first numbering, MAJOR.MINOR.PATCH with an optional -rc.N in the second.
+const PACKAGE_VERSION = /^[1-9]\d*\.\d+\.\d+(?:-rc\.[1-9]\d*)?$/;
+
 export function downloadCatalog({ version, files }) {
-  if (!/^[1-9]\d*\.\d+\.\d+$/.test(version) || !Array.isArray(files)) throw new Error("Invalid downloads manifest");
+  if (!PACKAGE_VERSION.test(version) || !Array.isArray(files)) throw new Error("Invalid downloads manifest");
   const catalog = new Map();
   const targets = new Set();
   for (const { name, bytes, sha256 } of files) {
@@ -40,13 +43,22 @@ export function checksumList(catalog) {
   return Array.from(catalog.values(), ({ name, sha256 }) => sha256 + "  " + name + "\n").join("");
 }
 
-// Packages carry the release and revision they were built at, as N.M.0, and stay valid for the later revisions of
-// that release: 149.0.0 serves v149 and v149.1, 149.10.0 serves v149.10 and v149.11 but not v149.9 or v150.
+// The build a package version names, read in the numbering of the app it ships (150.7.0 is v150.7 beside a build of
+// the first numbering), or null.
+function buildOfPackage(version, semantic) {
+  if (semantic) return PACKAGE_VERSION.test(version) ? "v" + version : null;
+  const built = /^([1-9]\d*)\.(\d+)\.0$/.exec(version);
+  return built ? `v${built[1]}.${built[2]}` : null;
+}
+
+// Packages carry the build they were made at and stay valid for the later builds of its release. In the first
+// numbering a package is N.M.0: 149.0.0 serves v149 and v149.1, 149.10.0 serves v149.10 and v149.11 but not v149.9
+// or v150. In the second it is the build's name without its v: 1.0.0-rc.1 serves v1.0.0-rc.1, v1.0.0-rc.2 and v1.0.1,
+// but not v1.1.0.
 export function checkDownloadVersion(worker, version) {
   const name = workerVersion(worker);
-  const match = /^([1-9]\d*)\.(\d+)\.0$/.exec(version);
-  const [release, revision] = name ? versionParts(name) : [];
-  if (!match || Number(match[1]) !== release || Number(match[2]) > revision) {
+  const packageBuild = buildOfPackage(version, parseVersion(name)?.semantic);
+  if (!packageBuild || releaseOf(packageBuild) !== releaseOf(name) || compareVersions(packageBuild, name) > 0) {
     throw new Error("The package release " + version + " does not match the application version");
   }
 }

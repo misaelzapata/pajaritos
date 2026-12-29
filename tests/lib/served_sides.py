@@ -13,7 +13,7 @@ import socket
 from recording_home_server import BLANK_PAGE_PATH, RecordingHomeServer
 
 # The service worker names its cache after the app's version; the page reads the version from there too.
-VERSION_IN_SERVICE_WORKER = re.compile(r"'pajaritos-(v\d+(?:\.\d+)?)'")
+VERSION_IN_SERVICE_WORKER = re.compile(r"'pajaritos-(v\d+(?:\.\d+(?:\.\d+(?:-rc\.\d+)?)?)?)'")
 VERSION_PLACEHOLDER = "v#"
 
 

@@ -10,8 +10,8 @@ script (`startup-watchdog`) in the page's head. `app/js/core/version.js` reads t
 ## Making a release
 
 1. Change the app.
-2. `node tools/bump_version.mjs v109` writes the new number in `sw.js` (`const VERSION = 'pajaritos-v109'`, this
-   exact shape: older pages, Multivista and the tests read it as text) and in `<html data-version="v109">`, and the
+2. `node tools/bump_version.mjs v1.0.0` writes the new name in `sw.js` (`const VERSION = 'pajaritos-v1.0.0'`, this
+   exact shape: older pages, Multivista and the tests read it as text) and in `<html data-version="v1.0.0">`, and the
    SHA-256 of every file the lists of `sw.js` name. With no number it writes the hashes again. A lower number is
    refused.
 3. `node tools/check_app.mjs` must pass. Rule 9: `sw.js` and `<html data-version>` name the same version. Rule 8:
@@ -20,12 +20,21 @@ script (`startup-watchdog`) in the page's head. `app/js/core/version.js` reads t
    the listed ones makes every phone refuse the version, so a hash is never written by hand.
 4. On the home server, the release is put in a folder of its own, whole, and one link is switched to it.
 
-**A published release that changes takes a revision.** `node tools/bump_version.mjs 149.1` names the build `v149.1`:
-the service worker, its cache (`pajaritos-v149.1`), the page's `data-version`, the published code folder
-(`/app/v149.1/`), the logs and the diagnostics carry that whole name. People still read `v149` in Settings, the
-installers of release 149 stay valid, and the release notes stay under 149: a phone that updates to the revision
-sees that entry once more, with the lines the revision added. Every phone sees a revision as newer than its release.
-Names are ordered as numbers on both parts: v149.10 > v149.9 > v149 > v148 (`tools/version_name.mjs`).
+**Names.** A build is `vMAJOR.MINOR.PATCH`, with `-rc.N` for release candidate N (`v1.0.0-rc.1`): the service
+worker, its cache (`pajaritos-v1.0.0-rc.1`), the page's `data-version`, the published code folder
+(`/app/v1.0.0-rc.1/`), the logs and the diagnostics carry that whole name. People read «1.0 RC1» in Settings. A
+candidate comes before its final and the numbers order as numbers: v1.0.0-rc.1 < v1.0.0-rc.2 < v1.0.0 < v1.0.1 <
+v1.10.0 (`app/js/core/version-name.js`; `tools/version_name.mjs` reads it). The release notes are keyed by MAJOR.MINOR:
+a phone that updates to a later candidate or a patch sees the 1.0 entry once more, with the lines it added, and the
+installers of a build stay valid for the later builds of its release.
+
+**The first numbering** (up to v150.7) named a build `vN`, and a changed published release `vN.M`, revision M of
+release N, shown as `vN`; both parts ordered as numbers (v149.10 > v149.9 > v149). Every name of the current
+numbering is newer than every name of the first. Pages, workers and engines of the first numbering cannot read a
+name like v1.0.0-rc.1, and treat it as a name they do not know: a worker of v150 still finds the page's version
+changed and updates, a page of v150 still takes the new worker over and reloads into it, and the release notes keep
+their markers under new keys (`pajaritos-seen-build`, `pajaritos-notes-build`) so that a v150 tab left open does not
+roll them back.
 
 **A name is never used for two builds.** A phone names its cache after the build. If it holds a build and the site
 serves other files under the same name, the install is refused on the phone (`saveVersion` in `sw.js`: «already
@@ -84,7 +93,7 @@ cache without asking the site.
 
 ## What the service worker guarantees
 
-1. **Whole, by content.** The install saves every required file into the version's cache (`pajaritos-vN`). A copy the
+1. **Whole, by content.** The install saves every required file into the version's cache (`pajaritos-<build>`). A copy the
    phone already has is kept only when its bytes have the listed hash. Immutable shared assets can also reuse a
    verified HTTP cache entry. A network fetch bypasses the browser cache for release files or after a failed
    shared-asset check. The page, `./`, is written last: with it saved, every required file is there and is

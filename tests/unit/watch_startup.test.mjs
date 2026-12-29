@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import { VERSION_NAME } from '../../app/js/core/version-name.js';
 
 const watch = readFileSync(new URL('../../app/js/watch/watch-session.js', import.meta.url), 'utf8');
 const disconnect = readFileSync(new URL('../../app/js/multivista/disconnect.js', import.meta.url), 'utf8');
@@ -258,7 +259,7 @@ test('a bare touch during start-up does not cancel an automatic start, typing or
     .replace(/^import [^;]+;/gm, '').replace(/^export /gm, '');
   for (const [event, interrupts] of [['pointerdown', false], ['keydown', true], ['pagehide', true]]) {
     const listeners = {};
-    const scope = vm.createContext({ addEventListener: (name, listener) => { listeners[name] = listener; } });
+    const scope = vm.createContext({ VERSION_NAME, addEventListener: (name, listener) => { listeners[name] = listener; } });
     vm.runInContext(update, scope);
     const touched = scope.initUpdateTouch();
     assert.equal(scope.automaticStartInterrupted(), false);

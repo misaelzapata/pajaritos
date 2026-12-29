@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
+import { isVersionName } from "../../app/js/core/version-name.js";
 
 const source = (path) => readFileSync(new URL("../../app/" + path, import.meta.url), "utf8");
 const pageCode = source("js/multivista/page-life.js")
@@ -106,6 +107,7 @@ function fixture({
     DIRECT_HOME: storage.token ? {} : null,
     IS_MULTIVISTA: enabled,
     PAGE_VERSION: "v149",
+    isVersionName,
     watching: true,
     recording: false,
     localStorage: {

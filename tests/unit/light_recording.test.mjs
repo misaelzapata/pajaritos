@@ -37,7 +37,7 @@ test("species looks pause while recording on iOS only", () => {
 test("the loop paces every recording look, privacy check included, through the light interval", () => {
   assert.match(loop, /const lookIntervalMs = lightLookInterval\(paceIntervalMs, lightRecording\);/);
   assert.match(loop, /trackingInterval\(lookIntervalMs, lookMs, recording && birdPresent\)/);
-  assert.match(loop, /const privacyInterval = !recording && motion\.birdBox \? 500 : lookIntervalMs;/);
+  assert.match(loop, /const privacyInterval = recording\s*\? lookIntervalMs/);
   assert.match(loop, /const ordinaryLookDue = \(elapsed > trackingGap \|\| endLookDue\) && finderDuty\.ready\(\);/);
   assert.match(loop, /if \(lastLookAt > recordingEndsAt \|\| Date\.now\(\) > recordingEndsAt \+ RECORD_AFTER_LAST_SEEN_MS\)/);
 });

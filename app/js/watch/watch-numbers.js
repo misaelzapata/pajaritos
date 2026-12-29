@@ -1,8 +1,7 @@
-// The numbers the watch decides with, and the home computer's debug tuning of them.
+// The numbers the watch decides with, each tunable by the home computer (multivista/debug-tuning.js).
 // Each is the owner's setting or the watch's own constant unless a tuning (state/tuning.js) is in effect.
-import { log } from "../core/log.js";
 import { minScore, twoInARowScore } from "../state/settings.js";
-import { isTuned, setTuning, tunedFraction, tuningLine } from "../state/tuning.js";
+import { tunedFraction } from "../state/tuning.js";
 import { nearMissBar, nearMissFloor, nearMissIntervalMs } from "./near-miss-check.js";
 
 // With nothing moving for a while, a box must reach this score to start a visit (watch-loop.js).
@@ -22,11 +21,4 @@ export function watchNumbers() {
     nearMissEverySeconds: nearMissIntervalMs() / 1000,
     tunedBarPercent: nearMissBar() * 100,
   };
-}
-
-// Takes the tuning the home computer sent; one log line says the numbers in effect whenever they change, so the
-// computer's log shows what each look was judged with.
-export function applyTuning(raw) {
-  const before = watchNumbers();
-  if (setTuning(raw)) log(tuningLine(before, watchNumbers(), isTuned()));
 }
