@@ -865,6 +865,7 @@ var(--photo-shadow);}
 .phone-card-open:focus-visible{border-radius:var(--radius-tile);outline-offset:-4px;}
 .phone-card-open img{display:block;width:100%;height:100%;object-fit:cover;}
 .phone-card.is-stale .phone-card-open img{filter:saturate(0.85) brightness(0.85);}
+.phone-card.is-waiting img{filter:brightness(0.5);}
 
 .phone-card-name,
 .phone-card-pills > .pill:not(.is-warning),
@@ -3899,6 +3900,25 @@ function nearlyRecording(caption) {
 // and the people it saw («95 %», «perro 87 %»); from v129 its marks are words. An older phone's picture shows only in
 // the debug view: '' when the page must not show it.
 const FIRST_VERSION_MARKING_IN_WORDS = 'v129';
+// The photo a camera's card shows until the phone's first picture arrives: the whole scene of that camera's latest
+// stored visit, so the card shows the household's own patio, dimmed so that it never reads as the live view. Asked once
+// per camera; a camera with no stored visit keeps a plain card, and a failed request is asked again on the next render.
+const waitingPictures = new Map();
+function waitingPicture(camera, onFound) {
+  if (waitingPictures.has(camera) || typeof fetch !== 'function') return waitingPictures.get(camera) || '';
+  waitingPictures.set(camera, '');
+  fetch(`_status?vdia=&vsp=&vcam=${encodeURIComponent(camera)}&vmax=4&nuevas=0&unconfirmed=0&fav=0&det=0`, {cache: 'no-store'})
+    .then(answer => answer.ok ? answer.json() : Promise.reject(new Error('archive unavailable')))
+    .then(archive => {
+      const photo = (archive?.visitas || []).map(visitBackdropPhoto).find(Boolean);
+      if (!photo) return;
+      waitingPictures.set(camera, VIDEOS_FOLDER + photo);
+      onFound();
+    })
+    .catch(() => waitingPictures.delete(camera));
+  return '';
+}
+
 function phonePicture(report) {
   if (!report || !report.f) return '';
   const order = compareVersionNames(report.version, FIRST_VERSION_MARKING_IN_WORDS);
@@ -4455,8 +4475,10 @@ function renderPhones(vis, servedVersion){
   const items = ordered.map(c => { const html = phoneCard(c, servedVersion); let a = existingElements.get(c.cam);
     if (!a || a._html !== html) { const t = document.createElement('template'); t.innerHTML = html; a = t.content.firstElementChild; a._html = html; }
     const img = a.querySelector('img'), src = phonePicture(c);
-    img.hidden = !src;
-    if ((img.getAttribute('src') || '') !== src) { if (src) img.setAttribute('src', src); else img.removeAttribute('src'); }
+    const shown = src || waitingPicture(c.cam, () => renderPhones(vis, servedVersion));
+    a.classList.toggle('is-waiting', !src);
+    img.hidden = !shown;
+    if ((img.getAttribute('src') || '') !== shown) { if (shown) img.setAttribute('src', shown); else img.removeAttribute('src'); }
     const state = showPhoneState(a.querySelector('.phone-state'), c);
     showPictureAge(a.querySelector('.phone-card-age'), c);
     a.classList.toggle('is-recording', isCurrentPhone(c) && state === text('phone.recording'));
